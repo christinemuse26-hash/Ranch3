@@ -1039,829 +1039,257 @@
 
 <script>
 /* ==========================================================================
-   1. 內建預設單字庫（Level 3 Unit 1 ~ Unit 3 完整 75 字，無網路秒開可玩）
+   1. 全域常數、預設 Google 試算表 CSV 網址與核心資料結構
    ========================================================================== */
+const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv";
+const STORAGE_KEY_STATE = "word_ranch_cloud_state_v3";
+const STORAGE_KEY_CLOUD_URL = "word_ranch_cloud_url_v3";
+const STORAGE_KEY_CACHED_WORDS = "word_ranch_cached_words_v3";
+
 const BUILTIN_WORDS = [
-  // Unit 1 (25 words)
-  { unit: "Unit 1", word: "award", kk: "[ə`wɔrd]", pos: "n./v.", zh: "獎項；授與，頒發", ex: "Emma has won many awards for swimming." },
-  { unit: "Unit 1", word: "bubble", kk: "[`bʌbl]", pos: "n.", zh: "泡沫，氣泡", ex: "It is relaxing to take a bubble bath after a long day of work." },
-  { unit: "Unit 1", word: "cave", kk: "[kev]", pos: "n./v.", zh: "洞穴；坍塌，讓步", ex: "There are many bats living in that cave." },
-  { unit: "Unit 1", word: "communicate", kk: "[kə`mjunəˏket]", pos: "v.", zh: "溝通", ex: "Many parents find it hard to communicate with their children." },
-  { unit: "Unit 1", word: "county", kk: "[`kaʊntɪ]", pos: "n.", zh: "縣，郡", ex: "The Tropic of Cancer goes through Chiayi County." },
-  { unit: "Unit 1", word: "dine", kk: "[daɪn]", pos: "v.", zh: "用餐", ex: "The Smiths invited me to dine with them." },
-  { unit: "Unit 1", word: "enable", kk: "[ɪn`ebl]", pos: "v.", zh: "使能夠", ex: "The new treatment enabled the patient to recover very soon." },
-  { unit: "Unit 1", word: "hollow", kk: "[`hɑlo]", pos: "adj./n./v.", zh: "中空的；坑洞；挖空", ex: "The squirrel hid in a big hollow tree." },
-  { unit: "Unit 1", word: "inform", kk: "[ɪn`fɔrm]", pos: "v.", zh: "通知，告知", ex: "The leader held a meeting to inform everyone of the new sales figures." },
-  { unit: "Unit 1", word: "knit", kk: "[nɪt]", pos: "v./n.", zh: "編織；針織衫", ex: "The grandmother is knitting a sweater for her grandson." },
-  { unit: "Unit 1", word: "mostly", kk: "[`mostlɪ]", pos: "adv.", zh: "通常，主要地", ex: "The customers of that store are mostly women." },
-  { unit: "Unit 1", word: "ownership", kk: "[`onɚˏʃɪp]", pos: "n.", zh: "所有權", ex: "The ownership of the restaurant has changed." },
-  { unit: "Unit 1", word: "passage", kk: "[`pæsɪdʒ]", pos: "n.", zh: "通道；段落", ex: "The reporter forced a passage through the crowd." },
-  { unit: "Unit 1", word: "patience", kk: "[`peʃəns]", pos: "n.", zh: "耐心，耐性", ex: "The teacher always has a lot of patience with her students." },
-  { unit: "Unit 1", word: "persuade", kk: "[pɚ`swed]", pos: "v.", zh: "使相信，說服", ex: "The manager has persuaded his boss that the project is a good investment." },
-  { unit: "Unit 1", word: "poverty", kk: "[`pɑvɚtɪ]", pos: "n.", zh: "貧窮", ex: "Unable to earn a living, the old woman lived in poverty." },
-  { unit: "Unit 1", word: "replace", kk: "[rɪ`ples]", pos: "v.", zh: "取代，代替", ex: "Many people nowadays replace butter with olive oil in cooking." },
-  { unit: "Unit 1", word: "risk", kk: "[rɪsk]", pos: "n./v.", zh: "冒險，風險", ex: "You should not risk your health by smoking." },
-  { unit: "Unit 1", word: "rough", kk: "[rʌf]", pos: "adj./adv./n.", zh: "粗糙的；粗魯地；草稿", ex: "The man's hands are very rough." },
-  { unit: "Unit 1", word: "sticky", kk: "[`stɪkɪ]", pos: "adj.", zh: "黏性的；棘手的", ex: "The glue left my fingers sticky." },
-  { unit: "Unit 1", word: "stomach", kk: "[`stʌmək]", pos: "n.", zh: "胃，下腹", ex: "Don't swim on a full stomach." },
-  { unit: "Unit 1", word: "temporary", kk: "[`tɛmpəˏrɛrɪ]", pos: "adj.", zh: "暫時的", ex: "Gary and his family are living in a temporary shelter." },
-  { unit: "Unit 1", word: "van", kk: "[væn]", pos: "n.", zh: "廂型車", ex: "We have to rent a van instead of a car." },
-  { unit: "Unit 1", word: "vanish", kk: "[`vænɪʃ]", pos: "v.", zh: "突然消失", ex: "When Betty heard the bad news, her smile vanished immediately." },
-  { unit: "Unit 1", word: "weekly", kk: "[`wiklɪ]", pos: "adj./adv./n.", zh: "每週的；週刊", ex: "Sam pays a weekly visit to his parents in Taichung." },
+  { unit: "Unit 1", word: "telescope", kk: "[`tɛlə͵skop]", pos: "n.", zh: "望遠鏡", sentence: "She looked at the stars through a telescope." },
+  { unit: "Unit 1", word: "microscope", kk: "[`maɪkrə͵skop]", pos: "n.", zh: "顯微鏡", sentence: "We observed tiny cells under a microscope." },
+  { unit: "Unit 1", word: "telephone", kk: "[`tɛlə͵fon]", pos: "n.", zh: "電話", sentence: "Bell invented the first practical telephone." },
+  { unit: "Unit 1", word: "television", kk: "[`tɛlə͵vɪʒən]", pos: "n.", zh: "電視機", sentence: "The family watched the game on television." },
+  { unit: "Unit 1", word: "transport", kk: "[træns`port]", pos: "v./n.", zh: "運送；交通", sentence: "Trains transport goods across the country." },
+  { unit: "Unit 1", word: "export", kk: "[ɪk`sport]", pos: "v./n.", zh: "出口；輸出", sentence: "Taiwan exports high-quality tea and fruit." },
+  { unit: "Unit 1", word: "portable", kk: "[`portəbḷ]", pos: "adj.", zh: "便攜式的", sentence: "This portable speaker is easy to carry." },
+  { unit: "Unit 1", word: "invisible", kk: "[ɪn`vɪzəbḷ]", pos: "adj.", zh: "看不見的", sentence: "Air is invisible, yet we can feel the wind." },
+  { unit: "Unit 2", word: "construction", kk: "[kən`strʌkʃən]", pos: "n.", zh: "建築；建設", sentence: "The new library is still under construction." },
+  { unit: "Unit 2", word: "instruct", kk: "[ɪn`strʌkt]", pos: "vt.", zh: "指導；教導", sentence: "The coach will instruct us how to swim." },
+  { unit: "Unit 2", word: "destructive", kk: "[dɪ`strʌktɪv]", pos: "adj.", zh: "破壞性的", sentence: "Typhoons can be very destructive." },
+  { unit: "Unit 2", word: "interactive", kk: "[͵ɪntɚ`æktɪv]", pos: "adj.", zh: "互動式的", sentence: "Students love interactive learning games." },
+  { unit: "Unit 2", word: "reaction", kk: "[rɪ`ækʃən]", pos: "n.", zh: "反應；回應", sentence: "Everyone smiled at the puppy's reaction." },
+  { unit: "Unit 2", word: "international", kk: "[͵ɪntɚ`næʃənḷ]", pos: "adj.", zh: "國際的", sentence: "English is used in international travel." },
+  { unit: "Unit 2", word: "review", kk: "[rɪ`vju]", pos: "v./n.", zh: "複習；回顧", sentence: "Remember to review your notes before class." },
+  { unit: "Unit 2", word: "preview", kk: "[`pri͵vju]", pos: "v./n.", zh: "預習；預覽", sentence: "Let us preview the new lesson tonight." },
+  { unit: "Unit 3", word: "unhappy", kk: "[ʌn`hæpɪ]", pos: "adj.", zh: "不快樂的", sentence: "He felt unhappy when it rained." },
+  { unit: "Unit 3", word: "unlock", kk: "[ʌn`lɑk]", pos: "vt.", zh: "解鎖；開啟", sentence: "Use this key to unlock the treasure box." },
+  { unit: "Unit 3", word: "bicycle", kk: "[`baɪsɪkḷ]", pos: "n.", zh: "腳踏車", sentence: "She rides her bicycle to school every day." },
+  { unit: "Unit 3", word: "geography", kk: "[dʒɪ`ɑgrəfɪ]", pos: "n.", zh: "地理學", sentence: "We learn about rivers and mountains in geography." },
+  { unit: "Unit 3", word: "apologize", kk: "[ə`pɑlə͵dʒaɪz]", pos: "vi.", zh: "道歉", sentence: "It takes courage to apologize sincerely." },
+  { unit: "Unit 3", word: "emotional", kk: "[ɪ`moʃənḷ]", pos: "adj.", zh: "情感上的", sentence: "Friends give us strong emotional support." },
+  { unit: "Unit 3", word: "responsible", kk: "[rɪ`spɑnsəbḷ]", pos: "adj.", zh: "負責任的", sentence: "We are responsible for keeping the room clean." },
+  { unit: "Unit 3", word: "education", kk: "[͵ɛdʒᴜ`keʃən]", pos: "n.", zh: "教育", sentence: "Every child has the right to a good education." }
+];
 
-  // Unit 2 (25 words)
-  { unit: "Unit 2", word: "bamboo", kk: "[bæm`bu]", pos: "n.", zh: "竹子", ex: "Bamboo shoots are very delicious." },
-  { unit: "Unit 2", word: "bucket", kk: "[`bʌkɪt]", pos: "n.", zh: "水桶", ex: "Mrs. Chen carried a bucket and a mop to clean the balcony." },
-  { unit: "Unit 2", word: "cheek", kk: "[tʃik]", pos: "n.", zh: "臉頰", ex: "My mother kissed me on the cheek and said Good night." },
-  { unit: "Unit 2", word: "connect", kk: "[kə`nɛkt]", pos: "v.", zh: "連接；有關聯", ex: "The United Kingdom is connected to France by the Channel Tunnel." },
-  { unit: "Unit 2", word: "dairy", kk: "[`dɛrɪ]", pos: "n.", zh: "乳製品", ex: "Since Elena has an allergy to milk, she avoids dairy." },
-  { unit: "Unit 2", word: "dinosaur", kk: "[`daɪnəˏsɔr]", pos: "n.", zh: "恐龍", ex: "The museum houses several dinosaur fossils." },
-  { unit: "Unit 2", word: "erase", kk: "[ɪ`res]", pos: "v.", zh: "擦掉，去除", ex: "The teacher asked Ella to erase the words on the blackboard." },
-  { unit: "Unit 2", word: "imagination", kk: "[ɪˏmædʒə`neʃən]", pos: "n.", zh: "想像力", ex: "The poet has a vivid imagination." },
-  { unit: "Unit 2", word: "intelligent", kk: "[ɪn`tɛlədʒənt]", pos: "adj.", zh: "聰明的；智慧型的", ex: "Ed is an intelligent student who learns new ideas quickly." },
-  { unit: "Unit 2", word: "leak", kk: "[lik]", pos: "n./v.", zh: "漏洞；漏出，洩漏", ex: "Roger found a leak in the roof of his house." },
-  { unit: "Unit 2", word: "opportunity", kk: "[ˏɑpɚ`tjunətɪ]", pos: "n.", zh: "機會", ex: "The attendees have the opportunity to win a free concert ticket." },
-  { unit: "Unit 2", word: "passion", kk: "[`pæʃən]", pos: "n.", zh: "強烈的情感；熱愛", ex: "The councilor spoke with passion about helping people in need." },
-  { unit: "Unit 2", word: "pile", kk: "[paɪl]", pos: "n./v.", zh: "堆；堆積", ex: "There is a pile of dirty clothes in the corner." },
-  { unit: "Unit 2", word: "practical", kk: "[`præktɪkl]", pos: "adj.", zh: "實際的，實用的", ex: "Your plan is not very practical." },
-  { unit: "Unit 2", word: "process", kk: "[`prɑsɛs]", pos: "n./v.", zh: "過程；加工處理", ex: "My company is in the process of merging with another firm." },
-  { unit: "Unit 2", word: "puppet", kk: "[`pʌpɪt]", pos: "n.", zh: "木偶；傀儡", ex: "Children like to go to puppet shows." },
-  { unit: "Unit 2", word: "situation", kk: "[ˏsɪtʃu`eʃən]", pos: "n.", zh: "情況", ex: "Frank still stays positive in such a difficult situation." },
-  { unit: "Unit 2", word: "stool", kk: "[stul]", pos: "n.", zh: "凳子", ex: "Susan pulled up a stool to sit beside us." },
-  { unit: "Unit 2", word: "strategy", kk: "[`strætədʒɪ]", pos: "n.", zh: "策略", ex: "The government should work out an effective strategy for fighting crime." },
-  { unit: "Unit 2", word: "tablet", kk: "[`tæblɪt]", pos: "n.", zh: "藥片；平板", ex: "Take three tablets a day after meals." },
-  { unit: "Unit 2", word: "threat", kk: "[θrɛt]", pos: "n.", zh: "威脅", ex: "Reckless driving poses a serious threat to pedestrians." },
-  { unit: "Unit 2", word: "tourist", kk: "[`tʊrɪst]", pos: "n.", zh: "觀光客", ex: "Tourist attractions are always crowded with tourists during peak season." },
-  { unit: "Unit 2", word: "vision", kk: "[`vɪʒən]", pos: "n.", zh: "視力；遠見", ex: "The boxer lost vision in one of his eyes." },
-  { unit: "Unit 2", word: "volume", kk: "[`vɑljəm]", pos: "n.", zh: "容積；音量", ex: "What is the volume of that container?" },
-  { unit: "Unit 2", word: "yearly", kk: "[`jɪrlɪ]", pos: "adj./adv.", zh: "每年的；每年地", ex: "Frank's yearly income is US$60,000." },
+const SPECIES_CATALOG = [
+  { id: "fox", name: "小狐狸", cat: "normal", body: "round", ear: "point", tail: "bushy" },
+  { id: "rabbit", name: "垂耳兔", cat: "normal", body: "round", ear: "long", tail: "puff" },
+  { id: "cat", name: "小貓咪", cat: "normal", body: "round", ear: "point", tail: "curl" },
+  { id: "dog", name: "小柴犬", cat: "normal", body: "round", ear: "flop", tail: "curl" },
+  { id: "bear", name: "小棕熊", cat: "normal", body: "round", ear: "biground", tail: "puff" },
+  { id: "panda", name: "大熊貓", cat: "normal", body: "round", ear: "biground", tail: "puff" },
+  { id: "raccoon", name: "小浣熊", cat: "normal", body: "round", ear: "point", tail: "bushy" },
+  { id: "elephant", name: "小大象", cat: "normal", body: "round", ear: "fan", tail: "curl" },
+  { id: "cow", name: "荷蘭乳牛", cat: "normal", body: "round", ear: "horn", tail: "curl" },
+  { id: "deer", name: "梅花鹿", cat: "normal", body: "tall", ear: "antler", tail: "puff" },
+  { id: "giraffe", name: "長頸鹿", cat: "normal", body: "tall", ear: "ossicone", tail: "curl" },
+  { id: "lion", name: "小獅王", cat: "normal", body: "round", ear: "mane", tail: "curl" },
+  { id: "pig", name: "粉紅小豬", cat: "normal", body: "round", ear: "flop", tail: "curl" },
+  { id: "sheep", name: "雲朵綿羊", cat: "normal", body: "fluff", ear: "flop", tail: "puff" },
+  { id: "hedgehog", name: "小刺蝟", cat: "normal", body: "spiky", ear: "round", tail: "none" },
+  { id: "penguin", name: "小企鵝", cat: "normal", body: "bird", ear: "none", tail: "none" },
+  { id: "owl", name: "貓頭鷹", cat: "normal", body: "bird", ear: "point", tail: "none" },
+  { id: "rooster", name: "小公雞", cat: "normal", body: "bird", ear: "comb", tail: "fan" },
+  { id: "trex", name: "小暴龍", cat: "dino", body: "round", ear: "ridge", tail: "heavy" },
+  { id: "triceratops", name: "三角龍", cat: "dino", body: "round", ear: "frill", tail: "heavy" },
+  { id: "stegosaurus", name: "小劍龍", cat: "dino", body: "spiky", ear: "plates", tail: "spiketail" },
+  { id: "brachiosaurus", name: "長頸腕龍", cat: "dino", body: "tall", ear: "crest", tail: "heavy" },
+  { id: "pterosaur", name: "翼手龍", cat: "dino", body: "bird", ear: "longcrest", tail: "none" },
+  { id: "mammoth", name: "長毛象", cat: "dino", body: "fluff", ear: "tusk", tail: "puff" },
+  { id: "unicorn", name: "獨角獸", cat: "myth", body: "round", ear: "unihorn", tail: "rainbow" },
+  { id: "pegasus", name: "彩虹飛馬", cat: "myth", body: "round", ear: "winghorn", tail: "rainbow" },
+  { id: "kitsune", name: "九尾靈狐", cat: "myth", body: "round", ear: "point", tail: "multi" },
+  { id: "phoenix", name: "火焰鳳凰", cat: "myth", body: "bird", ear: "crest", tail: "flame" },
+  { id: "xmas_reindeer", name: "聖誕馴鹿", cat: "festival", body: "tall", ear: "antler", tail: "puff" },
+  { id: "halloween_cat", name: "巫師黑貓", cat: "festival", body: "round", ear: "hat", tail: "curl" },
+  { id: "royal_lion", name: "皇冠小獅", cat: "festival", body: "round", ear: "crown", tail: "curl" }
+];
 
-  // Unit 3 (25 words)
-  { unit: "Unit 3", word: "achieve", kk: "[ə`tʃiv]", pos: "v.", zh: "達到，實現", ex: "Jimmy achieved great exam results through studying hard." },
-  { unit: "Unit 3", word: "appeal", kk: "[ə`pil]", pos: "n./v.", zh: "懇求，呼籲；吸引力", ex: "The president made an appeal to the international community for help." },
-  { unit: "Unit 3", word: "attract", kk: "[ə`trækt]", pos: "v.", zh: "吸引", ex: "What attracts me to the job is that I can always learn something new." },
-  { unit: "Unit 3", word: "bride", kk: "[braɪd]", pos: "n.", zh: "新娘", ex: "Mr. Chen stood up and proposed a toast to the bride and groom." },
-  { unit: "Unit 3", word: "cabin", kk: "[`kæbɪn]", pos: "n.", zh: "小木屋；客艙", ex: "There is a log cabin in the forest." },
-  { unit: "Unit 3", word: "cheerful", kk: "[`tʃɪrfəl]", pos: "adj.", zh: "開心的，快樂的", ex: "May really enjoys Richard's company because he is always cheerful." },
-  { unit: "Unit 3", word: "conclusion", kk: "[kən`kluʒən]", pos: "n.", zh: "結論", ex: "Gary and Lisa finally came to the conclusion that June would be best." },
-  { unit: "Unit 3", word: "considerable", kk: "[kən`sɪdərəbl]", pos: "adj.", zh: "相當大的，相當多的", ex: "Social media has a considerable influence on the way people interact." },
-  { unit: "Unit 3", word: "definition", kk: "[ˏdɛfə`nɪʃən]", pos: "n.", zh: "定義，解釋", ex: "A dictionary gives the definitions of words." },
-  { unit: "Unit 3", word: "dip", kk: "[dɪp]", pos: "v./n.", zh: "浸，蘸；游泳；調味醬", ex: "The boy dipped his cookie in the milk." },
-  { unit: "Unit 3", word: "explode", kk: "[ɪk`splod]", pos: "v.", zh: "爆炸；爆發", ex: "A bomb exploded on the bus and killed all the passengers." },
-  { unit: "Unit 3", word: "invent", kk: "[ɪn`vɛnt]", pos: "v.", zh: "發明", ex: "Nikola Tesla invented the first alternating current motor." },
-  { unit: "Unit 3", word: "journey", kk: "[`dʒɝnɪ]", pos: "n./v.", zh: "旅行", ex: "Before going on a journey, Helena packed everything in a big suitcase." },
-  { unit: "Unit 3", word: "learning", kk: "[`lɝnɪŋ]", pos: "n.", zh: "學習", ex: "My part-time job is a great learning experience for me." },
-  { unit: "Unit 3", word: "leopard", kk: "[`lɛpɚd]", pos: "n.", zh: "豹", ex: "Leopards are under threat from illegal hunting." },
-  { unit: "Unit 3", word: "palm", kk: "[pɑm]", pos: "n.", zh: "手掌；棕櫚樹", ex: "The fortune teller read Mia's palm and gave her some advice." },
-  { unit: "Unit 3", word: "permission", kk: "[pɚ`mɪʃən]", pos: "n.", zh: "許可", ex: "Students must get the teacher's permission to leave the classroom." },
-  { unit: "Unit 3", word: "pollute", kk: "[pə`lut]", pos: "v.", zh: "汙染", ex: "The river was polluted by chemicals drained from the nearby factories." },
-  { unit: "Unit 3", word: "presence", kk: "[`prɛzns]", pos: "n.", zh: "出席；存在", ex: "The singer was touched and surprised by the presence of so many fans." },
-  { unit: "Unit 3", word: "quit", kk: "[kwɪt]", pos: "v.", zh: "停止；放棄", ex: "Tina has decided to quit as CEO of the Taiwan branch." },
-  { unit: "Unit 3", word: "staff", kk: "[stæf]", pos: "n./v.", zh: "全體員工；任職", ex: "This kindergarten has a teaching staff of five." },
-  { unit: "Unit 3", word: "straw", kk: "[strɔ]", pos: "n.", zh: "稻草；吸管", ex: "The little girl is putting on a straw hat with a ribbon bow." },
-  { unit: "Unit 3", word: "tap", kk: "[tæp]", pos: "v./n.", zh: "輕拍，輕敲；水龍頭", ex: "Stacey tapped me on the left shoulder." },
-  { unit: "Unit 3", word: "warn", kk: "[wɔrn]", pos: "v.", zh: "警告，提醒", ex: "People are warned against swimming in the polluted river." },
-  { unit: "Unit 3", word: "zone", kk: "[zon]", pos: "n./v.", zh: "地區；劃分區域", ex: "Both Taiwan and Japan are located in earthquake zones." }
+const PALETTE_CATALOG = [
+  { primary: "#fed7aa", secondary: "#fb923c", cheek: "#fda4af" },
+  { primary: "#fecdd3", secondary: "#f472b6", cheek: "#fb7185" },
+  { primary: "#bae6fd", secondary: "#38bdf8", cheek: "#f9a8d4" },
+  { primary: "#bbf7d0", secondary: "#4ade80", cheek: "#fda4af" },
+  { primary: "#fef08a", secondary: "#facc15", cheek: "#fca5a5" },
+  { primary: "#e9d5ff", secondary: "#c084fc", cheek: "#f9a8d4" },
+  { primary: "#f5d0fe", secondary: "#e879f9", cheek: "#fda4af" },
+  { primary: "#e2e8f0", secondary: "#94a3b8", cheek: "#fda4af" },
+  { primary: "#fde68a", secondary: "#d97706", cheek: "#fca5a5" },
+  { primary: "#ffffff", secondary: "#cbd5e1", cheek: "#f9a8d4" }
 ];
 
 /* ==========================================================================
-   2. 全自動「字首 / 字根 / 字尾」智慧拆解引擎 (保證 100% 試算表單字可配種)
+   2. 福利社 244 種商品資料（10 扭蛋 + 100 牧場建築 + 100 動物頭飾 + 34 產幣升級）
    ========================================================================== */
-const KNOWN_PREFIXES = [
-  { m: "inter", g: "在…之間" }, { m: "trans", g: "跨越/轉移" }, { m: "super", g: "超級/在上方" },
-  { m: "under", g: "在…之下" }, { m: "anti", g: "反對/對抗" }, { m: "auto", g: "自動/自己" },
-  { m: "over", g: "過度/在上方" }, { m: "fore", g: "在前面/預先" }, { m: "post", g: "在…之後" },
-  { m: "semi", g: "一半/部分" }, { m: "com", g: "共同/一起" }, { m: "con", g: "共同/完全" },
-  { m: "col", g: "共同/聚集" }, { m: "cor", g: "共同/相互" }, { m: "dis", g: "否定/分開" },
-  { m: "mis", g: "錯誤/不當" }, { m: "non", g: "非/無" }, { m: "out", g: "向外/超越" },
-  { m: "pre", g: "在…之前" }, { m: "pro", g: "向前/支持" }, { m: "sub", g: "在…下面" },
-  { m: "per", g: "貫穿/徹底" }, { m: "ex", g: "向外/前任" }, { m: "en", g: "使成為/進入" },
-  { m: "em", g: "使成為/進入" }, { m: "in", g: "向內/否定" }, { m: "im", g: "向內/否定" },
-  { m: "re", g: "再次/向後" }, { m: "un", g: "不/解除" }, { m: "de", g: "向下/去除" },
-  { m: "bi", g: "兩個/雙重" }, { m: "co", g: "共同" }, { m: "ad", g: "朝向/加強" },
-  { m: "at", g: "朝向" }, { m: "ap", g: "朝向" }, { m: "ac", g: "朝向" }
-];
+const SHOP_ITEMS = (() => {
+  const items = [];
 
-const KNOWN_SUFFIXES = [
-  { m: "ation", g: "名詞(行為/狀態)" }, { m: "ition", g: "名詞(狀態)" }, { m: "sion", g: "名詞(動作/結果)" },
-  { m: "tion", g: "名詞(動作/狀態)" }, { m: "ment", g: "名詞(結果/機構)" }, { m: "ness", g: "名詞(性質)" },
-  { m: "ship", g: "名詞(身分/關係)" }, { m: "hood", g: "名詞(時期/狀態)" }, { m: "able", g: "形容詞(能夠…的)" },
-  { m: "ible", g: "形容詞(能夠…的)" }, { m: "less", g: "形容詞(沒有…的)" }, { m: "ence", g: "名詞(性質/狀態)" },
-  { m: "ance", g: "名詞(性質/狀態)" }, { m: "ward", g: "副詞(朝向…)" }, { m: "ful", g: "形容詞(充滿…的)" },
-  { m: "ous", g: "形容詞(具有…的)" }, { m: "ive", g: "形容詞(有…傾向)" }, { m: "ing", g: "名詞/形容詞" },
-  { m: "ish", g: "動詞/形容詞" }, { m: "ist", g: "名詞(…專家/者)" }, { m: "ism", g: "名詞(…主義)" },
-  { m: "ize", g: "動詞(使…化)" }, { m: "ate", g: "動詞/形容詞" }, { m: "ity", g: "名詞(性質)" },
-  { m: "age", g: "名詞(集合/狀態)" }, { m: "ery", g: "名詞(場所/性質)" }, { m: "ory", g: "形容詞/名詞" },
-  { m: "ary", g: "形容詞/名詞" }, { m: "al", g: "形容詞/名詞" }, { m: "ic", g: "形容詞(…的)" },
-  { m: "ly", g: "副詞/形容詞" }, { m: "er", g: "名詞(人/物)" }, { m: "or", g: "名詞(人/器)" },
-  { m: "en", g: "動詞(使…)" }, { m: "ty", g: "名詞(狀態)" }, { m: "y", g: "形容詞/名詞" }
-];
+  // 10 種單字扭蛋盲盒
+  const gachas = [
+    { id: "gacha_unit", name: "本單元單字扭蛋", icon: "🥚", price: 35, desc: "隨機孵出目前所選單元尚未解鎖的單字夥伴！", gachaMode: "unit" },
+    { id: "gacha_all", name: "全冊精選單字蛋", icon: "🎁", price: 45, desc: "從全冊題庫中隨機孵出一位尚未解鎖的單字夥伴！", gachaMode: "all" },
+    { id: "gacha_dino", name: "史前恐龍化石蛋", icon: "🦕", price: 65, desc: "高機率孵出恐龍與古生物造型的單字夥伴！", gachaMode: "dino" },
+    { id: "gacha_myth", name: "傳說神話幻獸蛋", icon: "🦄", price: 80, desc: "高機率孵出獨角獸、飛馬、鳳凰等傳說夥伴！", gachaMode: "myth" },
+    { id: "gacha_fest", name: "節慶限定驚喜蛋", icon: "🎄", price: 75, desc: "孵出戴著聖誕鹿角、巫師帽或皇冠的限定夥伴！", gachaMode: "festival" },
+    { id: "gacha_double", name: "雙倍金幣幸運蛋", icon: "✨", price: 90, desc: "孵出新單字並額外返還 20～50 枚幸運金幣！", gachaMode: "lucky" },
+    { id: "gacha_prefix", name: "字首大師神秘盒", icon: "🔵", price: 50, desc: "優先孵出帶有常見字首（pre-/re-/un-/tele-）的單字！", gachaMode: "all" },
+    { id: "gacha_root", name: "字根博士神秘盒", icon: "🟢", price: 50, desc: "優先孵出核心字根單字夥伴！", gachaMode: "all" },
+    { id: "gacha_suffix", name: "字尾達人神秘盒", icon: "🩷", price: 50, desc: "優先孵出帶有詞性字尾的單字夥伴！", gachaMode: "all" },
+    { id: "gacha_golden", name: "黃金皇家奇蹟蛋", icon: "👑", price: 120, desc: "必出未解鎖單字並附贈 +60 牧場金幣紅包！", gachaMode: "lucky" }
+  ];
+  gachas.forEach(g => items.push({ ...g, cat: "gacha", bonus: 0 }));
 
-/**
- * 將任意英文單字自動拆解成 2~3 張構詞卡 (type: 'prefix' | 'root' | 'suffix')
- * 確保無字首字尾的基礎單字（如 cave, bamboo）也能自然切分成 2 張核心拼讀卡
- */
-function decomposeWordToCards(rawWord, zhMeaning) {
-  const w = rawWord.toLowerCase().replace(/[^a-z]/g, "");
-  if (!w) return [];
+  // 100 種牧場建築與景觀
+  const specialDecors = [
+    { id: "decor_pond", name: "荷花錦鯉小池塘", icon: "🪷", price: 80, bonus: 15, desc: "在草地左下角建造清澈荷花池，全牧場產幣 +15%！" },
+    { id: "decor_windmill", name: "荷蘭旋轉大風車", icon: "🌬️", price: 120, bonus: 20, desc: "草地左側豎立會轉動的荷蘭風車，全牧場產幣 +20%！" },
+    { id: "decor_rainbow", name: "晴空七彩大彩虹", icon: "🌈", price: 150, bonus: 25, desc: "牧場天空掛起七色彩虹拱門，全牧場產幣 +25%！" },
+    { id: "decor_balloon", name: "單字探險熱氣球", icon: "🎈", price: 180, bonus: 30, desc: "天空飄浮可愛熱氣球，全牧場產幣 +30%！" }
+  ];
+  specialDecors.forEach(d => items.push({ ...d, cat: "decor" }));
 
-  let foundPrefix = null;
-  let foundSuffix = null;
-  let stem = w;
-
-  // 1. 嘗試匹配字首（保留至少 3 個字母給詞幹）
-  for (const p of KNOWN_PREFIXES) {
-    if (stem.startsWith(p.m) && stem.length - p.m.length >= 3) {
-      foundPrefix = p;
-      stem = stem.slice(p.m.length);
-      break;
-    }
-  }
-
-  // 2. 嘗試匹配字尾（保留至少 2 個字母給詞幹）
-  for (const s of KNOWN_SUFFIXES) {
-    if (stem.endsWith(s.m) && stem.length - s.m.length >= 2) {
-      foundSuffix = s;
-      stem = stem.slice(0, stem.length - s.m.length);
-      break;
-    }
-  }
-
-  const parts = [];
-  const shortZh = (zhMeaning || "").split(/[；;，,]/)[0].slice(0, 6);
-
-  if (foundPrefix && foundSuffix) {
-    parts.push({ type: "prefix", label: foundPrefix.m + "-", key: `pre:${foundPrefix.m}`, gloss: foundPrefix.g });
-    parts.push({ type: "root", label: stem, key: `root:${stem}`, gloss: `核心(${shortZh})` });
-    parts.push({ type: "suffix", label: "-" + foundSuffix.m, key: `suf:${foundSuffix.m}`, gloss: foundSuffix.g });
-  } else if (foundPrefix) {
-    parts.push({ type: "prefix", label: foundPrefix.m + "-", key: `pre:${foundPrefix.m}`, gloss: foundPrefix.g });
-    parts.push({ type: "root", label: stem, key: `root:${stem}`, gloss: shortZh || "詞幹" });
-  } else if (foundSuffix) {
-    parts.push({ type: "root", label: stem, key: `root:${stem}`, gloss: shortZh || "詞幹" });
-    parts.push({ type: "suffix", label: "-" + foundSuffix.m, key: `suf:${foundSuffix.m}`, gloss: foundSuffix.g });
-  } else {
-    // 沒有常見前後綴的單字：依音節/母音群自然切分為 2 張「字根拼讀卡」，保證 100% 可配種！
-    const splitIdx = findNaturalSyllableSplit(w);
-    const left = w.slice(0, splitIdx);
-    const right = w.slice(splitIdx);
-    parts.push({ type: "root", label: left + "·", key: `root:${left}`, gloss: `前部(${shortZh})` });
-    parts.push({ type: "root", label: "·" + right, key: `root:${right}`, gloss: `後部(${w})` });
-  }
-
-  return parts;
-}
-
-function findNaturalSyllableSplit(w) {
-  if (w.length <= 3) return Math.max(1, Math.floor(w.length / 2));
-  const vowels = "aeiouy";
-  const mid = Math.floor(w.length / 2);
-  // 在中間附近尋找子音與母音交界處
-  for (let offset = 0; offset <= 2; offset++) {
-    for (const dir of [0, 1, -1]) {
-      const i = mid + offset * dir;
-      if (i > 1 && i < w.length - 1) {
-        if (!vowels.includes(w[i - 1]) && vowels.includes(w[i])) return i;
-        if (vowels.includes(w[i - 1]) && !vowels.includes(w[i])) return i;
-      }
-    }
-  }
-  return mid;
-}
-
-/* ==========================================================================
-   3. 4,500+ 單字確定性動物基因庫 (現代動物 / 恐龍 / 神話獸 / 節慶限定)
-   ========================================================================== */
-const SPECIES_POOL = [
-  // 現代動物 (40種)
-  { id: "cow", name: "乳牛", cat: "modern", body: "quad", ear: "horn", tail: "tuft" },
-  { id: "pig", name: "小豬", cat: "modern", body: "round", ear: "flop", tail: "curl" },
-  { id: "sheep", name: "綿羊", cat: "modern", body: "fluff", ear: "side", tail: "puff" },
-  { id: "chick", name: "小雞", cat: "modern", body: "bird", ear: "comb", tail: "feather" },
-  { id: "rabbit", name: "垂耳兔", cat: "modern", body: "round", ear: "long", tail: "puff" },
-  { id: "dog", name: "柴犬", cat: "modern", body: "quad", ear: "point", tail: "curl" },
-  { id: "cat", name: "橘貓", cat: "modern", body: "quad", ear: "point", tail: "long" },
-  { id: "alpaca", name: "草泥馬", cat: "modern", body: "tall", ear: "point", tail: "puff" },
-  { id: "panda", name: "大熊貓", cat: "modern", body: "bear", ear: "round", tail: "puff" },
-  { id: "koala", name: "無尾熊", cat: "modern", body: "bear", ear: "biground", tail: "none" },
-  { id: "fox", name: "赤狐", cat: "modern", body: "quad", ear: "point", tail: "bushy" },
-  { id: "hedgehog", name: "小刺蝟", cat: "modern", body: "spiky", ear: "small", tail: "none" },
-  { id: "penguin", name: "國王企鵝", cat: "modern", body: "bird", ear: "none", tail: "short" },
-  { id: "otter", name: "海獺", cat: "modern", body: "quad", ear: "small", tail: "flat" },
-  { id: "capybara", name: "水豚君", cat: "modern", body: "round", ear: "small", tail: "none" },
-  { id: "deer", name: "梅花鹿", cat: "modern", body: "tall", ear: "antler", tail: "puff" },
-  { id: "squirrel", name: "松鼠", cat: "modern", body: "round", ear: "point", tail: "bushy" },
-  { id: "duck", name: "柯爾鴨", cat: "modern", body: "bird", ear: "none", tail: "short" },
-  { id: "frog", name: "樹蛙", cat: "modern", body: "round", ear: "eyes", tail: "none" },
-  { id: "bear", name: "棕熊", cat: "modern", body: "bear", ear: "round", tail: "puff" },
-  { id: "lion", name: "小獅子", cat: "modern", body: "quad", ear: "mane", tail: "tuft" },
-  { id: "tiger", name: "小老虎", cat: "modern", body: "quad", ear: "round", tail: "long" },
-  { id: "elephant", name: "小象", cat: "modern", body: "round", ear: "fan", tail: "tuft" },
-  { id: "giraffe", name: "長頸鹿", cat: "modern", body: "tall", ear: "ossicone", tail: "tuft" },
-  { id: "hippo", name: "河馬", cat: "modern", body: "round", ear: "small", tail: "short" },
-  { id: "owl", name: "貓頭鷹", cat: "modern", body: "bird", ear: "tuft", tail: "feather" },
-  { id: "seal", name: "海豹", cat: "modern", body: "round", ear: "none", tail: "flipper" },
-  { id: "raccoon", name: "浣熊", cat: "modern", body: "quad", ear: "point", tail: "ring" },
-  { id: "sloth", name: "樹懶", cat: "modern", body: "bear", ear: "none", tail: "none" },
-  { id: "flamingo", name: "紅鶴", cat: "modern", body: "bird", ear: "none", tail: "feather" },
-
-  // 史前恐龍與古生物 (14種)
-  { id: "trex", name: "霸王龍", cat: "dino", body: "dino", ear: "ridge", tail: "heavy" },
-  { id: "triceratops", name: "三角龍", cat: "dino", body: "quad", ear: "frill", tail: "heavy" },
-  { id: "stegosaurus", name: "劍龍", cat: "dino", body: "quad", ear: "plates", tail: "spiketail" },
-  { id: "brachiosaurus", name: "腕龍", cat: "dino", body: "tall", ear: "crest", tail: "heavy" },
-  { id: "pterosaur", name: "翼手龍", cat: "dino", body: "bird", ear: "crest", tail: "short" },
-  { id: "ankylosaurus", name: "甲龍", cat: "dino", body: "spiky", ear: "horn", tail: "club" },
-  { id: "plesiosaur", name: "蛇頸龍", cat: "dino", body: "tall", ear: "none", tail: "flipper" },
-  { id: "mammoth", name: "長毛象", cat: "dino", body: "fluff", ear: "tusk", tail: "tuft" },
-  { id: "smilodon", name: "劍齒虎", cat: "dino", body: "quad", ear: "fang", tail: "short" },
-  { id: "parasaur", name: "副櫛龍", cat: "dino", body: "dino", ear: "longcrest", tail: "heavy" },
-
-  // 無版權神話與傳說幻獸 (12種)
-  { id: "unicorn", name: "獨角獸", cat: "myth", body: "quad", ear: "unihorn", tail: "rainbow" },
-  { id: "dragon", name: "翡翠飛龍", cat: "myth", body: "dino", ear: "winghorn", tail: "heavy" },
-  { id: "phoenix", name: "烈焰鳳凰", cat: "myth", body: "bird", ear: "crown", tail: "flame" },
-  { id: "pegasus", name: "天馬", cat: "myth", body: "quad", ear: "wing", tail: "bushy" },
-  { id: "griffin", name: "獅鷲", cat: "myth", body: "quad", ear: "wing", tail: "tuft" },
-  { id: "kitsune", name: "九尾靈狐", cat: "myth", body: "quad", ear: "point", tail: "multi" },
-  { id: "kirin", name: "祥瑞麒麟", cat: "myth", body: "tall", ear: "antler", tail: "flame" },
-  { id: "yeti", name: "雪山毛怪", cat: "myth", body: "fluff", ear: "horn", tail: "none" },
-
-  // 10大節慶隱藏版限定 (10種)
-  { id: "cny_lion", name: "舞獅寶寶", cat: "festival", fest: "🧧 農曆新年", body: "fluff", ear: "crown", tail: "tuft" },
-  { id: "lantern_rabbit", name: "元宵花燈兔", cat: "festival", fest: "🏮 元宵節", body: "round", ear: "long", tail: "puff" },
-  { id: "valentine_bear", name: "愛心邱比特熊", cat: "festival", fest: "💝 情人節", body: "bear", ear: "wing", tail: "puff" },
-  { id: "easter_bunny", name: "復活節彩蛋兔", cat: "festival", fest: "🥚 復活節", body: "round", ear: "long", tail: "puff" },
-  { id: "dragonboat_dino", name: "端午龍舟龍", cat: "festival", fest: "🐉 端午節", body: "dino", ear: "crown", tail: "flame" },
-  { id: "tanabata_deer", name: "七夕星河鹿", cat: "festival", fest: "🌌 七夕", body: "tall", ear: "antler", tail: "rainbow" },
-  { id: "midautumn_jade", name: "中秋月餅玉兔", cat: "festival", fest: "🌕 中秋節", body: "round", ear: "long", tail: "puff" },
-  { id: "halloween_cat", name: "萬聖南瓜黑貓", cat: "festival", fest: "🎃 萬聖節", body: "quad", ear: "hat", tail: "long" },
-  { id: "thanksgiving_turkey", name: "感恩節火雞", cat: "festival", fest: "🦃 感恩節", body: "bird", ear: "comb", tail: "fan" },
-  { id: "xmas_reindeer", name: "聖誕紅鼻馴鹿", cat: "festival", fest: "🎄 聖誕節", body: "tall", ear: "antler", tail: "puff" }
-];
-
-const COLOR_PALETTES = [
-  { name: "奶油白", primary: "#fffbeb", secondary: "#fde68a", cheek: "#fda4af" },
-  { name: "蜜桃粉", primary: "#fbcfe8", secondary: "#f472b6", cheek: "#fb7185" },
-  { name: "晴空藍", primary: "#bae6fd", secondary: "#38bdf8", cheek: "#f472b6" },
-  { name: "薄荷綠", primary: "#bbf7d0", secondary: "#4ade80", cheek: "#fb7185" },
-  { name: "薰衣草紫", primary: "#e9d5ff", secondary: "#c084fc", cheek: "#f472b6" },
-  { name: "焦糖棕", primary: "#fed7aa", secondary: "#d97706", cheek: "#fb7185" },
-  { name: "檸檬黃", primary: "#fef08a", secondary: "#eab308", cheek: "#fb7185" },
-  { name: "珊瑚橘", primary: "#ffedd5", secondary: "#fb923c", cheek: "#f43f5e" },
-  { name: "抹茶綠", primary: "#d9f99d", secondary: "#65a30d", cheek: "#fb7185" },
-  { name: "星空靛", primary: "#c7d2fe", secondary: "#6366f1", cheek: "#f472b6" },
-  { name: "草莓紅", primary: "#fecdd3", secondary: "#f43f5e", cheek: "#fda4af" },
-  { name: "銀月灰", primary: "#e2e8f0", secondary: "#94a3b8", cheek: "#f472b6" }
-];
-
-function hashString(str) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/**
- * 根據單字產生確定性且豐富的動物基因（4,500字以上也不會單調重複）
- */
-function generateAnimalGene(word, idx) {
-  const h1 = hashString(word.toLowerCase());
-  const h2 = hashString(word.toLowerCase() + "_palette");
-
-  // 決定稀有度與類別：約 14% 恐龍、10% 神話、10% 節慶限定、66% 現代可愛動物
-  const mod = h1 % 100;
-  let pool;
-  let rarity = "普通";
-  let income = 5;
-
-  if (mod < 10) {
-    pool = SPECIES_POOL.filter(s => s.cat === "festival");
-    rarity = "節慶限定";
-    income = 18;
-  } else if (mod < 20) {
-    pool = SPECIES_POOL.filter(s => s.cat === "myth");
-    rarity = "傳說神話";
-    income = 15;
-  } else if (mod < 34) {
-    pool = SPECIES_POOL.filter(s => s.cat === "dino");
-    rarity = "史前稀有";
-    income = 12;
-  } else {
-    pool = SPECIES_POOL.filter(s => s.cat === "modern");
-    rarity = "經典牧場";
-    income = 6;
-  }
-
-  const species = pool[h1 % pool.length];
-  const palette = COLOR_PALETTES[(h2 + idx) % COLOR_PALETTES.length];
-  const variantNum = ((h1 >> 8) % 9) + 1;
-
-  return {
-    species,
-    palette,
-    rarity,
-    income,
-    displayTitle: `${palette.name}${species.name}`,
-    code: `#${String(idx + 1).padStart(3, "0")}`
-  };
-}
-
-/* ==========================================================================
-   4. Google 試算表 CSV 解析器（支援方案一網址自動轉換與智慧表頭偵測）
-   ========================================================================== */
-function normalizeGoogleSheetUrl(rawUrl) {
-  const url = (rawUrl || "").trim();
-  if (!url) return "";
-
-  // 若已經是發布到網路的 pub?output=csv 或 export?format=csv，直接回傳
-  if (url.includes("output=csv") || url.includes("format=csv")) {
-    return url;
-  }
-
-  // 若老師貼的是「發布到網路」但選成網頁(pubhtml)，自動轉成 CSV
-  if (url.includes("/pubhtml")) {
-    return url.replace("/pubhtml", "/pub?output=csv");
-  }
-
-  // 若老師貼的是「一般分享連結」https://docs.google.com/spreadsheets/d/{ID}/edit...
-  const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  if (match && match[1]) {
-    const gidMatch = url.match(/gid=([0-9]+)/);
-    const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
-    return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv${gidParam}`;
-  }
-
-  return url;
-}
-
-/**
- * 標準 RFC4180 CSV 解析器（完整處理引號內逗號、換行與雙引號跳脫）
- */
-function parseCSVText(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const next = text[i + 1];
-
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
-      }
-    } else {
-      if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ",") {
-        row.push(cell.trim());
-        cell = "";
-      } else if (ch === "\r" && next === "\n") {
-        row.push(cell.trim());
-        rows.push(row);
-        row = [];
-        cell = "";
-        i++;
-      } else if (ch === "\n" || ch === "\r") {
-        row.push(cell.trim());
-        rows.push(row);
-        row = [];
-        cell = "";
-      } else {
-        cell += ch;
-      }
-    }
-  }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell.trim());
-    rows.push(row);
-  }
-  return rows;
-}
-
-/**
- * 將二維 CSV 陣列轉換為單字庫物件陣列
- * 自動偵測表頭所在列（相容我們 Excel 第 4 列為表頭，或第 1 列直接為表頭的試算表）
- */
-function extractVocabularyFromRows(rows) {
-  let headerRowIdx = -1;
-  let colMap = { unit: -1, word: -1, kk: -1, pos: -1, zh: -1, ex: -1 };
-
-  for (let r = 0; r < Math.min(rows.length, 15); r++) {
-    const cells = rows[r].map(c => c.toLowerCase().replace(/\s+/g, ""));
-    const wIdx = cells.findIndex(c => c.includes("單字") || c === "word" || c.includes("vocabulary"));
-    const zIdx = cells.findIndex(c => c.includes("中文") || c.includes("釋義") || c === "meaning" || c === "definition");
-
-    if (wIdx !== -1 && zIdx !== -1) {
-      headerRowIdx = r;
-      colMap.word = wIdx;
-      colMap.zh = zIdx;
-      colMap.unit = cells.findIndex(c => c.includes("單元") || c === "unit");
-      colMap.kk = cells.findIndex(c => c.includes("kk") || c.includes("音標"));
-      colMap.pos = cells.findIndex(c => c.includes("詞性") || c === "pos");
-      colMap.ex = cells.findIndex(c => c.includes("例句") || c.includes("example"));
-      break;
-    }
-  }
-
-  if (headerRowIdx === -1) {
-    throw new Error("找不到「單字 (Word)」與「中文釋義」欄位，請確認試算表工作表是否包含單字表格。");
-  }
-
-  const result = [];
-  const seenWords = new Set();
-
-  for (let r = headerRowIdx + 1; r < rows.length; r++) {
-    const row = rows[r];
-    if (!row || row.length <= colMap.word) continue;
-
-    const rawWord = (row[colMap.word] || "").trim();
-    const rawZh = (row[colMap.zh] || "").trim();
-    if (!rawWord || !rawZh) continue;
-    // 排除統計列或非英文標題列
-    if (!/[a-zA-Z]/.test(rawWord)) continue;
-
-    const cleanKey = rawWord.toLowerCase();
-    if (seenWords.has(cleanKey)) continue;
-    seenWords.add(cleanKey);
-
-    const unitVal = colMap.unit !== -1 && row[colMap.unit] ? row[colMap.unit].trim() : "Unit 1";
-    const kkVal = colMap.kk !== -1 && row[colMap.kk] ? row[colMap.kk].trim() : "";
-    const posVal = colMap.pos !== -1 && row[colMap.pos] ? row[colMap.pos].trim() : "";
-    const exVal = colMap.ex !== -1 && row[colMap.ex] ? row[colMap.ex].trim() : `Let's learn the word "${rawWord}" in our ranch!`;
-
-    result.push({
-      unit: unitVal,
-      word: rawWord,
-      kk: kkVal,
-      pos: posVal,
-      zh: rawZh,
-      ex: exVal
+  const decorTemplates = [
+    ["春日粉紅櫻花樹", "🌸"], ["黃金向日葵花田", "🌻"], ["童話白雲小城堡", "🏰"], ["星空巨蛋天文台", "🔭"],
+    ["夢幻旋轉木馬", "🎠"], ["高空觀景摩天輪", "🎡"], ["森林探險小樹屋", "🌳"], ["溫暖露營營火堆", "🔥"],
+    ["海邊條紋燈塔", "🗼"], ["日式鳥居祈福門", "⛩️"], ["古老許願石噴泉", "⛲"], ["黃金稻草堆穀倉", "🌾"],
+    ["有機紅蘋果果園", "🍎"], ["甜蜜草莓溫室棚", "🍓"], ["香濃咖啡小木屋", "☕"], ["彩虹糖果小賣部", "🍭"],
+    ["魔法水晶許願池", "🔮"], ["恐龍化石展示館", "🦴"], ["愛心玫瑰花拱門", "🌹"], ["可愛蘑菇小精靈屋", "🍄"],
+    ["竹林熊貓休息亭", "🎋"], ["雪山溫泉湯屋", "♨️"], ["音樂旋律噴水池", "🎶"], ["太陽能風力發電機", "⚡"],
+    ["郵政信箱與長椅", "📮"], ["農夫市集遮陽棚", "🎪"], ["小橋流水木棧道", "🌉"], ["星空露營帳篷", "⛺"],
+    ["黃金向日葵風向標", "🧭"], ["蜜蜂採蜜木箱屋", "🐝"], ["蝴蝶翩翩薰衣草田", "🦋"], ["南瓜豐收馬車", "🎃"]
+  ];
+  for (let i = 0; i < 96; i++) {
+    const [baseName, icon] = decorTemplates[i % decorTemplates.length];
+    const tier = Math.floor(i / decorTemplates.length) + 1;
+    const suffix = tier === 1 ? "" : (tier === 2 ? "・豪華版" : "・傳說版");
+    const price = 60 + i * 15;
+    const bonus = 5 + (i % 6) * 2;
+    items.push({
+      id: `decor_extra_${i + 1}`,
+      cat: "decor",
+      name: `${baseName}${suffix}`,
+      icon,
+      price,
+      bonus,
+      desc: `佈置於牧場草地的精緻景觀，永久提升全牧場產幣 +${bonus}%！`
     });
   }
 
-  if (result.length === 0) {
-    throw new Error("試算表中沒有解析到有效英文單字，請檢查工作表內容。");
+  // 100 種動物可愛頭飾
+  const specialHats = [
+    { id: "hat_bow", name: "粉紅蝴蝶結", icon: "🎀", price: 60, hatType: "bow", desc: "為牧場所有小動物戴上甜美粉紅蝴蝶結！" },
+    { id: "hat_tophat", name: "紳士高禮帽", icon: "🎩", price: 90, hatType: "tophat", desc: "為牧場所有小動物戴上英倫紳士高禮帽！" },
+    { id: "hat_crown", name: "黃金國王小皇冠", icon: "👑", price: 140, hatType: "crown", desc: "為牧場所有小動物戴上閃亮黃金皇冠！" }
+  ];
+  specialHats.forEach(h => items.push({ ...h, cat: "hat", bonus: 0 }));
+
+  const hatTemplates = [
+    ["星空魔法師尖帽", "🧙"], ["大學畢業學士帽", "🎓"], ["快樂生日派對帽", "🥳"], ["聖誕老人紅絨帽", "🎅"],
+    ["純白天使小光環", "😇"], ["酷炫墨鏡造型", "😎"], ["海盜船長三角帽", "🏴‍☠️"], ["廚師高高白帽", "👨‍🍳"],
+    ["偵探格子獵鹿帽", "🕵️"], ["太空人透明頭盔", "👩‍🚀"], ["西部牛仔皮革帽", "🤠"], ["草編遮陽農夫帽", "👒"],
+    ["小惡魔可愛犄角", "😈"], ["獨角獸彩虹髮箍", "🦄"], ["兔耳朵萌萌頭飾", "🐰"], ["熊貓耳朵毛絨帽", "🐼"],
+    ["青蛙大眼連帽套", "🐸"], ["小恐龍尖刺頭套", "🦖"], ["大白鯊魚鰭頭套", "🦈"], ["珍珠奶茶吸管飾", "🧋"],
+    ["草莓奶油蛋糕帽", "🍰"], ["黃金招財貓鈴鐺", "🔔"], ["幸運四葉草髮夾", "🍀"], ["向日葵笑臉頭套", "🌻"],
+    ["小紅花清新髮飾", "🌺"], ["愛心丘比特頭箍", "💘"], ["閃電英雄面具飾", "⚡"], ["音樂耳機潮牌帽", "🎧"],
+    ["皇室珍珠貝殼冠", "🐚"], ["櫻花和風髮簪飾", "🌸"], ["南瓜傑克萬聖帽", "🎃"], ["元宇宙VR眼罩", "🥽"],
+    ["永恆鑽石皇冠飾", "💎"]
+  ];
+  for (let i = 0; i < 97; i++) {
+    const [baseName, icon] = hatTemplates[i % hatTemplates.length];
+    const tier = Math.floor(i / hatTemplates.length) + 1;
+    const suffix = tier === 1 ? "" : (tier === 2 ? " II" : " III");
+    items.push({
+      id: `hat_extra_${i + 1}`,
+      cat: "hat",
+      name: `${baseName}${suffix}`,
+      icon,
+      price: 55 + i * 12,
+      bonus: 0,
+      hatType: `custom_hat_${i + 1}`,
+      desc: `購買後可隨時一鍵為全牧場動物換上「${baseName}${suffix}」！`
+    });
   }
 
-  return result;
-}
+  // 34 種產幣與牧場升級道具
+  const boostNames = [
+    "有機營養牧草田", "黃金自動灑水器", "賢者單字水晶球", "智慧語音擴音器",
+    "雙倍金幣幸運符", "牧場太陽能電池", "超級營養飼料槽", "微風吹拂風鈴陣",
+    "星光祝福許願瓶", "博士單字放大鏡", "彩虹露水收集器", "黃金鈴鐺項圈組",
+    "古生物考古羅盤", "神話幻獸契約書", "歡樂音樂留聲機", "全自動擠奶機器人",
+    "奇蹟生長營養液", "牧場高速傳送門", "鑽石級金庫保險箱", "知識殿堂紀念碑"
+  ];
+  for (let i = 0; i < 34; i++) {
+    const baseName = boostNames[i % boostNames.length];
+    const lv = Math.floor(i / boostNames.length) + 1;
+    const bonus = 10 + (i % 5) * 5;
+    items.push({
+      id: `boost_${i + 1}`,
+      cat: "boost",
+      name: `${baseName} Lv.${lv}`,
+      icon: i % 2 === 0 ? "⚡" : "🌟",
+      price: 70 + i * 25,
+      bonus,
+      desc: `牧場科技永久升級！全體動物產幣速度永久 +${bonus}%！`
+    });
+  }
+
+  return items;
+})();
 
 /* ==========================================================================
-   5. 遊戲全域狀態與資料庫建構
+   3. 遊戲全域狀態與核心變數
    ========================================================================== */
-const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv';
-const STORAGE_KEY_SAVE = "wordRanch_save_v3";
-const STORAGE_KEY_CLOUD_URL = "wordRanch_cloudUrl_v3";
-const STORAGE_KEY_CACHED_WORDS = "wordRanch_cachedWords_v3";
+let wordDatabase = [];
+let unitList = [];
+let cardDeck = [];
+let currentUnit = "Unit 1";
+let currentCardFilter = "all";
+let selectedCards = [];
 
-let wordDatabase = []; // 完整單字庫（含自動拆解詞卡與動物基因）
-let unitList = [];     // 單元清單
-let unitCardsMap = {}; // { [unit]: Card[] }
-let currentUnit = "";
-let cardFilter = "all";
-let selectedSlots = [null, null, null]; // 育種槽位 0, 1, 2
 let dexPage = 1;
 const DEX_PAGE_SIZE = 24;
 
-let gameState = {
-  coins: 120,
-  unlockedWords: {}, // { [wordLower]: { count, unlockedAt } }
-  grazingWords: [],  // 最多 100 隻在牧場草地上散步的單字 key
-  lastCoinTick: Date.now(),
-  ownedItems: [],    // 已購買的福利社道具 ID
-  equippedHat: "none" // 目前全牧場動物配戴的頭飾 ID
-};
-
 let shopCategory = "all";
 let shopPage = 1;
-const SHOP_PAGE_SIZE = 12;
-
-function buildShopCatalog244() {
-  const items = [
-    // 1. 扭蛋與盲盒類 (10 種，可重複兌換)
-    { id: "gacha_unit", cat: "gacha", repeatable: true, icon: "🥚", name: "本單元神秘單字蛋", desc: "隨機孵化 1 隻目前單元尚未解鎖的單字動物（若全滿則隨機升星）！", price: 60 },
-    { id: "gacha_all", cat: "gacha", repeatable: true, icon: "🎁", name: "全題庫驚喜轉蛋", desc: "從整個題庫隨機孵出 1 隻尚未收錄的單字夥伴！", price: 80 },
-    { id: "gacha_dino", cat: "gacha", repeatable: true, icon: "🦖", name: "侏羅紀恐龍化石蛋", desc: "保證孵出霸王龍、三角龍、長毛象等史前古生物單字夥伴！", price: 140 },
-    { id: "gacha_myth", cat: "gacha", repeatable: true, icon: "🦄", name: "奧林帕斯神話幻獸蛋", desc: "保證孵出獨角獸、翡翠飛龍、鳳凰、九尾靈狐等傳說幻獸！", price: 160 },
-    { id: "gacha_festival", cat: "gacha", repeatable: true, icon: "🏮", name: "十大節慶限定版盲盒", desc: "保證孵出農曆新年舞獅、聖誕馴鹿、萬聖黑貓等節慶限定版！", price: 180 },
-    { id: "gacha_rare", cat: "gacha", repeatable: true, icon: "👑", name: "史前與神話黃金蛋", desc: "高機率直接孵出全題庫中的恐龍、神話幻獸或節慶限定版夥伴！", price: 150 },
-    { id: "gacha_starup", cat: "gacha", repeatable: true, icon: "⭐", name: "牧場夥伴升星糖果", desc: "隨機為一隻已解鎖動物提升 1 顆星等，永久增加它的產幣速度！", price: 90 },
-    { id: "gacha_coinbag", cat: "gacha", repeatable: true, icon: "💰", name: "幸運農夫招財福袋", desc: "打開可隨機獲得 50 ～ 250 枚金幣，試試你的牧場好手氣！", price: 100 },
-    { id: "gacha_double", cat: "gacha", repeatable: true, icon: "🐣", name: "雙黃蛋奇蹟孵化器", desc: "一次連續孵出 2 隻單字動物，快速擴充你的牧場陣容！", price: 130 },
-    { id: "gacha_master", cat: "gacha", repeatable: true, icon: "💎", name: "鑽石宗師全圖鑑蛋", desc: "直接孵出尚未解鎖的稀有單字動物並額外贈送 25 枚金幣！", price: 200 },
-
-    // 2. 牧場建築與景觀類 (共 100 種不重複建築與景觀)
-    { id: "decor_pond", cat: "decor", repeatable: false, icon: "🪷", name: "荷花錦鯉小池塘", desc: "在牧場左下方建造清澈小池塘，並永久提升全牧場產幣 +8%！", price: 100, bonusPct: 8 },
-    { id: "decor_windmill", cat: "decor", repeatable: false, icon: "🌬️", name: "荷蘭旋轉大風車", desc: "在牧場草地建造會轉動的可愛風車塔，並永久提升全牧場產幣 +12%！", price: 180, bonusPct: 12 },
-    { id: "decor_rainbow", cat: "decor", repeatable: false, icon: "🌈", name: "晴空七彩大彩虹", desc: "在藍天掛上夢幻七色彩虹拱門，並永久提升全牧場產幣 +15%！", price: 240, bonusPct: 15 },
-    { id: "decor_balloon", cat: "decor", repeatable: false, icon: "🎈", name: "單字探險熱氣球", desc: "讓彩色熱氣球在牧場天空緩緩飄浮，並永久提升全牧場產幣 +18%！", price: 300, bonusPct: 18 }
-  ];
-
-  // 擴充 96 種不重複牧場建築景觀 (加上上面 4 種精繪地標 = 剛好 100 種牧場建築！)
-  const extraDecors = [
-    ["decor_sakura", "🌸", "春日粉紅櫻花樹", 110, 5],
-    ["decor_sunflower", "🌻", "黃金向日葵花田", 120, 6],
-    ["decor_tulip", "🌷", "荷蘭鬱金香花園", 130, 6],
-    ["decor_fountain", "⛲", "白玉天使噴水池", 150, 7],
-    ["decor_treehouse", "🌳", "森林秘密小樹屋", 170, 8],
-    ["decor_campfire", "🔥", "星空露營小營火", 140, 6],
-    ["decor_gazebo", "🏛️", "歐式白色涼亭", 190, 8],
-    ["decor_bridge", "🌉", "鄉村原木小拱橋", 160, 7],
-    ["decor_well", "🪣", "古老許願石頭井", 135, 6],
-    ["decor_scarecrow", "🌾", "微笑草帽稻草人", 95, 5],
-    ["decor_beehive", "🍯", "甜蜜蜂蜜木蜂箱", 145, 7],
-    ["decor_greenhouse", "🏡", "玻璃陽光溫室", 210, 9],
-    ["decor_lighthouse", "🗼", "海風紅白小燈塔", 230, 10],
-    ["decor_carousel", "🎠", "夢幻旋轉木馬", 280, 12],
-    ["decor_ferris", "🎡", "牧場星空摩天輪", 340, 15],
-    ["decor_castle", "🏰", "童話白雲小城堡", 400, 18],
-    ["decor_observatory", "🔭", "山頂天文觀星台", 320, 14],
-    ["decor_library", "📚", "草地繪本圖書屋", 250, 11],
-    ["decor_bakery", "🥐", "香噴噴鄉村麵包坊", 220, 10],
-    ["decor_musicbox", "🎶", "露天音樂演奏台", 200, 9],
-    ["decor_waterfall", "🏞️", "翡翠山谷小瀑布", 270, 12],
-    ["decor_bamboo", "🎍", "熊貓最愛翠竹林", 155, 7],
-    ["decor_snowman", "⛄", "冬日圍巾小雪人", 165, 8],
-    ["decor_lanterns", "🏮", "慶典紅燈籠長廊", 195, 9],
-    ["decor_cafe", "☕", "森林露天咖啡屋", 185, 8],
-    ["decor_teahouse", "🍵", "日式榻榻米茶屋", 195, 9],
-    ["decor_torii", "⛩️", "朱紅祈福小鳥居", 205, 9],
-    ["decor_pagoda", "🏯", "古風五重木造塔", 290, 13],
-    ["decor_tent", "⛺", "波西米亞露營帳篷", 130, 6],
-    ["decor_circus", "🎪", "歡樂條紋馬戲團帳篷", 260, 11],
-    ["decor_rollercoaster", "🎢", "牧場雲霄飛車軌道", 360, 16],
-    ["decor_stadium", "🏟️", "動物運動會競技場", 330, 14],
-    ["decor_museum", "🏛️", "恐龍化石自然博物館", 310, 14],
-    ["decor_postoffice", "🏤", "貓頭鷹鄉村郵局", 175, 8],
-    ["decor_hospital", "🏥", "愛心動物護理站", 215, 9],
-    ["decor_school", "🏫", "紅磚單字小學堂", 240, 10],
-    ["decor_clocktower", "🕰️", "英倫大笨鐘塔樓", 275, 12],
-    ["decor_arch", "🗿", "凱旋石雕紀念門", 255, 11],
-    ["decor_mosque", "🕌", "星空圓頂琉璃宮殿", 350, 15],
-    ["decor_palace", "🏯", "黃金琉璃皇家別苑", 380, 17],
-    ["decor_igloo", "🧊", "極地企鵝冰屋村", 190, 8],
-    ["decor_hut", "🛖", "熱帶椰林茅草屋", 145, 6],
-    ["decor_cabin", "🪵", "阿爾卑斯原木小屋", 170, 7],
-    ["decor_factory", "🍫", "甜蜜巧克力工坊", 245, 11],
-    ["decor_icecream", "🍨", "雙球冰淇淋小餐車", 150, 7],
-    ["decor_pizzashop", "🍕", "窯烤披薩紅磚屋", 180, 8],
-    ["decor_sweetshop", "🍭", "彩虹棒棒糖果屋", 210, 9],
-    ["decor_flowerarch", "🌺", "玫瑰藤蔓婚禮花拱門", 160, 7],
-    ["decor_rose_garden", "🌹", "凡爾賽紅玫瑰迷宮", 225, 10],
-    ["decor_lavender", "🪻", "普羅旺斯薰衣草田", 200, 9],
-    ["decor_cactus", "🌵", "西部仙人掌沙丘園", 135, 6],
-    ["decor_palm", "🌴", "夏威夷陽光椰子林", 155, 7],
-    ["decor_pine", "🌲", "北歐聖誕冷杉森林", 165, 7],
-    ["decor_maple", "🍁", "京都秋日紅楓小徑", 185, 8],
-    ["decor_mushroom", "🍄", "精靈巨型紅點蘑菇屋", 175, 8],
-    ["decor_clover_field", "🍀", "愛爾蘭幸運草坡地", 140, 6],
-    ["decor_cornfield", "🌽", "金黃玉米田迷宮", 150, 7],
-    ["decor_pumpkin_patch", "🎃", "萬聖節南瓜大農田", 165, 7],
-    ["decor_vineyard", "🍇", "托斯卡尼紫葡萄莊園", 215, 9],
-    ["decor_apple_orchard", "🍎", "青森紅蘋果果樹園", 190, 8],
-    ["decor_orange_grove", "🍊", "陽光香吉士橘子園", 175, 8],
-    ["decor_peach_garden", "🍑", "水蜜桃仙境果園", 180, 8],
-    ["decor_swing", "🪢", "大樹下的原木盪鞦韆", 115, 5],
-    ["decor_slide", "🛝", "彩虹螺旋溜滑梯", 135, 6],
-    ["decor_sandbox", "🏖️", "貝殼城堡細白沙坑", 120, 5],
-    ["decor_seesaw", "⚖️", "小熊雙人翹翹板", 110, 5],
-    ["decor_trampoline", "🤸", "草地彈跳床樂園", 145, 6],
-    ["decor_pool", "🏊", "夏日藍波游泳池", 230, 10],
-    ["decor_hotspring", "♨️", "雪猴露天溫泉湯屋", 265, 12],
-    ["decor_dock", "⛵", "湖畔白帆小碼頭", 205, 9],
-    ["decor_waterwheel", "🎡", "溪畔古老木水車", 195, 9],
-    ["decor_sundial", "☀️", "羅馬大理石日晷儀", 170, 7],
-    ["decor_telescope_dome", "🌌", "銀河巨蛋天文台", 345, 15],
-    ["decor_rocket_pad", "🚀", "小小太空人發射台", 390, 17],
-    ["decor_ufo_beacon", "🛸", "外星飛碟降落停機坪", 370, 16],
-    ["decor_train_station", "🚂", "復古蒸汽火車小站", 285, 13],
-    ["decor_bus_stop", "🚏", "龍貓森林公車站牌", 155, 7],
-    ["decor_mailbox", "📮", "紅色皇家立式郵筒", 95, 4],
-    ["decor_streetlamp", "🏮", "維多利亞雕花路燈", 105, 5],
-    ["decor_bench", "🪑", "公園賞花鑄鐵長椅", 100, 5],
-    ["decor_picnic", "🧺", "格子野餐墊與美食籃", 125, 6],
-    ["decor_bbq", "🍖", "週末草地烤肉架", 140, 6],
-    ["decor_stage", "🎤", "星光偶像露天舞台", 260, 11],
-    ["decor_cinema", "🎬", "星空露天電影院螢幕", 270, 12],
-    ["decor_art_easel", "🎨", "印象派戶外寫生畫架", 130, 6],
-    ["decor_pottery", "🏺", "手拉坏陶藝工作坊", 165, 7],
-    ["decor_loom", "🧶", "奶奶的羊毛編織屋", 160, 7],
-    ["decor_cheese_cellar", "🧀", "瑞士起司熟成地窖", 200, 9],
-    ["decor_jam_kitchen", "🍓", "草莓果醬熬煮小屋", 175, 8],
-    ["decor_flower_shop", "💐", "法式街角鮮花店", 190, 8],
-    ["decor_book_kiosk", "📰", "復古綠色書報亭", 145, 6],
-    ["decor_pet_grooming", "🛁", "泡泡動物美容沙龍", 185, 8],
-    ["decor_magic_portal", "🌀", "奇幻森林傳送門拱石", 335, 15],
-    ["decor_crystal_cave", "💎", "紫水晶發光礦洞", 315, 14],
-    ["decor_volcano_mini", "🌋", "迷你冒煙小火山模型", 250, 11],
-    ["decor_pyramid", "🏜️", "黃金沙丘小金字塔", 295, 13]
-  ];
-  extraDecors.forEach(([id, icon, name, price, bonusPct]) => {
-    items.push({
-      id, cat: "decor", repeatable: false, icon, name, price, bonusPct,
-      desc: `在牧場增添「${name}」景觀建築，並永久提升全牧場產幣 +${bonusPct}%！`
-    });
-  });
-
-  // 3. 動物可愛頭飾類 (共 100 種不重複頭飾，購買後可自由穿戴並顯示於畫布動物頭上)
-  const hatsList = [
-    ["hat_bow", "bow", "🎀", "粉紅蝴蝶結髮飾", 80],
-    ["hat_tophat", "tophat", "🎩", "英倫紳士高禮帽", 120],
-    ["hat_crown", "crown", "👑", "黃金國王小皇冠", 200],
-    ["hat_wizard", "wizard", "🧙", "星空魔法師尖帽", 150],
-    ["hat_grad", "grad", "🎓", "單字學霸學士帽", 160],
-    ["hat_santa", "santa", "🎅", "聖誕老人紅絨帽", 130],
-    ["hat_bunny", "bunny", "🐰", "白兔長耳朵頭箍", 110],
-    ["hat_halo", "halo", "😇", "閃亮天使小光環", 190],
-    ["hat_glasses", "glasses", "🕶️", "酷炫明星墨鏡", 140],
-    ["hat_pirate", "pirate", "🏴‍☠️", "加勒比海盜船長帽", 170],
-    ["hat_flower", "flower", "🌺", "夏威夷扶桑花環", 90],
-    ["hat_chef", "chef", "👨‍🍳", "五星級主廚高帽", 125],
-    ["hat_beret", "beret", "🎨", "法式畫家貝雷帽", 115],
-    ["hat_viking", "viking", "⚔️", "維京勇士雙角盔", 175],
-    ["hat_straw", "straw", "👒", "田園編織大草帽", 85],
-    ["hat_propeller", "propeller", "🚁", "童趣竹蜻蜓彩帽", 135],
-    ["hat_cat", "cat", "🐱", "俏皮黑貓耳髮箍", 105],
-    ["hat_devil", "devil", "😈", "淘氣小惡魔犄角", 145],
-    ["hat_sprout", "sprout", "🌱", "朝氣小嫩芽髮夾", 75],
-    ["hat_star", "star", "🌟", "流星許願髮飾", 155],
-    ["hat_ribbon_blue", "ribbon_blue", "🎗️", "晴空藍絲帶蝴蝶結", 95],
-    ["hat_headphone", "headphone", "🎧", "電競貓耳耳機", 180],
-    ["hat_pumpkin", "pumpkin", "🎃", "萬聖節小南瓜帽", 140],
-    ["hat_party", "party", "🥳", "派對彩色三角帽", 100],
-    ["hat_ninja", "ninja", "🥷", "疾風忍者護額", 165],
-    ["hat_cowboy", "cowboy", "🤠", "西部牛仔帥氣帽", 150],
-    ["hat_tiara", "tiara", "👸", "水晶公主小皇冠", 210],
-    ["hat_astronaut", "astronaut", "🚀", "太空探險透明頭罩", 240],
-    ["hat_baseball", "baseball", "🧢", "美式潮流棒球帽", 90],
-    ["hat_helmet_bike", "helmet_bike", "🚲", "安全小騎士頭盔", 105],
-    ["hat_firefighter", "firefighter", "🚒", "英勇消防員頭盔", 145],
-    ["hat_police", "police", "🚓", "正義小警長大盤帽", 150],
-    ["hat_pilot", "pilot", "✈️", "王牌飛行員護目鏡帽", 165],
-    ["hat_captain", "captain", "⚓", "遠洋郵輪船長白帽", 160],
-    ["hat_detective", "detective", "🕵️", "福爾摩斯獵鹿帽", 155],
-    ["hat_samurai", "samurai", "🗾", "戰國武士新月頭盔", 195],
-    ["hat_pharaoh", "pharaoh", "🏺", "古埃及法老黃金頭飾", 220],
-    ["hat_knight", "knight", "🛡️", "圓桌武士銀色頭盔", 185],
-    ["hat_jester", "jester", "🃏", "宮廷歡樂小丑鈴鐺帽", 140],
-    ["hat_clown", "clown", "🤡", "馬戲團紅鼻子彩帽", 125],
-    ["hat_turban", "turban", "👳", "阿拉伯寶石頭巾帽", 150],
-    ["hat_sombrero", "sombrero", "🌮", "墨西哥寬邊草帽", 130],
-    ["hat_ushanka", "ushanka", "❄️", "西伯利亞毛絨雷鋒帽", 145],
-    ["hat_beanie", "beanie", "🧶", "冬日暖呼呼毛線帽", 95],
-    ["hat_earmuffs", "earmuffs", "🧣", "雪地毛茸茸耳罩", 100],
-    ["hat_snorkel", "snorkel", "🤿", "海底浮潛蛙鏡呼吸管", 135],
-    ["hat_goggles", "goggles", "🥽", "瘋狂科學家護目鏡", 145],
-    ["hat_monocle", "monocle", "🧐", "貴族單片金邊眼鏡", 155],
-    ["hat_nerdy", "nerdy", "🤓", "學霸黑框圓眼鏡", 95],
-    ["hat_heart_glasses", "heart_glasses", "😍", "愛心派對太陽眼鏡", 115],
-    ["hat_vr", "vr", "🥽", "未來元宇宙 VR 眼罩", 215],
-    ["hat_antenna", "antenna", "📡", "外星寶寶感應天線", 160],
-    ["hat_ufo", "ufo", "🛸", "迷你飛碟懸浮頭飾", 190],
-    ["hat_cloud", "cloud", "☁️", "軟綿綿白雲朵頭飾", 120],
-    ["hat_rainbow", "rainbow", "🌈", "七彩迷你彩虹髮箍", 135],
-    ["hat_sun", "sun", "🌞", "微笑小太陽花頭套", 130],
-    ["hat_moon", "moon", "🌙", "彎彎新月夜光髮飾", 145],
-    ["hat_snowflake", "snowflake", "❄️", "冰雪女王冰晶冠冕", 185],
-    ["hat_fire", "fire", "🔥", "熱情小火苗頭飾", 150],
-    ["hat_lightning", "lightning", "⚡", "閃電皮卡能量髮夾", 160],
-    ["hat_leaf", "leaf", "🍃", "森林精靈綠葉帽", 90],
-    ["hat_fourleaf", "fourleaf", "🍀", "四葉幸運草頭飾", 115],
-    ["hat_mushroom", "mushroom", "🍄", "小紅點蘑菇傘帽", 125],
-    ["hat_acorn", "acorn", "🌰", "松鼠最愛橡果小帽", 105],
-    ["hat_cherry", "cherry", "🍒", "雙子紅櫻桃髮夾", 95],
-    ["hat_strawberry", "strawberry", "🍓", "甜心草莓貝雷帽", 115],
-    ["hat_apple", "apple", "🍎", "牛頓紅蘋果頭飾", 100],
-    ["hat_banana", "banana", "🍌", "香蕉船搞笑頭套", 110],
-    ["hat_pineapple", "pineapple", "🍍", "熱帶鳳梨王冠頭飾", 130],
-    ["hat_watermelon", "watermelon", "🍉", "夏日西瓜切片帽", 115],
-    ["hat_carrot", "carrot", "🥕", "兔子最愛胡蘿蔔髮夾", 95],
-    ["hat_corn", "corn", "🌽", "黃金玉米穗頭飾", 105],
-    ["hat_cupcake", "cupcake", "🧁", "奶油杯子蛋糕小帽", 135],
-    ["hat_donut", "donut", "🍩", "草莓糖霜甜甜圈頭飾", 130],
-    ["hat_icecream", "icecream", "🍦", "甜筒冰淇淋尖帽", 125],
-    ["hat_macaron", "macaron", "🍪", "法式馬卡龍耳罩", 140],
-    ["hat_burger", "burger", "🍔", "起司雙層漢堡帽", 135],
-    ["hat_sushi", "sushi", "🍣", "鮭魚握壽司頭帶", 145],
-    ["hat_boba", "boba", "🧋", "珍珠奶茶吸管頭飾", 155],
-    ["hat_panda_hood", "panda_hood", "🐼", "可愛熊貓連帽頭套", 150],
-    ["hat_frog_hood", "frog_hood", "🐸", "大眼青蛙連帽頭套", 140],
-    ["hat_bear_ears", "bear_ears", "🐻", "泰迪熊毛絨耳朵箍", 110],
-    ["hat_fox_ears", "fox_ears", "🦊", "九尾狐仙尖耳頭飾", 165],
-    ["hat_unicorn_horn", "unicorn_horn", "🦄", "夢幻獨角獸螺旋角", 185],
-    ["hat_dino_hood", "dino_hood", "🦖", "恐龍尖刺連帽頭套", 175],
-    ["hat_dragon_horns", "dragon_horns", "🐉", "東方神龍雙角頭飾", 205],
-    ["hat_phoenix_crest", "phoenix_crest", "🪶", "鳳凰涅槃火羽冠", 215],
-    ["hat_butterfly", "butterfly", "🦋", "藍閃蝶停駐髮夾", 120],
-    ["hat_bee_antenna", "bee_antenna", "🐝", "小蜜蜂觸角髮箍", 105],
-    ["hat_ladybug", "ladybug", "🐞", "七星瓢蟲圓點帽", 110],
-    ["hat_octopus", "octopus", "🐙", "章魚哥吸盤頭套", 145],
-    ["hat_crab", "crab", "🦀", "橫行霸道小螃蟹帽", 135],
-    ["hat_shark", "shark", "🦈", "大白鯊魚鰭頭套", 160],
-    ["hat_duck_swim", "duck_swim", "🐤", "黃色小鴨頭頂玩偶", 125],
-    ["hat_chick_nest", "chick_nest", "🪺", "溫馨鳥巢與小鳥髮飾", 140],
-    ["hat_music_note", "music_note", "🎵", "跳動音符旋律髮箍", 115],
-    ["hat_book", "book", "📖", "頭頂百科全書平衡帽", 130],
-    ["hat_pencil", "pencil", "✏️", "削尖黃鉛筆創意髮夾", 95],
-    ["hat_trophy", "trophy", "🏆", "冠軍金盃榮耀頭飾", 225],
-    ["hat_diamond", "diamond", "💎", "永恆鑽石皇冠髮飾", 250]
-  ];
-  hatsList.forEach(([id, hatType, icon, name, price]) => {
-    items.push({
-      id, cat: "hat", repeatable: false, hatType, icon, name, price,
-      desc: `為牧場上所有散步的小動物戴上「${name}」，可隨時在福利社自由切換造型！`
-    });
-  });
-
-  // 4. 產幣與牧場升級類 (34 種，永久加成與特權)
-  items.push(
-    { id: "boost_hint", cat: "boost", repeatable: false, icon: "🔮", name: "賢者配方水晶球", desc: "永久解鎖「免費提示特權」，育種工作台的 💡 提示按鈕從此 0 金幣免費使用！", price: 160 },
-    { id: "boost_hay", cat: "boost", repeatable: false, icon: "🌾", name: "有機黃金牧草田", desc: "動物們吃得頭好壯壯！全牧場每 10 秒產幣收益永久 +15%！", price: 180, bonusPct: 15 }
-  );
-
-  const extraBoosts = [
-    ["boost_water", "💧", "山泉自動飲水器", 90, 4],
-    ["boost_brush", "🪮", "柔順毛髮按摩梳", 100, 5],
-    ["boost_apple", "🍎", "富士脆甜蘋果籃", 110, 5],
-    ["boost_carrot", "🥕", "有機鮮甜紅蘿蔔", 115, 5],
-    ["boost_milk", "🥛", "濃醇香草鮮奶瓶", 125, 6],
-    ["boost_honey", "🍯", "百花森林純蜂蜜", 135, 6],
-    ["boost_cookie", "🍪", "手工燕麥營養餅乾", 145, 7],
-    ["boost_blanket", "🛏️", "雲朵羽絨午睡毯", 155, 7],
-    ["boost_bell", "🔔", "幸運黃金牧場鈴鐺", 165, 8],
-    ["boost_speaker", "🔊", "Hi-Fi 單字發音音響", 175, 8],
-    ["boost_fertilizer", "🌿", "魔法奇蹟牧草肥料", 185, 9],
-    ["boost_sprinkler", "🚿", "彩虹自動灑水系統", 195, 9],
-    ["boost_cart", "🛒", "雙輪黃金運幣推車", 205, 10],
-    ["boost_tractor", "🚜", "紅白經典農用曳引機", 220, 10],
-    ["boost_silo", "🏢", "巨型不鏽鋼儲糧塔", 235, 11],
-    ["boost_solar", "☀️", "牧場太陽能發電板", 250, 12],
-    ["boost_book1", "📘", "基礎字首字根百科", 260, 12],
-    ["boost_book2", "📙", "進階構詞魔法典籍", 275, 13],
-    ["boost_trophy1", "🥉", "牧場見習銅牌勳章", 150, 7],
-    ["boost_trophy2", "🥈", "牧場達人銀牌勳章", 240, 11],
-    ["boost_trophy3", "🥇", "牧場宗師金牌勳章", 350, 16],
-    ["boost_clover", "🍀", "四葉幸運草護身符", 190, 9],
-    ["boost_horseshoe", "🧲", "招財黃金馬蹄鐵", 215, 10],
-    ["boost_coin_magnet", "🪙", "全自動金幣吸鐵石", 290, 14],
-    ["boost_star_dust", "✨", "銀河星塵能量粉", 310, 14],
-    ["boost_phoenix_feather", "🪶", "不死鳥溫暖羽毛", 330, 15],
-    ["boost_dragon_scale", "🐉", "翡翠飛龍守護鱗片", 360, 16],
-    ["boost_unicorn_horn", "🦄", "獨角獸祝福之角", 380, 17],
-    ["boost_time_clock", "⏳", "時光加速沙漏", 410, 18],
-    ["boost_rainbow_seed", "🌈", "七彩奇蹟牧草種子", 440, 20],
-    ["boost_royal_charter", "📜", "國王御賜模範牧場狀", 480, 22],
-    ["boost_eternal_gem", "💎", "永恆智慧藍寶石", 520, 25]
-  ];
-  extraBoosts.forEach(([id, icon, name, price, bonusPct]) => {
-    items.push({
-      id, cat: "boost", repeatable: false, icon, name, price, bonusPct,
-      desc: `裝備「${name}」後，全牧場每 10 秒自動產幣收益永久 +${bonusPct}%！`
-    });
-  });
-
-  return items;
-}
-
-const SHOP_ITEMS = buildShopCatalog244();
+const SHOP_PAGE_SIZE = 24;
 
 let pastureAnimals = [];
 let floatingParticles = [];
 
+let gameState = {
+  coins: 120,
+  unlockedWords: [],
+  grazingWords: [],
+  ownedItems: [],
+  equippedHat: "none"
+};
+
+/* ==========================================================================
+   4. 存檔管理、音效朗讀與計算工具
+   ========================================================================== */
 function saveGameState() {
   try {
-    localStorage.setItem(STORAGE_KEY_SAVE, JSON.stringify(gameState));
+    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(gameState));
   } catch (e) {
-    console.warn("Save error:", e);
+    console.warn("無法儲存進度至 localStorage:", e);
   }
 }
 
 function loadGameState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY_SAVE);
+    const raw = localStorage.getItem(STORAGE_KEY_STATE);
     if (raw) {
       const parsed = JSON.parse(raw);
-      gameState = {
-        ...gameState,
-        ...parsed,
-        unlockedWords: parsed.unlockedWords || {},
-        grazingWords: Array.isArray(parsed.grazingWords) ? parsed.grazingWords : [],
-        ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : [],
-        equippedHat: parsed.equippedHat || "none"
-      };
+      gameState.coins = typeof parsed.coins === "number" ? parsed.coins : 120;
+      gameState.unlockedWords = Array.isArray(parsed.unlockedWords) ? parsed.unlockedWords : [];
+      gameState.grazingWords = Array.isArray(parsed.grazingWords) ? parsed.grazingWords : [];
+      gameState.ownedItems = Array.isArray(parsed.ownedItems) ? parsed.ownedItems : [];
+      gameState.equippedHat = parsed.equippedHat || "none";
     }
   } catch (e) {
-    console.warn("Load error:", e);
+    console.warn("讀取存檔失敗，使用預設初始進度:", e);
   }
 }
 
@@ -1874,8 +1302,7 @@ function showToast(msg) {
   container.appendChild(el);
   setTimeout(() => {
     el.style.opacity = "0";
-    el.style.transform = "translateY(-8px)";
-    el.style.transition = "all 0.25s";
+    el.style.transition = "opacity 0.25s";
     setTimeout(() => el.remove(), 260);
   }, 2600);
 }
@@ -1891,224 +1318,503 @@ function speakEnglish(text) {
       window.speechSynthesis.speak(u);
     }
   } catch (e) {
-    console.warn("Speech error:", e);
+    // 忽略部分瀏覽器語音限制
   }
 }
 
-/* ==========================================================================
-   6. 建構資料庫、單元牌組與牧場動物實體
-   ========================================================================== */
-function buildDatabaseFromRawList(rawList) {
-  const unitsSet = new Set();
-  unitCardsMap = {};
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
 
-  wordDatabase = rawList.map((item, idx) => {
-    const cleanKey = item.word.toLowerCase().trim();
-    const cards = decomposeWordToCards(item.word, item.zh);
-    const gene = generateAnimalGene(item.word, idx);
-    const unitName = item.unit || "Unit 1";
-    unitsSet.add(unitName);
+function getTotalBonusPercent() {
+  return (gameState.ownedItems || []).reduce((sum, id) => {
+    const item = SHOP_ITEMS.find(i => i.id === id);
+    return sum + (item && item.bonus ? item.bonus : 0);
+  }, 0);
+}
 
-    if (!unitCardsMap[unitName]) {
-      unitCardsMap[unitName] = new Map();
+function getIncomePer10Sec() {
+  const base = gameState.unlockedWords.length * 4;
+  const mult = 1 + getTotalBonusPercent() / 100;
+  return Math.round(base * mult);
+}
+
+// 每 10 秒自動產生牧場金幣
+setInterval(() => {
+  const gain = getIncomePer10Sec();
+  if (gain > 0) {
+    gameState.coins += gain;
+    saveGameState();
+    updateTopStats();
+    if (pastureAnimals.length > 0) {
+      const lucky = pastureAnimals[Math.floor(Math.random() * pastureAnimals.length)];
+      floatingParticles.push({
+        x: lucky.x,
+        y: lucky.y - 34,
+        vy: -1.1,
+        text: `+${gain}🪙`,
+        life: 65
+      });
     }
-    cards.forEach(c => {
-      if (!unitCardsMap[unitName].has(c.key)) {
-        unitCardsMap[unitName].set(c.key, c);
-      }
-    });
+  }
+}, 10000);
 
-    return {
-      ...item,
-      key: cleanKey,
-      cards,
-      recipeSignature: cards.map(c => c.key).sort().join("|"),
+/* ==========================================================================
+   5. 智慧詞素拆解與物種基因分配引擎
+   ========================================================================== */
+const KNOWN_PREFIXES = [
+  { p: "trans", g: "橫越/轉移" }, { p: "inter", g: "互相/之間" }, { p: "micro", g: "微小的" },
+  { p: "tele", g: "遠距離" }, { p: "over", g: "過度/上方" }, { p: "under", g: "在...下" },
+  { p: "super", g: "超級" }, { p: "anti", g: "反對" }, { p: "auto", g: "自動" },
+  { p: "multi", g: "多重的" }, { p: "semi", g: "半" }, { p: "sub", g: "在...下" },
+  { p: "pre", g: "預先" }, { p: "pro", g: "向前/支持" }, { p: "con", g: "共同" },
+  { p: "com", g: "共同" }, { p: "dis", g: "否定/分離" }, { p: "mis", g: "錯誤" },
+  { p: "non", g: "無/非" }, { p: "geo", g: "地球" }, { p: "bio", g: "生命" },
+  { p: "un", g: "不/相反" }, { p: "in", g: "向內/不" }, { p: "im", g: "向內/不" },
+  { p: "re", g: "再次/回應" }, { p: "de", g: "向下/去除" }, { p: "ex", g: "向外" },
+  { p: "bi", g: "二/雙" }, { p: "en", g: "使..." }, { p: "be", g: "使成為" }
+];
+
+const KNOWN_SUFFIXES = [
+  { s: "ibility", g: "能力/性質(n.)" }, { s: "ational", g: "有關...的(adj.)" },
+  { s: "fulness", g: "充滿...的(n.)" }, { s: "ization", g: "化/過程(n.)" },
+  { s: "ation", g: "行為/狀態(n.)" }, { s: "ition", g: "行為/狀態(n.)" },
+  { s: "ional", g: "屬於...的(adj.)" }, { s: "ment", g: "行為/結果(n.)" },
+  { s: "ness", g: "性質/狀態(n.)" }, { s: "able", g: "能夠...的(adj.)" },
+  { s: "ible", g: "能夠...的(adj.)" }, { s: "less", g: "無...的(adj.)" },
+  { s: "tion", g: "動作/狀態(n.)" }, { s: "sion", g: "動作/狀態(n.)" },
+  { s: "tive", g: "有...傾向(adj.)" }, { s: "sive", g: "有...傾向(adj.)" },
+  { s: "ious", g: "充滿...的(adj.)" }, { s: "eous", g: "充滿...的(adj.)" },
+  { s: "ance", g: "狀態/行為(n.)" }, { s: "ence", g: "狀態/行為(n.)" },
+  { s: "ful", g: "充滿...的(adj.)" }, { s: "ous", g: "具有...的(adj.)" },
+  { s: "ive", g: "...的(adj.)" }, { s: "ing", g: "正在/性質(adj./n.)" },
+  { s: "ize", g: "使...化(v.)" }, { s: "ise", g: "使...化(v.)" },
+  { s: "ate", g: "使成為(v.)" }, { s: "ify", g: "使...化(v.)" },
+  { s: "ist", g: "專家/人(n.)" }, { s: "ism", g: "主義/學說(n.)" },
+  { s: "ity", g: "性質/狀態(n.)" }, { s: "ary", g: "有關...的(adj.)" },
+  { s: "ory", g: "場所/性質(n./adj.)" }, { s: "ant", g: "人/物(n./adj.)" },
+  { s: "ent", g: "人/物(n./adj.)" }, { s: "ure", g: "結果/行為(n.)" },
+  { s: "er", g: "人/物(n.)" }, { s: "or", g: "人/物(n.)" },
+  { s: "al", g: "...的(adj./n.)" }, { s: "ic", g: "...的(adj.)" },
+  { s: "ly", g: "...地(adv.)" }, { s: "ed", g: "感到...的(adj.)" },
+  { s: "en", g: "使成為(v.)" }, { s: "ty", g: "狀態(n.)" },
+  { s: "th", g: "抽象名詞(n.)" }, { s: "y", g: "性質/狀態(n./adj.)" }
+];
+
+function decomposeWord(wordRaw, zhHint) {
+  const clean = wordRaw.toLowerCase().replace(/[^a-z]/g, "");
+  if (clean.length <= 4) {
+    return [{ type: "root", text: clean, gloss: zhHint.slice(0, 6) }];
+  }
+
+  let matchedPre = null;
+  let rem = clean;
+  for (const item of KNOWN_PREFIXES) {
+    if (rem.startsWith(item.p) && rem.length - item.p.length >= 3) {
+      matchedPre = item;
+      rem = rem.slice(item.p.length);
+      break;
+    }
+  }
+
+  let matchedSuf = null;
+  for (const item of KNOWN_SUFFIXES) {
+    if (rem.endsWith(item.s) && rem.length - item.s.length >= 3) {
+      matchedSuf = item;
+      rem = rem.slice(0, rem.length - item.s.length);
+      break;
+    }
+  }
+
+  // 若無標準前後綴，切成雙段拼字積木讓所有單字都能參與配種
+  if (!matchedPre && !matchedSuf && clean.length >= 5) {
+    const splitIdx = Math.ceil(clean.length / 2);
+    return [
+      { type: "root", text: clean.slice(0, splitIdx), gloss: `${zhHint.slice(0, 4)}(前)` },
+      { type: "suffix", text: `-${clean.slice(splitIdx)}`, gloss: `${zhHint.slice(0, 4)}(後)` }
+    ];
+  }
+
+  const parts = [];
+  if (matchedPre) parts.push({ type: "prefix", text: `${matchedPre.p}-`, gloss: matchedPre.g });
+  parts.push({ type: "root", text: rem, gloss: zhHint.slice(0, 6) || "核心詞根" });
+  if (matchedSuf) parts.push({ type: "suffix", text: `-${matchedSuf.s}`, gloss: matchedSuf.g });
+  return parts;
+}
+
+function assignGene(word, idx) {
+  const h = hashString(word + "_" + idx);
+  const species = SPECIES_CATALOG[h % SPECIES_CATALOG.length];
+  const palette = PALETTE_CATALOG[(h >> 3) % PALETTE_CATALOG.length];
+  return { species, palette };
+}
+
+function buildDatabaseFromRawList(rawList) {
+  const seenKeys = new Set();
+  wordDatabase = [];
+
+  rawList.forEach((row, idx) => {
+    const word = String(row.word || "").trim();
+    if (!word) return;
+    const unit = String(row.unit || "Unit 1").trim();
+    const key = `${unit}::${word.toLowerCase()}`;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+
+    const zh = String(row.zh || "單字釋義").trim();
+    const kk = String(row.kk || "").trim();
+    const pos = String(row.pos || "").trim();
+    const sentence = String(row.sentence || `Let's practice using the word "${word}" in a sentence.`).trim();
+    const parts = decomposeWord(word, zh);
+    const gene = assignGene(word, idx);
+
+    wordDatabase.push({
+      key,
+      unit,
+      word,
+      kk,
+      pos,
+      zh,
+      sentence,
+      parts,
       gene
-    };
+    });
   });
 
-  // 排序單元（依單元內數字自然排序）
-  unitList = Array.from(unitsSet).sort((a, b) => {
-    const na = parseInt((a.match(/\d+/) || ["9999"])[0], 10);
-    const nb = parseInt((b.match(/\d+/) || ["9999"])[0], 10);
-    if (na !== nb) return na - nb;
+  // 依照單元自然順序排列
+  const uSet = new Set(wordDatabase.map(w => w.unit));
+  unitList = Array.from(uSet).sort((a, b) => {
+    const na = parseInt(a.replace(/\D/g, ""), 10);
+    const nb = parseInt(b.replace(/\D/g, ""), 10);
+    if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
     return a.localeCompare(b);
   });
 
-  // 將每個單元的牌組轉成排序後的陣列
-  const typeOrder = { prefix: 1, root: 2, suffix: 3 };
-  Object.keys(unitCardsMap).forEach(u => {
-    unitCardsMap[u] = Array.from(unitCardsMap[u].values()).sort((a, b) => {
-      if (typeOrder[a.type] !== typeOrder[b.type]) return typeOrder[a.type] - typeOrder[b.type];
-      return a.label.localeCompare(b.label);
-    });
-  });
+  if (!unitList.includes(currentUnit)) {
+    currentUnit = unitList[0] || "Unit 1";
+  }
 
-  // 初始化第一次遊玩預設送 1 隻歡迎小動物（第一個單字的動物）
-  if (Object.keys(gameState.unlockedWords).length === 0 && wordDatabase.length > 0) {
-    const starter = wordDatabase[0];
-    gameState.unlockedWords[starter.key] = { count: 1, unlockedAt: Date.now() };
-    gameState.grazingWords = [starter.key];
+  // 若為全新玩家，預設贈送第一隻單字動物到牧場
+  if (gameState.unlockedWords.length === 0 && wordDatabase.length > 0) {
+    const first = wordDatabase[0];
+    gameState.unlockedWords.push(first.key);
+    gameState.grazingWords.push(first.key);
     saveGameState();
   }
 
-  // 確保放牧清單中的單字存在於目前題庫（並限制最多 100 隻）
-  const validKeys = new Set(wordDatabase.map(w => w.key));
-  gameState.grazingWords = gameState.grazingWords.filter(k => validKeys.has(k)).slice(0, 100);
-  if (gameState.grazingWords.length === 0) {
-    const unlockedInDb = wordDatabase.filter(w => gameState.unlockedWords[w.key]).slice(0, 100);
-    gameState.grazingWords = unlockedInDb.map(w => w.key);
-  }
-
   populateUnitSelectors();
+  rebuildCardDeckForCurrentUnit();
   rebuildPastureAnimals();
-  clearSlots();
   updateTopStats();
 }
 
+/* ==========================================================================
+   6. Google 試算表 CSV 解析與雲端同步
+   ========================================================================== */
+function normalizeGoogleSheetUrl(url) {
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  if (trimmed.includes("output=csv") || trimmed.includes("format=csv")) return trimmed;
+  const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (match && match[1]) {
+    const gidMatch = trimmed.match(/gid=(\d+)/);
+    const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
+    return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv${gidParam}`;
+  }
+  return trimmed;
+}
+
+function parseCSVRows(csvText) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    const next = csvText[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field.trim());
+        field = "";
+      } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+        if (ch === "\r") i++;
+        row.push(field.trim());
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += ch;
+      }
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field.trim());
+    rows.push(row);
+  }
+  return rows;
+}
+
+async function syncFromGoogleSheet(isSilent = false) {
+  const inputEl = document.getElementById("sheetUrlInput");
+  const rawUrl = inputEl ? inputEl.value.trim() : DEFAULT_SHEET_URL;
+  const csvUrl = normalizeGoogleSheetUrl(rawUrl);
+
+  if (!csvUrl) {
+    if (!isSilent) showToast("⚠️ 請先貼上 Google 試算表網址！");
+    return;
+  }
+
+  const dot = document.getElementById("syncDot");
+  const statusMsg = document.getElementById("cloudStatusMsg");
+  if (dot) dot.className = "sync-dot loading";
+  if (statusMsg) statusMsg.textContent = "⏳ 正在從 Google 試算表同步最新單字...";
+
+  try {
+    const res = await fetch(csvUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+      throw new Error("取得的是網頁而非 CSV，請確認試算表已設定「發布到網路 (.csv)」");
+    }
+
+    const rows = parseCSVRows(text);
+    // 尋找欄位標題列（自動跳過報表標題裝飾列）
+    let headerIdx = -1;
+    let colMap = { unit: -1, word: -1, kk: -1, pos: -1, zh: -1, sentence: -1 };
+
+    for (let i = 0; i < Math.min(rows.length, 15); i++) {
+      const r = rows[i].map(c => c.toLowerCase().replace(/\s+/g, ""));
+      const wIdx = r.findIndex(c => c === "單字" || c === "word" || c === "英文單字" || c === "vocabulary");
+      const zIdx = r.findIndex(c => c.includes("中文") || c.includes("釋義") || c === "meaning" || c === "chinese");
+      if (wIdx !== -1 && zIdx !== -1) {
+        headerIdx = i;
+        colMap.word = wIdx;
+        colMap.zh = zIdx;
+        colMap.unit = r.findIndex(c => c.includes("單元") || c === "unit" || c === "lesson");
+        colMap.kk = r.findIndex(c => c.includes("kk") || c.includes("音標") || c === "phonetic");
+        colMap.pos = r.findIndex(c => c.includes("詞性") || c === "pos");
+        colMap.sentence = r.findIndex(c => c.includes("例句") || c === "sentence" || c === "example");
+        break;
+      }
+    }
+
+    if (headerIdx === -1) {
+      throw new Error("找不到「單字」與「中文釋義」標題列，請確認試算表欄位名稱。");
+    }
+
+    const parsedWords = [];
+    let lastUnit = "Unit 1";
+    for (let i = headerIdx + 1; i < rows.length; i++) {
+      const r = rows[i];
+      const w = (r[colMap.word] || "").trim();
+      const z = (r[colMap.zh] || "").trim();
+      if (!w || !z || !/[a-zA-Z]/.test(w)) continue;
+
+      if (colMap.unit !== -1 && r[colMap.unit] && r[colMap.unit].trim()) {
+        lastUnit = r[colMap.unit].trim();
+      }
+      parsedWords.push({
+        unit: lastUnit,
+        word: w,
+        kk: colMap.kk !== -1 ? (r[colMap.kk] || "") : "",
+        pos: colMap.pos !== -1 ? (r[colMap.pos] || "") : "",
+        zh: z,
+        sentence: colMap.sentence !== -1 ? (r[colMap.sentence] || "") : ""
+      });
+    }
+
+    if (parsedWords.length === 0) {
+      throw new Error("試算表中沒有解析到有效單字列。");
+    }
+
+    localStorage.setItem(STORAGE_KEY_CLOUD_URL, rawUrl);
+    localStorage.setItem(STORAGE_KEY_CACHED_WORDS, JSON.stringify(parsedWords));
+
+    buildDatabaseFromRawList(parsedWords);
+
+    if (dot) dot.className = "sync-dot cloud";
+    document.getElementById("dbSourceLabel").textContent = `雲端已同步 ${parsedWords.length} 字 (${unitList[0]}~${unitList[unitList.length - 1]})`;
+    if (statusMsg) {
+      statusMsg.innerHTML = `✅ 雲端同步成功！已載入 <strong>${unitList.length} 個單元、共 ${parsedWords.length} 個單字</strong>。`;
+    }
+    if (!isSilent) {
+      showToast(`☁️ 成功同步 ${parsedWords.length} 個單字（共 ${unitList.length} 單元）！`);
+      closeModal("cloudModal");
+    }
+  } catch (err) {
+    console.warn("Google 試算表同步失敗:", err);
+    if (dot) dot.className = "sync-dot";
+    if (statusMsg) {
+      statusMsg.innerHTML = `⚠️ 同步失敗：${err.message}（目前繼續使用本機已載入題庫）`;
+    }
+    if (!isSilent) showToast(`⚠️ 同步失敗：${err.message}`);
+  }
+}
+
+function resetToBuiltinDeck() {
+  localStorage.removeItem(STORAGE_KEY_CLOUD_URL);
+  localStorage.removeItem(STORAGE_KEY_CACHED_WORDS);
+  document.getElementById("sheetUrlInput").value = "";
+  buildDatabaseFromRawList(BUILTIN_WORDS);
+  document.getElementById("syncDot").className = "sync-dot";
+  document.getElementById("dbSourceLabel").textContent = `內建題庫 (${wordDatabase.length}字)`;
+  document.getElementById("cloudStatusMsg").textContent = `已恢復內建示範題庫（共 ${wordDatabase.length} 字）。`;
+  showToast("↩️ 已恢復為內建示範題庫");
+}
+
+/* ==========================================================================
+   7. 單元牌庫、育種配種槽與提示系統
+   ========================================================================== */
 function populateUnitSelectors() {
   const unitSelect = document.getElementById("unitSelect");
   const dexUnitFilter = document.getElementById("dexUnitFilter");
-  if (!unitSelect) return;
-
-  const prevUnit = currentUnit && unitList.includes(currentUnit) ? currentUnit : unitList[0];
-  unitSelect.innerHTML = "";
-  unitList.forEach(u => {
-    const count = wordDatabase.filter(w => w.unit === u).length;
-    const opt = document.createElement("option");
-    opt.value = u;
-    opt.textContent = `${u} (${count}字)`;
-    unitSelect.appendChild(opt);
-  });
-  currentUnit = prevUnit || "";
-  unitSelect.value = currentUnit;
-
-  if (dexUnitFilter) {
-    dexUnitFilter.innerHTML = `<option value="all">全部單元 (${wordDatabase.length}字)</option>`;
-    unitList.forEach(u => {
-      const opt = document.createElement("option");
-      opt.value = u;
-      opt.textContent = u;
-      dexUnitFilter.appendChild(opt);
-    });
+  if (unitSelect) {
+    unitSelect.innerHTML = unitList.map(u => {
+      const cnt = wordDatabase.filter(w => w.unit === u).length;
+      return `<option value="${u}">${u} (${cnt}字)</option>`;
+    }).join("");
+    unitSelect.value = currentUnit;
   }
-
-  updateUnitProgress();
-}
-
-function updateUnitProgress() {
-  const el = document.getElementById("unitProgressText");
-  if (!el || !currentUnit) return;
-  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
-  const unlocked = unitWords.filter(w => gameState.unlockedWords[w.key]).length;
-  el.textContent = `本單元進度：${unlocked}/${unitWords.length}`;
+  if (dexUnitFilter) {
+    dexUnitFilter.innerHTML = `<option value="all">全部單元 (${wordDatabase.length}字)</option>` +
+      unitList.map(u => `<option value="${u}">${u}</option>`).join("");
+  }
 }
 
 function onUnitChange() {
   const sel = document.getElementById("unitSelect");
   currentUnit = sel.value;
-  clearSlots();
-  updateUnitProgress();
+  selectedCards = [];
+  updateBreedSlotsUI();
+  rebuildCardDeckForCurrentUnit();
 }
 
 function setCardFilter(filter, btnEl) {
-  cardFilter = filter;
-  document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+  currentCardFilter = filter;
+  document.querySelectorAll(".filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   renderCardTray();
 }
 
-/* ==========================================================================
-   7. 育種槽位與卡牌手牌互動邏輯
-   ========================================================================== */
+function rebuildCardDeckForCurrentUnit() {
+  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
+  const map = new Map();
+
+  unitWords.forEach(w => {
+    w.parts.forEach(p => {
+      const cid = `${p.type}::${p.text}::${p.gloss}`;
+      if (!map.has(cid)) {
+        map.set(cid, {
+          id: cid,
+          type: p.type,
+          text: p.text,
+          gloss: p.gloss
+        });
+      }
+    });
+  });
+
+  // 打亂順序增加配對樂趣
+  cardDeck = Array.from(map.values()).sort((a, b) => hashString(a.id) - hashString(b.id));
+  renderCardTray();
+  updateTopStats();
+}
+
 function renderCardTray() {
   const tray = document.getElementById("cardTray");
   if (!tray) return;
-  tray.innerHTML = "";
 
-  const cards = (unitCardsMap[currentUnit] || []).filter(c => {
-    if (cardFilter === "all") return true;
-    return c.type === cardFilter;
-  });
+  const filtered = currentCardFilter === "all"
+    ? cardDeck
+    : cardDeck.filter(c => c.type === currentCardFilter);
 
-  if (cards.length === 0) {
-    tray.innerHTML = `<div style="font-size:12px;color:#78350f;padding:12px;font-weight:700;">此分類下無詞綴卡，請切換「全部」查看。</div>`;
-    return;
-  }
+  const selectedIds = new Set(selectedCards.map(c => c.id));
+  const typeLabelMap = { prefix: "字首", root: "字根", suffix: "字尾" };
 
-  const typeNames = { prefix: "字首", root: "字根", suffix: "字尾" };
-
-  cards.forEach(card => {
-    const isSelected = selectedSlots.some(s => s && s.key === card.key);
-    const div = document.createElement("div");
-    div.className = `affix-card type-${card.type} ${isSelected ? "selected" : ""}`;
-    div.innerHTML = `
-      <div class="card-top">
-        <span class="badge-type">${typeNames[card.type]}</span>
-        <span style="color:#92400e;">${isSelected ? "✓" : "+"}</span>
+  tray.innerHTML = filtered.map(c => {
+    const isSel = selectedIds.has(c.id);
+    return `
+      <div class="affix-card type-${c.type} ${isSel ? "selected" : ""}" onclick="toggleSelectCard('${c.id.replace(/'/g, "\\'")}')">
+        <div class="card-top">
+          <span class="badge-type">${typeLabelMap[c.type] || "詞素"}</span>
+          <span style="color:#92400e;">${isSel ? "✓" : "+"}</span>
+        </div>
+        <div class="card-morpheme">${c.text}</div>
+        <div class="card-gloss" title="${c.gloss}">${c.gloss}</div>
       </div>
-      <div class="card-morpheme">${card.label}</div>
-      <div class="card-gloss" title="${card.gloss}">${card.gloss}</div>
     `;
-    div.onclick = () => toggleCardInSlot(card);
-    tray.appendChild(div);
-  });
+  }).join("");
 }
 
-function toggleCardInSlot(card) {
-  // 若已放入槽位則移除
-  const existingIdx = selectedSlots.findIndex(s => s && s.key === card.key);
-  if (existingIdx !== -1) {
-    selectedSlots[existingIdx] = null;
-    updateBreedUI();
-    return;
+function toggleSelectCard(cardId) {
+  const idx = selectedCards.findIndex(c => c.id === cardId);
+  if (idx !== -1) {
+    selectedCards.splice(idx, 1);
+  } else {
+    if (selectedCards.length >= 3) {
+      showToast("⚠️ 最多只能放入 3 張詞素卡進行配種！");
+      return;
+    }
+    const card = cardDeck.find(c => c.id === cardId);
+    if (card) selectedCards.push(card);
   }
-
-  // 找第一個空槽位放入
-  const emptyIdx = selectedSlots.findIndex(s => s === null);
-  if (emptyIdx === -1) {
-    showToast("⚠️ 3 個孵化槽已滿，請先點擊槽位移除一張卡！");
-    return;
-  }
-
-  selectedSlots[emptyIdx] = card;
-  updateBreedUI();
+  updateBreedSlotsUI();
+  renderCardTray();
 }
 
-function removeSlot(idx) {
-  if (selectedSlots[idx]) {
-    selectedSlots[idx] = null;
-    updateBreedUI();
+function removeSlot(slotIndex) {
+  if (slotIndex < selectedCards.length) {
+    selectedCards.splice(slotIndex, 1);
+    updateBreedSlotsUI();
+    renderCardTray();
   }
 }
 
 function clearSlots() {
-  selectedSlots = [null, null, null];
-  updateBreedUI();
+  selectedCards = [];
+  updateBreedSlotsUI();
+  renderCardTray();
 }
 
-function findMatchingWordEntry() {
-  const chosen = selectedSlots.filter(Boolean);
-  if (chosen.length < 2) return null;
+function findMatchedWordFromSlots() {
+  if (selectedCards.length === 0) return null;
+  const combined = selectedCards
+    .map(c => c.text.replace(/^-|-$/g, "").toLowerCase())
+    .join("");
 
-  const sig = chosen.map(c => c.key).sort().join("|");
-  // 優先在當前單元尋找
-  const inUnit = wordDatabase.find(w => w.unit === currentUnit && w.recipeSignature === sig);
-  if (inUnit) return inUnit;
-  // 其次在全題庫尋找
-  return wordDatabase.find(w => w.recipeSignature === sig) || null;
+  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
+  return unitWords.find(w => w.word.toLowerCase().replace(/[^a-z]/g, "") === combined) ||
+         wordDatabase.find(w => w.word.toLowerCase().replace(/[^a-z]/g, "") === combined) ||
+         null;
 }
 
-function updateBreedUI() {
-  const typeNames = { prefix: "字首", root: "字根", suffix: "字尾" };
+function updateBreedSlotsUI() {
   for (let i = 0; i < 3; i++) {
     const slotEl = document.getElementById(`slot${i}`);
-    const card = selectedSlots[i];
+    const card = selectedCards[i];
     if (card) {
       slotEl.classList.add("filled");
       slotEl.innerHTML = `
-        <span class="slot-tag">${typeNames[card.type]} ・ 點擊卸下</span>
-        <span class="slot-val">${card.label}</span>
+        <span class="slot-tag">${card.gloss}</span>
+        <span class="slot-val">${card.text}</span>
       `;
     } else {
       slotEl.classList.remove("filled");
@@ -2120,164 +1826,161 @@ function updateBreedUI() {
   }
 
   const previewEl = document.getElementById("breedPreview");
-  const hatchBtn = document.getElementById("btnHatch");
-  const matched = findMatchingWordEntry();
-  const chosen = selectedSlots.filter(Boolean);
+  const btnHatch = document.getElementById("btnHatch");
 
-  if (matched) {
-    const isUnlocked = Boolean(gameState.unlockedWords[matched.key]);
-    hatchBtn.disabled = false;
-    previewEl.innerHTML = `
-      <span style="font-size:22px;">${isUnlocked ? "✨" : "🥚"}</span>
-      <div style="text-align:left;">
-        <div style="font-size:13px;font-weight:900;color:#15803d;">
-          可孵化：${matched.word} ${matched.kk}
-        </div>
-        <div style="font-size:11px;font-weight:700;color:#78350f;">
-          ${matched.zh} ｜ ${isUnlocked ? "已收錄（可升星強化）" : "🆕 全新物種！"}
-        </div>
-      </div>
-    `;
-  } else if (chosen.length > 0) {
-    hatchBtn.disabled = true;
-    const previewSpell = chosen.map(c => c.label.replace(/[-·]/g, "")).join("");
-    previewEl.innerHTML = `
-      <span style="font-size:20px;">🔍</span>
-      <div style="text-align:left;">
-        <div style="font-size:12px;font-weight:900;color:#92400e;">拼字預覽：${previewSpell}</div>
-        <div style="font-size:11px;font-weight:700;color:#b45309;">尚未構成目標單字，試著調整詞綴組合或按「💡 提示」</div>
-      </div>
-    `;
-  } else {
-    hatchBtn.disabled = true;
+  if (selectedCards.length === 0) {
     previewEl.innerHTML = `
       <span style="font-size:20px;">🥚</span>
       <div style="font-size:12px;font-weight:800;color:#78350f;">點選下方詞綴/字根卡進行配種</div>
     `;
+    btnHatch.disabled = true;
+    return;
   }
 
-  renderCardTray();
+  const joined = selectedCards.map(c => c.text.replace(/^-|-$/g, "")).join("");
+  const matched = findMatchedWordFromSlots();
+
+  if (matched) {
+    const isUnlocked = gameState.unlockedWords.includes(matched.key);
+    previewEl.innerHTML = `
+      <span style="font-size:22px;">✨</span>
+      <div>
+        <div style="font-size:13px;font-weight:900;color:#15803d;">可孵化：${matched.word} (${matched.zh})</div>
+        <div style="font-size:11px;font-weight:700;color:#78350f;">${isUnlocked ? "已收錄圖鑑（再次孵化可獲 +15 🪙）" : "新物種：" + matched.gene.species.name}</div>
+      </div>
+    `;
+    btnHatch.disabled = false;
+  } else {
+    previewEl.innerHTML = `
+      <span style="font-size:20px;">🧩</span>
+      <div>
+        <div style="font-size:13px;font-weight:900;color:#b45309;">目前拼字：${joined}</div>
+        <div style="font-size:11px;font-weight:700;color:#78350f;">尚未組成完整單字，試著調整前後順序或增減卡片</div>
+      </div>
+    `;
+    btnHatch.disabled = true;
+  }
 }
 
 function hatchWord() {
-  const matched = findMatchingWordEntry();
+  const matched = findMatchedWordFromSlots();
   if (!matched) return;
 
-  const isFirstTime = !gameState.unlockedWords[matched.key];
-  if (isFirstTime) {
-    gameState.unlockedWords[matched.key] = { count: 1, unlockedAt: Date.now() };
-    gameState.coins += 20;
-    if (gameState.grazingWords.length < 100) {
+  const isNew = !gameState.unlockedWords.includes(matched.key);
+  let rewardCoins = isNew ? 25 : 15;
+
+  if (isNew) {
+    gameState.unlockedWords.push(matched.key);
+    if (gameState.grazingWords.length < 100 && !gameState.grazingWords.includes(matched.key)) {
       gameState.grazingWords.push(matched.key);
-    } else {
-      showToast(`🏡 牧場已滿 100 隻放牧上限，「${matched.gene.displayTitle}」已自動入住溫馨大穀倉！`);
     }
+    rebuildPastureAnimals();
+    showToast(`🎉 成功孵化新單字「${matched.word} (${matched.zh})」！獲得 +${rewardCoins} 🪙`);
   } else {
-    gameState.unlockedWords[matched.key].count += 1;
-    gameState.coins += 8;
+    showToast(`✨ 再次孵化「${matched.word}」！獲得熟練獎勵 +${rewardCoins} 🪙`);
   }
 
-  saveGameState();
-  rebuildPastureAnimals();
-  updateTopStats();
-  updateUnitProgress();
+  gameState.coins += rewardCoins;
   speakEnglish(matched.word);
 
-  // 在畫布中央噴出慶祝愛心與金幣
-  const canvas = document.getElementById("ranchCanvas");
-  if (canvas) {
-    for (let i = 0; i < 8; i++) {
-      floatingParticles.push({
-        x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
-        y: canvas.height * 0.55,
-        vy: -1.5 - Math.random() * 1.5,
-        text: i % 2 === 0 ? "💖" : "🪙",
-        life: 75
-      });
-    }
+  const targetAnimal = pastureAnimals.find(a => a.wordKey === matched.key);
+  if (targetAnimal) {
+    targetAnimal.state = "jump";
+    targetAnimal.jumpVel = -6;
+    targetAnimal.bubbleText = `${matched.word}!`;
+    targetAnimal.bubbleTimer = 120;
   }
 
-  showToast(
-    isFirstTime
-      ? `🎉 孵化成功！新夥伴「${matched.gene.displayTitle} (${matched.word})」加入牧場！(+20🪙)`
-      : `⭐ 再次孵化「${matched.word}」！夥伴等級 +1，獲得 +8🪙！`
-  );
-
   clearSlots();
-  openDetailModal(matched.key, true);
+  saveGameState();
+  updateTopStats();
 }
 
 function giveBreedHint() {
-  const isFreeHint = gameState.ownedItems.includes("boost_hint");
-  const cost = isFreeHint ? 0 : 10;
-
-  if (gameState.coins < cost) {
-    showToast("🪙 金幣不足 10 枚！點擊牧場動物或答題賺取金幣吧！");
+  if (gameState.coins < 10) {
+    showToast("⚠️ 金幣不足 10 枚！點擊牧場動物或進行聽音特訓可賺取金幣。");
     return;
   }
 
   const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
-  const locked = unitWords.filter(w => !gameState.unlockedWords[w.key]);
+  const locked = unitWords.filter(w => !gameState.unlockedWords.includes(w.key));
   const pool = locked.length > 0 ? locked : unitWords;
   if (pool.length === 0) return;
 
   const target = pool[Math.floor(Math.random() * pool.length)];
-  gameState.coins -= cost;
+  gameState.coins -= 10;
   saveGameState();
   updateTopStats();
 
-  selectedSlots = [null, null, null];
-  target.cards.forEach((c, idx) => {
-    if (idx < 3) selectedSlots[idx] = c;
+  selectedCards = [];
+  target.parts.forEach(p => {
+    const cid = `${p.type}::${p.text}::${p.gloss}`;
+    const card = cardDeck.find(c => c.id === cid);
+    if (card) selectedCards.push(card);
   });
-  updateBreedUI();
-  showToast(
-    isFreeHint
-      ? `🔮 水晶球免費提示！已填入「${target.zh}」的配種公式！`
-      : `💡 已消耗 10🪙 自動填入「${target.zh}」的配種公式，快按孵化吧！`
-  );
+
+  currentCardFilter = "all";
+  document.querySelectorAll(".filter-pills .pill-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === "all");
+  });
+
+  updateBreedSlotsUI();
+  renderCardTray();
+  showToast(`💡 提示配方：${target.parts.map(p => p.text).join(" + ")} → ${target.word}`);
 }
 
-/* ==========================================================================
-   8. 頂部統計、一鍵收幣、福利社與 Google 試算表同步
-   ========================================================================== */
-function getShopIncomeBonusPercent() {
-  let pct = 0;
-  SHOP_ITEMS.forEach(item => {
-    if (item.bonusPct && gameState.ownedItems.includes(item.id)) {
-      pct += item.bonusPct;
-    }
+function collectAllCoins() {
+  if (pastureAnimals.length === 0) {
+    showToast("🌱 先孵化單字動物到牧場上吧！");
+    return;
+  }
+  const bonus = Math.min(50, pastureAnimals.length * 3);
+  gameState.coins += bonus;
+  saveGameState();
+  updateTopStats();
+  pastureAnimals.slice(0, 12).forEach(a => {
+    floatingParticles.push({
+      x: a.x,
+      y: a.y - 30,
+      vy: -1.4,
+      text: "+3🪙",
+      life: 55
+    });
   });
-  return pct;
-}
-
-function calculateIncomePer10Sec() {
-  let baseTotal = 0;
-  Object.keys(gameState.unlockedWords).forEach(k => {
-    const entry = wordDatabase.find(w => w.key === k);
-    if (entry) {
-      const level = Math.min(5, gameState.unlockedWords[k].count || 1);
-      baseTotal += entry.gene.income + (level - 1) * 2;
-    }
-  });
-  const bonusPct = getShopIncomeBonusPercent();
-  return Math.round(baseTotal * (1 + bonusPct / 100));
+  showToast(`🧺 巡視牧場並採收金幣，獲得 +${bonus} 🪙！`);
 }
 
 function updateTopStats() {
-  document.getElementById("coinCount").textContent = Math.floor(gameState.coins);
-  const shopCoinEl = document.getElementById("shopCoinDisplay");
-  if (shopCoinEl) shopCoinEl.textContent = Math.floor(gameState.coins);
-  const unlockedTotal = wordDatabase.filter(w => gameState.unlockedWords[w.key]).length;
-  document.getElementById("unlockedCount").textContent = unlockedTotal;
+  document.getElementById("coinCount").textContent = gameState.coins;
+  document.getElementById("unlockedCount").textContent = gameState.unlockedWords.length;
   document.getElementById("totalWordCount").textContent = wordDatabase.length;
   document.getElementById("grazingCount").textContent = gameState.grazingWords.length;
-  document.getElementById("incomeRate").textContent = calculateIncomePer10Sec();
+  document.getElementById("incomeRate").textContent = getIncomePer10Sec();
 
-  const hintBtn = document.querySelector('button[onclick="giveBreedHint()"]');
-  if (hintBtn) {
-    hintBtn.textContent = gameState.ownedItems.includes("boost_hint") ? "🔮 免費提示" : "💡 提示 (10🪙)";
+  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
+  const unitUnlocked = unitWords.filter(w => gameState.unlockedWords.includes(w.key)).length;
+  const progEl = document.getElementById("unitProgressText");
+  if (progEl) {
+    progEl.textContent = `本單元已解鎖 ${unitUnlocked} / ${unitWords.length} 字`;
   }
+}
+
+/* ==========================================================================
+   8. 彈窗控制、圖鑑/穀倉管理、聽音特訓與福利社商店
+   ========================================================================== */
+function openCloudModal() {
+  document.getElementById("cloudModal").classList.add("open");
+}
+
+function openDexModal() {
+  dexPage = 1;
+  renderDex();
+  document.getElementById("dexModal").classList.add("open");
+}
+
+function openQuizModal() {
+  renderQuizQuestion();
+  document.getElementById("quizModal").classList.add("open");
 }
 
 function openShopModal() {
@@ -2286,444 +1989,86 @@ function openShopModal() {
   document.getElementById("shopModal").classList.add("open");
 }
 
-function setShopCategory(cat, btnEl) {
-  shopCategory = cat;
-  shopPage = 1;
-  document.querySelectorAll("#shopModal .pill-btn").forEach(b => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  renderShop();
-}
-
-function renderShop() {
-  const grid = document.getElementById("shopGrid");
-  const pag = document.getElementById("shopPagination");
-  const countLabel = document.getElementById("shopCountLabel");
-  if (!grid) return;
-
-  document.getElementById("shopCoinDisplay").textContent = Math.floor(gameState.coins);
-  document.getElementById("shopBuffSummary").textContent = `目前產幣加成：+${getShopIncomeBonusPercent()}%`;
-
-  const q = (document.getElementById("shopSearchInput")?.value || "").trim().toLowerCase();
-  const list = SHOP_ITEMS.filter(item => {
-    if (shopCategory !== "all" && item.cat !== shopCategory) return false;
-    if (q && !`${item.name} ${item.desc}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  const totalPages = Math.max(1, Math.ceil(list.length / SHOP_PAGE_SIZE));
-  if (shopPage > totalPages) shopPage = totalPages;
-  const start = (shopPage - 1) * SHOP_PAGE_SIZE;
-  const slice = list.slice(start, start + SHOP_PAGE_SIZE);
-
-  if (countLabel) {
-    countLabel.textContent = `符合條件：${list.length} 項（第 ${shopPage}/${totalPages} 頁）`;
-  }
-
-  grid.innerHTML = "";
-
-  slice.forEach(item => {
-    const isOwned = !item.repeatable && gameState.ownedItems.includes(item.id);
-    const isEquipped = item.hatType && gameState.equippedHat === item.hatType;
-
-    const card = document.createElement("div");
-    card.className = `shop-card ${isEquipped ? "equipped" : isOwned ? "owned" : ""}`;
-
-    let btnHtml = "";
-    if (item.hatType && isOwned) {
-      btnHtml = isEquipped
-        ? `<button class="btn-secondary" style="width:100%;" onclick="equipHat('none')">✨ 配戴中（點擊卸下）</button>`
-        : `<button class="btn-primary" style="width:100%;" onclick="equipHat('${item.hatType}')">👒 幫全牧場戴上</button>`;
-    } else if (isOwned) {
-      btnHtml = `<button class="btn-secondary" style="width:100%;" disabled>✅ 已擁有並生效中</button>`;
-    } else {
-      const canAfford = gameState.coins >= item.price;
-      btnHtml = `<button class="btn-primary" style="width:100%;${canAfford ? "" : "opacity:0.55;"}" onclick="buyShopItem('${item.id}')">🪙 ${item.price} 兌換</button>`;
-    }
-
-    card.innerHTML = `
-      <div>
-        <div class="shop-icon">${item.icon}</div>
-        <div style="font-size:14px;font-weight:900;color:#0f172a;margin-top:8px;">${item.name}</div>
-        <div style="font-size:11px;color:#475569;line-height:1.45;margin-top:4px;">${item.desc}</div>
-      </div>
-      <div style="margin-top:6px;">${btnHtml}</div>
-    `;
-    grid.appendChild(card);
-  });
-
-  if (pag) {
-    pag.innerHTML = `
-      <button class="btn-secondary" ${shopPage <= 1 ? "disabled" : ""} onclick="shopPage--;renderShop()">◀ 上一頁</button>
-      <span style="font-size:12px;font-weight:800;">${shopPage} / ${totalPages}</span>
-      <button class="btn-secondary" ${shopPage >= totalPages ? "disabled" : ""} onclick="shopPage++;renderShop()">下一頁 ▶</button>
-    `;
-  }
-}
-
-function equipHat(hatType) {
-  gameState.equippedHat = hatType;
-  saveGameState();
-  renderShop();
-  showToast(hatType === "none" ? "👒 已卸下動物頭飾" : "✨ 全牧場小動物都換上新造型囉！");
-}
-
-function buyShopItem(itemId) {
-  const item = SHOP_ITEMS.find(i => i.id === itemId);
-  if (!item) return;
-
-  if (gameState.coins < item.price) {
-    showToast(`🪙 金幣不足！還差 ${item.price - Math.floor(gameState.coins)} 枚金幣，快去孵化或特訓賺金幣吧！`);
-    return;
-  }
-
-  gameState.coins -= item.price;
-
-  if (item.cat === "gacha") {
-    if (item.id === "gacha_coinbag") {
-      const winCoins = 50 + Math.floor(Math.random() * 201);
-      gameState.coins += winCoins;
-      saveGameState();
-      updateTopStats();
-      renderShop();
-      showToast(`💰 幸運福袋開出 ${winCoins} 枚金幣！`);
-      return;
-    }
-
-    if (item.id === "gacha_starup") {
-      const unlockedKeys = Object.keys(gameState.unlockedWords);
-      if (unlockedKeys.length === 0) return;
-      const pickKey = unlockedKeys[Math.floor(Math.random() * unlockedKeys.length)];
-      gameState.unlockedWords[pickKey].count = (gameState.unlockedWords[pickKey].count || 1) + 1;
-      const entry = wordDatabase.find(w => w.key === pickKey);
-      saveGameState();
-      updateTopStats();
-      renderShop();
-      showToast(`⭐ 「${entry ? entry.gene.displayTitle : pickKey}」成功升星，產幣速度提升了！`);
-      return;
-    }
-
-    const hatchOneFromPool = (poolList) => {
-      if (!poolList || poolList.length === 0) return null;
-      const chosen = poolList[Math.floor(Math.random() * poolList.length)];
-      const isNew = !gameState.unlockedWords[chosen.key];
-      if (isNew) {
-        gameState.unlockedWords[chosen.key] = { count: 1, unlockedAt: Date.now() };
-        if (gameState.grazingWords.length < 100) {
-          gameState.grazingWords.push(chosen.key);
-        }
-      } else {
-        gameState.unlockedWords[chosen.key].count += 1;
-      }
-      return chosen;
-    };
-
-    let pool = [];
-    if (item.id === "gacha_unit") {
-      const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
-      const locked = unitWords.filter(w => !gameState.unlockedWords[w.key]);
-      pool = locked.length > 0 ? locked : unitWords;
-    } else if (item.id === "gacha_dino") {
-      const sub = wordDatabase.filter(w => w.gene.species.cat === "dino");
-      const locked = sub.filter(w => !gameState.unlockedWords[w.key]);
-      pool = locked.length > 0 ? locked : sub.length > 0 ? sub : wordDatabase;
-    } else if (item.id === "gacha_myth") {
-      const sub = wordDatabase.filter(w => w.gene.species.cat === "myth");
-      const locked = sub.filter(w => !gameState.unlockedWords[w.key]);
-      pool = locked.length > 0 ? locked : sub.length > 0 ? sub : wordDatabase;
-    } else if (item.id === "gacha_festival") {
-      const sub = wordDatabase.filter(w => w.gene.species.cat === "festival");
-      const locked = sub.filter(w => !gameState.unlockedWords[w.key]);
-      pool = locked.length > 0 ? locked : sub.length > 0 ? sub : wordDatabase;
-    } else if (item.id === "gacha_rare") {
-      const rareWords = wordDatabase.filter(w => w.gene.species.cat !== "modern");
-      const lockedRare = rareWords.filter(w => !gameState.unlockedWords[w.key]);
-      pool = lockedRare.length > 0 ? lockedRare : rareWords.length > 0 ? rareWords : wordDatabase;
-    } else {
-      const lockedAll = wordDatabase.filter(w => !gameState.unlockedWords[w.key]);
-      pool = lockedAll.length > 0 ? lockedAll : wordDatabase;
-    }
-
-    const chosen = hatchOneFromPool(pool);
-    if (!chosen) return;
-
-    if (item.id === "gacha_double") {
-      const lockedAll = wordDatabase.filter(w => !gameState.unlockedWords[w.key]);
-      hatchOneFromPool(lockedAll.length > 0 ? lockedAll : wordDatabase);
-    }
-    if (item.id === "gacha_master") {
-      gameState.coins += 25;
-    }
-
-    saveGameState();
-    rebuildPastureAnimals();
-    updateTopStats();
-    updateUnitProgress();
-    renderShop();
-    speakEnglish(chosen.word);
-    closeModal("shopModal");
-    showToast(`🎉 扭蛋開出「${chosen.gene.displayTitle} (${chosen.word})」！`);
-    openDetailModal(chosen.key, true);
-    return;
-  }
-
-  if (!gameState.ownedItems.includes(item.id)) {
-    gameState.ownedItems.push(item.id);
-  }
-  if (item.hatType) {
-    gameState.equippedHat = item.hatType;
-  }
-
-  saveGameState();
-  updateTopStats();
-  renderShop();
-  showToast(`🎉 成功兌換「${item.name}」！效果已立即套用至牧場！`);
-}
-
-/* ==========================================================================
-   8. 頂部統計、一鍵收幣與 Google 試算表同步
-   ========================================================================== */
-function collectAllCoins() {
-  const reward = Math.max(5, Math.floor(calculateIncomePer10Sec() * 0.6));
-  gameState.coins += reward;
-  saveGameState();
-  updateTopStats();
-
-  const canvas = document.getElementById("ranchCanvas");
-  if (canvas) {
-    pastureAnimals.slice(0, 12).forEach(a => {
-      floatingParticles.push({
-        x: a.x,
-        y: a.y - 28,
-        vy: -1.4,
-        text: "+🪙",
-        life: 55
-      });
-    });
-  }
-  showToast(`🪙 一鍵收取牧場產出！獲得 +${reward} 金幣！`);
-}
-
-// 每 10 秒自動發放牧場放置收益
-setInterval(() => {
-  const inc = calculateIncomePer10Sec();
-  if (inc > 0) {
-    gameState.coins += inc;
-    saveGameState();
-    updateTopStats();
-  }
-}, 10000);
-
-function openCloudModal() {
-  document.getElementById("cloudModal").classList.add("open");
-}
-
 function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.classList.remove("open");
 }
 
-async function syncFromGoogleSheet(isSilentBackground = false) {
-  const input = document.getElementById("sheetUrlInput");
-  const rawUrl = input ? input.value.trim() : DEFAULT_SHEET_URL;
-  const csvUrl = normalizeGoogleSheetUrl(rawUrl);
-
-  if (!csvUrl) {
-    if (!isSilentBackground) showToast("⚠️ 請先貼上有效的 Google 試算表網址！");
-    return;
-  }
-
-  const syncDot = document.getElementById("syncDot");
-  const statusMsg = document.getElementById("cloudStatusMsg");
-  if (syncDot) syncDot.className = "sync-dot loading";
-  if (statusMsg && !isSilentBackground) {
-    statusMsg.textContent = "⏳ 正在從 Google 試算表同步最新單字題庫...";
-  }
-
-  try {
-    const res = await fetch(csvUrl, { cache: "no-store" });
-    if (!res.ok) {
-      throw new Error(`HTTP 錯誤 (${res.status})，請確認試算表已「發布到網路」並設為 CSV 格式。`);
-    }
-    const csvText = await res.text();
-    const rows = parseCSVText(csvText);
-    const parsedWords = extractVocabularyFromRows(rows);
-
-    localStorage.setItem(STORAGE_KEY_CLOUD_URL, rawUrl);
-    localStorage.setItem(STORAGE_KEY_CACHED_WORDS, JSON.stringify(parsedWords));
-
-    buildDatabaseFromRawList(parsedWords);
-
-    if (syncDot) syncDot.className = "sync-dot cloud";
-    const uStart = unitList[0] || "Unit 1";
-    const uEnd = unitList[unitList.length - 1] || uStart;
-    document.getElementById("dbSourceLabel").textContent = `雲端已同步 ${parsedWords.length} 字 (${uStart}~${uEnd})`;
-    if (statusMsg) {
-      statusMsg.innerHTML = `✅ 雲端同步成功！共載入 <strong>${parsedWords.length} 個單字</strong>（涵蓋 ${unitList.length} 個單元：${uStart} ～ ${uEnd}）。`;
-    }
-    if (!isSilentBackground) {
-      showToast(`☁️ 同步完成！已載入 ${parsedWords.length} 個單字！`);
-      closeModal("cloudModal");
-    }
-  } catch (err) {
-    console.warn("Google Sheet sync error:", err);
-    if (syncDot) syncDot.className = "sync-dot";
-    if (statusMsg) {
-      statusMsg.innerHTML = `⚠️ 雲端同步失敗：${err.message}（目前已自動維持本機題庫運作）`;
-    }
-    if (!isSilentBackground) {
-      showToast(`❌ 同步失敗：${err.message}`);
-    }
-  }
-}
-
-function resetToBuiltinDeck() {
-  localStorage.removeItem(STORAGE_KEY_CLOUD_URL);
-  localStorage.removeItem(STORAGE_KEY_CACHED_WORDS);
-  document.getElementById("sheetUrlInput").value = DEFAULT_SHEET_URL;
-  buildDatabaseFromRawList(BUILTIN_WORDS);
-  document.getElementById("syncDot").className = "sync-dot";
-  document.getElementById("dbSourceLabel").textContent = `內建示範題庫 (${BUILTIN_WORDS.length}字)`;
-  document.getElementById("cloudStatusMsg").textContent = `已恢復為內建《Level 3 Unit 1～Unit 3》示範題庫（共 ${BUILTIN_WORDS.length} 字）。點擊「儲存並立即同步」可重新載入預設雲端總表。`;
-  showToast("↩️ 已恢復內建示範題庫");
-}
-
-/* ==========================================================================
-   9. 圖鑑與大穀倉管理 Modal
-   ========================================================================== */
-function openDexModal() {
-  dexPage = 1;
-  renderDex();
-  document.getElementById("dexModal").classList.add("open");
-}
-
-function toggleGrazingState(wordKey) {
-  const idx = gameState.grazingWords.indexOf(wordKey);
-  if (idx !== -1) {
-    gameState.grazingWords.splice(idx, 1);
-    showToast("🏠 已將動物收回溫馨大穀倉休息（金幣照常累積）");
-  } else {
-    if (gameState.grazingWords.length >= 100) {
-      showToast("⚠️ 牧場草地已達 100 隻放牧上限，請先收回一隻動物再放出！");
-      return;
-    }
-    gameState.grazingWords.push(wordKey);
-    showToast("🌿 已放出至牧場草地自由散步！");
-  }
-  saveGameState();
-  rebuildPastureAnimals();
-  updateTopStats();
-  renderDex();
-}
-
 function renderDex() {
-  const grid = document.getElementById("dexGrid");
-  const pag = document.getElementById("dexPagination");
-  const summary = document.getElementById("dexSummaryText");
-  if (!grid) return;
-
-  const q = (document.getElementById("dexSearchInput")?.value || "").trim().toLowerCase();
+  const searchVal = (document.getElementById("dexSearchInput")?.value || "").trim().toLowerCase();
   const unitVal = document.getElementById("dexUnitFilter")?.value || "all";
   const catVal = document.getElementById("dexCategoryFilter")?.value || "all";
 
-  const filtered = wordDatabase.filter(item => {
-    if (unitVal !== "all" && item.unit !== unitVal) return false;
-    const isUnlocked = Boolean(gameState.unlockedWords[item.key]);
-    const isGrazing = gameState.grazingWords.includes(item.key);
-
+  let list = wordDatabase.filter(w => {
+    if (unitVal !== "all" && w.unit !== unitVal) return false;
+    const isUnlocked = gameState.unlockedWords.includes(w.key);
+    const isGrazing = gameState.grazingWords.includes(w.key);
     if (catVal === "unlocked" && !isUnlocked) return false;
     if (catVal === "grazing" && !isGrazing) return false;
-    if (catVal === "dino" && item.gene.species.cat !== "dino") return false;
-    if (catVal === "myth" && item.gene.species.cat !== "myth") return false;
-    if (catVal === "festival" && item.gene.species.cat !== "festival") return false;
-
-    if (q) {
-      const matchText = `${item.word} ${item.zh} ${item.gene.displayTitle}`.toLowerCase();
-      if (!matchText.includes(q)) return false;
-    }
+    if ((catVal === "dino" || catVal === "myth" || catVal === "festival") && w.gene.species.cat !== catVal) return false;
+    if (searchVal && !w.word.toLowerCase().includes(searchVal) && !w.zh.includes(searchVal)) return false;
     return true;
   });
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / DEX_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(list.length / DEX_PAGE_SIZE));
   if (dexPage > totalPages) dexPage = totalPages;
   const start = (dexPage - 1) * DEX_PAGE_SIZE;
-  const slice = filtered.slice(start, start + DEX_PAGE_SIZE);
+  const pageItems = list.slice(start, start + DEX_PAGE_SIZE);
 
-  summary.textContent = `符合條件：${filtered.length} 字（第 ${dexPage}/${totalPages} 頁）`;
-  grid.innerHTML = "";
+  document.getElementById("dexSummaryText").textContent = `共符合 ${list.length} 筆單字（第 ${dexPage} / ${totalPages} 頁）`;
 
-  slice.forEach(item => {
-    const isUnlocked = Boolean(gameState.unlockedWords[item.key]);
-    const isGrazing = gameState.grazingWords.includes(item.key);
-    const card = document.createElement("div");
-    card.className = `dex-item ${isUnlocked ? "unlocked" : "locked"}`;
-
-    const svgHtml = buildChibiAnimalSVG(item.gene, 58, !isUnlocked);
-    card.innerHTML = `
-      <span class="dex-badge">${item.unit}</span>
-      ${isUnlocked ? `<span class="dex-grazing-tag">${isGrazing ? "🌿 放牧中" : "🏠 穀倉中"}</span>` : ""}
-      <div style="margin-top:14px;">${svgHtml}</div>
-      <div class="dex-word">${isUnlocked ? item.word : "???"}</div>
-      <div class="dex-kk">${isUnlocked ? item.kk : item.gene.rarity}</div>
-      <div class="dex-zh">${item.zh}</div>
-      <div style="font-size:10px;color:#64748b;font-weight:700;">${isUnlocked ? item.gene.displayTitle : "尚未孵化"}</div>
+  const grid = document.getElementById("dexGrid");
+  grid.innerHTML = pageItems.map(w => {
+    const isUnlocked = gameState.unlockedWords.includes(w.key);
+    const isGrazing = gameState.grazingWords.includes(w.key);
+    return `
+      <div class="dex-item ${isUnlocked ? "unlocked" : "locked"}" onclick="onDexItemClick('${w.key.replace(/'/g, "\\'")}')">
+        <span class="dex-badge">${w.unit}</span>
+        ${isGrazing ? `<span class="dex-grazing-tag">🏡 放牧中</span>` : ""}
+        ${buildChibiAnimalSVG(w.gene, 60, !isUnlocked)}
+        <div class="dex-word">${isUnlocked ? w.word : "???"}</div>
+        <div class="dex-kk">${isUnlocked ? (w.kk || w.pos) : w.gene.species.name}</div>
+        <div class="dex-zh">${w.zh}</div>
+      </div>
     `;
+  }).join("");
 
-    card.onclick = () => {
-      if (isUnlocked) {
-        openDetailModal(item.key, false);
-      } else {
-        // 切換至該單元方便學生嘗試配種
-        currentUnit = item.unit;
-        const unitSel = document.getElementById("unitSelect");
-        if (unitSel) unitSel.value = currentUnit;
-        updateUnitProgress();
-        clearSlots();
-        closeModal("dexModal");
-        showToast(`🔍 已切換至「${item.unit}」，試著拼出「${item.zh}」吧！`);
-      }
-    };
-    grid.appendChild(card);
-  });
-
+  const pag = document.getElementById("dexPagination");
   pag.innerHTML = `
-    <button class="btn-secondary" ${dexPage <= 1 ? "disabled" : ""} onclick="dexPage--;renderDex()">◀ 上一頁</button>
+    <button class="btn-sub" ${dexPage <= 1 ? "disabled" : ""} onclick="dexPage--;renderDex()">◀ 上一頁</button>
     <span style="font-size:12px;font-weight:800;">${dexPage} / ${totalPages}</span>
-    <button class="btn-secondary" ${dexPage >= totalPages ? "disabled" : ""} onclick="dexPage++;renderDex()">下一頁 ▶</button>
+    <button class="btn-sub" ${dexPage >= totalPages ? "disabled" : ""} onclick="dexPage++;renderDex()">下一頁 ▶</button>
   `;
 }
 
-function openDetailModal(wordKey, isJustHatched = false) {
-  const item = wordDatabase.find(w => w.key === wordKey);
-  if (!item) return;
+function onDexItemClick(wordKey) {
+  const entry = wordDatabase.find(w => w.key === wordKey);
+  if (!entry) return;
+  const isUnlocked = gameState.unlockedWords.includes(wordKey);
+  if (!isUnlocked) {
+    showToast(`🔒 尚未解鎖「${entry.zh}」，請至「${entry.unit}」牌庫配種孵化！`);
+    return;
+  }
 
-  const isGrazing = gameState.grazingWords.includes(item.key);
-  const starCount = Math.min(5, gameState.unlockedWords[item.key]?.count || 1);
-  const stars = "⭐".repeat(starCount);
-
-  document.getElementById("detailTitle").textContent = isJustHatched ? "🎉 恭喜孵化新夥伴！" : `🐾 ${item.gene.displayTitle}`;
-  const body = document.getElementById("detailBody");
-  body.innerHTML = `
+  speakEnglish(entry.word);
+  const isGrazing = gameState.grazingWords.includes(wordKey);
+  document.getElementById("detailTitle").textContent = `${entry.gene.species.name}｜${entry.unit}`;
+  document.getElementById("detailBody").innerHTML = `
     <div class="detail-card">
-      <div style="font-size:11px;font-weight:900;color:#b45309;background:#fef3c7;padding:3px 10px;border-radius:999px;">
-        ${item.unit} ・ ${item.gene.rarity} ${item.gene.species.fest ? `(${item.gene.species.fest})` : ""} ・ ${stars}
-      </div>
-      <div>${buildChibiAnimalSVG(item.gene, 96, false)}</div>
-      <div style="font-size:24px;font-weight:900;color:#0f172a;">${item.word}</div>
-      <div style="font-size:13px;color:#475569;">${item.kk} <strong style="color:#0284c7;">${item.pos}</strong></div>
-      <div style="font-size:16px;font-weight:900;color:#b45309;">${item.zh}</div>
-
+      ${buildChibiAnimalSVG(entry.gene, 88, false)}
+      <div style="font-size:22px;font-weight:900;color:#0f172a;">${entry.word}</div>
+      <div style="font-size:13px;color:#64748b;font-weight:700;">${entry.kk} ${entry.pos}</div>
+      <div style="font-size:16px;font-weight:900;color:#b45309;">${entry.zh}</div>
       <div class="morpheme-breakdown">
-        ${item.cards.map(c => `<span class="m-chip">${c.label} <small style="color:#64748b;">(${c.gloss})</small></span>`).join("")}
+        ${entry.parts.map(p => `<span class="m-chip">${p.text} (${p.gloss})</span>`).join("")}
       </div>
-
-      <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px;font-size:12px;color:#334155;width:100%;text-align:left;line-height:1.5;">
-        <strong>📖 例句：</strong>${item.ex}
+      <div style="font-size:13px;color:#334155;background:#f8fafc;padding:10px;border-radius:12px;width:100%;">
+        “${entry.sentence}”
       </div>
-
-      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center;">
-        <button class="btn-primary" onclick="speakEnglish('${item.word.replace(/'/g, "\\'")}')">🔊 朗讀單字</button>
-        <button class="btn-secondary" onclick="toggleGrazingState('${item.key}');openDetailModal('${item.key}', false);">
-          ${isGrazing ? "🏠 收回大穀倉" : "🌿 放出至草地"}
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn-primary" onclick="speakEnglish('${entry.word.replace(/'/g, "\\'")}')">🔊 再聽一次發音</button>
+        <button class="btn-secondary" onclick="toggleGrazing('${wordKey.replace(/'/g, "\\'")}')">
+          ${isGrazing ? "🏠 送回大穀倉休息" : "🏡 放到牧場草地散步"}
         </button>
       </div>
     </div>
@@ -2731,100 +2076,385 @@ function openDetailModal(wordKey, isJustHatched = false) {
   document.getElementById("detailModal").classList.add("open");
 }
 
-/* ==========================================================================
-   10. 聽音辨字特訓 Modal
-   ========================================================================== */
-let currentQuizItem = null;
+function toggleGrazing(wordKey) {
+  const idx = gameState.grazingWords.indexOf(wordKey);
+  if (idx !== -1) {
+    gameState.grazingWords.splice(idx, 1);
+    showToast("🏠 已將小動物送回大穀倉休息（產幣收益仍持續計算）");
+  } else {
+    if (gameState.grazingWords.length >= 100) {
+      showToast("⚠️ 牧場草地最多同時放牧 100 隻動物！");
+      return;
+    }
+    gameState.grazingWords.push(wordKey);
+    showToast("🏡 小動物已開心地跑到牧場草地上散步囉！");
+  }
+  saveGameState();
+  rebuildPastureAnimals();
+  updateTopStats();
+  renderDex();
+  onDexItemClick(wordKey);
+}
 
-function openQuizModal() {
-  if (wordDatabase.length < 4) return;
-  const unlockedList = wordDatabase.filter(w => gameState.unlockedWords[w.key]);
-  const pool = unlockedList.length >= 4 ? unlockedList : wordDatabase;
-  const target = pool[Math.floor(Math.random() * pool.length)];
-  currentQuizItem = target;
+function renderQuizQuestion() {
+  const body = document.getElementById("quizBody");
+  if (wordDatabase.length < 4) {
+    body.innerHTML = `<p>題庫單字不足 4 個，請先載入完整題庫。</p>`;
+    return;
+  }
+
+  const unitPool = wordDatabase.filter(w => w.unit === currentUnit);
+  const sourcePool = unitPool.length >= 4 ? unitPool : wordDatabase;
+  const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
 
   const distractors = wordDatabase
     .filter(w => w.key !== target.key)
     .sort(() => Math.random() - 0.5)
     .slice(0, 3);
-  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
 
-  const body = document.getElementById("quizBody");
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+  speakEnglish(target.word);
+
   body.innerHTML = `
-    <div style="font-size:13px;font-weight:800;color:#78350f;">聽聽看發音，選出正確的單字與中文釋義（答對 +15 🪙）：</div>
-    <div style="margin:8px 0;">
-      <button class="btn-primary" style="font-size:16px;padding:10px 22px;" onclick="speakEnglish('${target.word.replace(/'/g, "\\'")}')">
-        🔊 再聽一次發音
-      </button>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px;">
-      ${options.map(opt => `
-        <button class="btn-secondary" style="text-align:left;padding:10px 14px;font-size:14px;" onclick="checkQuizAnswer('${opt.key}')">
-          <strong>${opt.word}</strong> <span style="color:#64748b;font-size:12px;">${opt.zh}</span>
-        </button>
-      `).join("")}
+    <div style="background:#ffffff;border:2.5px solid #cbd5e1;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="font-size:12px;font-weight:800;color:#0284c7;">聆聽發音，選出正確的單字與中文釋義（答對 +15 🪙）</div>
+      <button class="btn-primary" style="font-size:16px;padding:10px 22px;" onclick="speakEnglish('${target.word.replace(/'/g, "\\'")}')">🔊 點擊重聽單字發音</button>
+      <div style="display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin-top:6px;">
+        ${options.map(opt => `
+          <button class="btn-sub" style="padding:10px;font-size:14px;" onclick="checkQuizChoice('${opt.key === target.key}', '${target.word.replace(/'/g, "\\'")}', '${target.zh.replace(/'/g, "\\'")}')">
+            ${opt.word} — ${opt.zh}
+          </button>
+        `).join("")}
+      </div>
     </div>
   `;
-  document.getElementById("quizModal").classList.add("open");
-  speakEnglish(target.word);
 }
 
-function checkQuizAnswer(chosenKey) {
-  if (!currentQuizItem) return;
-  if (chosenKey === currentQuizItem.key) {
+function checkQuizChoice(isCorrectStr, word, zh) {
+  if (isCorrectStr === "true") {
     gameState.coins += 15;
     saveGameState();
     updateTopStats();
-    showToast(`🎯 答對了！「${currentQuizItem.word}」就是「${currentQuizItem.zh}」！(+15🪙)`);
-    openQuizModal();
+    showToast(`🎉 答對了！${word} (${zh})，獲得 +15 🪙！`);
+    renderQuizQuestion();
   } else {
-    showToast(`❌ 再聽一次喔！提示：${currentQuizItem.kk}`);
-    speakEnglish(currentQuizItem.word);
+    showToast("❌ 再仔細聽一次發音看看喔！");
+    speakEnglish(word);
   }
 }
 
+function setShopCategory(cat, btnEl) {
+  shopCategory = cat;
+  shopPage = 1;
+  document.querySelectorAll(".shop-tabs .pill-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderShop();
+}
+
+function renderShop() {
+  document.getElementById("shopCoinDisplay").textContent = gameState.coins;
+  document.getElementById("shopBuffSummary").textContent = `目前產幣加成：+${getTotalBonusPercent()}%`;
+
+  const q = (document.getElementById("shopSearchInput")?.value || "").trim().toLowerCase();
+  const filtered = SHOP_ITEMS.filter(item => {
+    if (shopCategory !== "all" && item.cat !== shopCategory) return false;
+    if (q && !item.name.toLowerCase().includes(q) && !item.desc.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / SHOP_PAGE_SIZE));
+  if (shopPage > totalPages) shopPage = totalPages;
+  const start = (shopPage - 1) * SHOP_PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + SHOP_PAGE_SIZE);
+
+  document.getElementById("shopCountLabel").textContent = `顯示 ${filtered.length} 項商品（第 ${shopPage}/${totalPages} 頁）`;
+
+  const grid = document.getElementById("shopGrid");
+  grid.innerHTML = pageItems.map(item => {
+    const owned = gameState.ownedItems.includes(item.id);
+    const equipped = item.cat === "hat" && gameState.equippedHat === item.hatType;
+
+    let actionBtn = "";
+    if (item.cat === "gacha") {
+      actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🎰 轉扭蛋 (${item.price} 🪙)</button>`;
+    } else if (item.cat === "hat" && owned) {
+      actionBtn = equipped
+        ? `<button class="btn-secondary" style="width:100%;" onclick="equipHat('none')">✅ 穿戴中（點擊卸下）</button>`
+        : `<button class="btn-primary" style="width:100%;" onclick="equipHat('${item.hatType}')">👒 為全牧場換裝</button>`;
+    } else if (owned) {
+      actionBtn = `<button class="btn-secondary" style="width:100%;" disabled>✅ 已擁有</button>`;
+    } else {
+      actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🛒 兌換 (${item.price} 🪙)</button>`;
+    }
+
+    return `
+      <div class="shop-card ${owned ? "owned" : ""} ${equipped ? "equipped" : ""}">
+        <div>
+          <div class="shop-icon">${item.icon}</div>
+          <div style="font-size:14px;font-weight:900;color:#451a03;margin-top:6px;">${item.name}</div>
+          <div style="font-size:11px;color:#64748b;margin-top:3px;line-height:1.4;">${item.desc}</div>
+        </div>
+        <div>${actionBtn}</div>
+      </div>
+    `;
+  }).join("");
+
+  const pag = document.getElementById("shopPagination");
+  pag.innerHTML = `
+    <button class="btn-sub" ${shopPage <= 1 ? "disabled" : ""} onclick="shopPage--;renderShop()">◀ 上一頁</button>
+    <span style="font-size:12px;font-weight:800;">${shopPage} / ${totalPages}</span>
+    <button class="btn-sub" ${shopPage >= totalPages ? "disabled" : ""} onclick="shopPage++;renderShop()">下一頁 ▶</button>
+  `;
+}
+
+function equipHat(hatType) {
+  gameState.equippedHat = hatType;
+  saveGameState();
+  renderShop();
+  showToast(hatType === "none" ? "👒 已卸下頭飾" : "✨ 全牧場小動物都換上可愛新頭飾囉！");
+}
+
+function buyShopItem(itemId) {
+  const item = SHOP_ITEMS.find(i => i.id === itemId);
+  if (!item) return;
+
+  if (gameState.coins < item.price) {
+    showToast(`⚠️ 金幣不足！需要 ${item.price} 🪙（目前持有 ${gameState.coins} 🪙）`);
+    return;
+  }
+
+  gameState.coins -= item.price;
+
+  if (item.cat === "gacha") {
+    let pool = wordDatabase.filter(w => !gameState.unlockedWords.includes(w.key));
+    if (item.gachaMode === "unit") {
+      const unitLocked = pool.filter(w => w.unit === currentUnit);
+      if (unitLocked.length > 0) pool = unitLocked;
+    } else if (item.gachaMode === "dino" || item.gachaMode === "myth" || item.gachaMode === "festival") {
+      const catLocked = pool.filter(w => w.gene.species.cat === item.gachaMode);
+      if (catLocked.length > 0) pool = catLocked;
+    }
+
+    if (pool.length === 0) {
+      gameState.coins += item.price + 20;
+      showToast("🏆 恭喜！你已經集齊所有單字夥伴了，返還金幣並加贈 +20 🪙！");
+    } else {
+      const won = pool[Math.floor(Math.random() * pool.length)];
+      gameState.unlockedWords.push(won.key);
+      if (gameState.grazingWords.length < 100) gameState.grazingWords.push(won.key);
+      if (item.gachaMode === "lucky") {
+        gameState.coins += 35;
+      }
+      rebuildPastureAnimals();
+      speakEnglish(won.word);
+      showToast(`🥚 扭蛋開出「${won.word} (${won.zh})」－${won.gene.species.name}！`);
+    }
+  } else {
+    if (!gameState.ownedItems.includes(item.id)) {
+      gameState.ownedItems.push(item.id);
+    }
+    if (item.cat === "hat" && item.hatType) {
+      gameState.equippedHat = item.hatType;
+    }
+    showToast(`🎉 成功兌換「${item.name}」！已立即套用到你的牧場！`);
+  }
+
+  saveGameState();
+  updateTopStats();
+  renderShop();
+}
+
 /* ==========================================================================
-   11. SVG Q版有手有腳角色產生器（供圖鑑與詳情卡使用）
+   9. SVG Q版有手有腳角色產生器（依物種特徵繪製鮮明差異：長耳/尖耳/牛角/長頸/羽翼/恐龍背棘/神話幻獸/節慶造型）
    ========================================================================== */
 function buildChibiAnimalSVG(gene, size = 64, isSilhouette = false) {
   const p = isSilhouette ? "#cbd5e1" : gene.palette.primary;
   const s = isSilhouette ? "#94a3b8" : gene.palette.secondary;
   const cheek = isSilhouette ? "#cbd5e1" : gene.palette.cheek;
   const stroke = isSilhouette ? "#64748b" : "#451a03";
+  const spec = gene.species;
 
-  let crownOrHorn = "";
-  if (gene.species.cat === "dino") {
-    crownOrHorn = `<polygon points="36,16 40,6 44,16" fill="${s}" stroke="${stroke}" stroke-width="2"/>`;
-  } else if (gene.species.cat === "myth") {
-    crownOrHorn = `<polygon points="37,16 40,3 43,16" fill="#facc15" stroke="${stroke}" stroke-width="2"/>`;
-  } else if (gene.species.cat === "festival") {
-    crownOrHorn = `<circle cx="40" cy="11" r="5" fill="#ef4444" stroke="${stroke}" stroke-width="2"/>`;
+  let backLayer = "";
+  let earLayer = "";
+  let bodyLayer = "";
+  let faceExtra = "";
+  let topDecor = "";
+
+  // 1. 尾巴與翅膀（背景層）
+  if (spec.tail === "bushy" || spec.tail === "multi") {
+    backLayer += `<path d="M52,55 Q72,38 66,22 Q54,28 50,48 Z" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+    if (spec.tail === "multi") {
+      backLayer += `<path d="M54,58 Q76,48 72,32 Q60,36 52,52 Z" fill="${p}" stroke="${stroke}" stroke-width="2"/>`;
+    }
+  } else if (spec.tail === "flame" || spec.tail === "rainbow") {
+    backLayer += `<path d="M52,54 Q74,40 68,24 Q58,34 50,46 Z" fill="#f97316" stroke="${stroke}" stroke-width="2"/>`;
+  } else if (spec.tail === "heavy" || spec.tail === "spiketail" || spec.tail === "club") {
+    backLayer += `<path d="M52,56 L73,50 L68,61 L50,62 Z" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+  } else if (spec.tail === "curl") {
+    backLayer += `<path d="M56,52 Q66,46 62,54 Q58,58 66,56" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>`;
+  } else if (spec.tail === "fan") {
+    backLayer += `<circle cx="40" cy="44" r="22" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+  }
+
+  if (spec.ear === "wing" || spec.ear === "winghorn" || spec.id === "pterosaur" || spec.id === "owl") {
+    backLayer += `<path d="M22,42 Q6,30 12,48 Q18,52 24,48 Z" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+    backLayer += `<path d="M58,42 Q74,30 68,48 Q62,52 56,48 Z" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+  }
+
+  // 2. 耳朵 / 犄角 / 鬃毛（依 spec.ear 精準區分）
+  switch (spec.ear) {
+    case "long":
+      earLayer = `
+        <rect x="25" y="4" width="7" height="21" rx="3.5" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>
+        <rect x="48" y="4" width="7" height="21" rx="3.5" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>
+        <rect x="27" y="7" width="3" height="14" rx="1.5" fill="${cheek}"/>
+        <rect x="50" y="7" width="3" height="14" rx="1.5" fill="${cheek}"/>`;
+      break;
+    case "point":
+      earLayer = `
+        <polygon points="21,25 25,8 34,20" fill="${s}" stroke="${stroke}" stroke-width="2.3" stroke-linejoin="round"/>
+        <polygon points="59,25 55,8 46,20" fill="${s}" stroke="${stroke}" stroke-width="2.3" stroke-linejoin="round"/>`;
+      break;
+    case "flop":
+      earLayer = `
+        <ellipse cx="20" cy="28" rx="5" ry="9" transform="rotate(20 20 28)" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+        <ellipse cx="60" cy="28" rx="5" ry="9" transform="rotate(-20 60 28)" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>`;
+      break;
+    case "fan":
+      earLayer = `
+        <ellipse cx="17" cy="30" rx="8" ry="11" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+        <ellipse cx="63" cy="30" rx="8" ry="11" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>`;
+      break;
+    case "biground":
+      earLayer = `
+        <circle cx="20" cy="22" r="9.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+        <circle cx="60" cy="22" r="9.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>`;
+      break;
+    case "horn":
+    case "tusk":
+      earLayer = `
+        <path d="M24,20 Q16,12 22,8 Q27,12 28,18 Z" fill="#fef08a" stroke="${stroke}" stroke-width="2"/>
+        <path d="M56,20 Q64,12 58,8 Q53,12 52,18 Z" fill="#fef08a" stroke="${stroke}" stroke-width="2"/>`;
+      break;
+    case "antler":
+      earLayer = `
+        <path d="M28,18 L22,6 M24,11 L18,9 M52,18 L58,6 M56,11 L62,9" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>`;
+      break;
+    case "ossicone":
+      earLayer = `
+        <line x1="31" y1="18" x2="29" y2="8" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="18" x2="51" y2="8" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="29" cy="8" r="3" fill="${s}" stroke="${stroke}" stroke-width="1.8"/>
+        <circle cx="51" cy="8" r="3" fill="${s}" stroke="${stroke}" stroke-width="1.8"/>`;
+      break;
+    case "mane":
+      earLayer = `<circle cx="40" cy="30" r="23" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>`;
+      break;
+    case "frill":
+      earLayer = `<ellipse cx="40" cy="26" rx="24" ry="18" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>
+        <polygon points="37,22 40,10 43,22" fill="#fef08a" stroke="${stroke}" stroke-width="1.8"/>`;
+      break;
+    case "ridge":
+    case "plates":
+      earLayer = `
+        <polygon points="29,18 33,8 37,17" fill="${s}" stroke="${stroke}" stroke-width="2"/>
+        <polygon points="37,16 40,6 43,16" fill="${s}" stroke="${stroke}" stroke-width="2"/>
+        <polygon points="43,17 47,8 51,18" fill="${s}" stroke="${stroke}" stroke-width="2"/>`;
+      break;
+    case "crest":
+    case "longcrest":
+      earLayer = `<path d="M36,17 Q46,4 58,10 Q48,16 43,18 Z" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+      break;
+    case "comb":
+      earLayer = `<path d="M34,17 Q36,9 40,14 Q43,8 46,16 Z" fill="#ef4444" stroke="${stroke}" stroke-width="2"/>`;
+      break;
+    case "eyes":
+      earLayer = `
+        <circle cx="29" cy="17" r="5.5" fill="${p}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="51" cy="17" r="5.5" fill="${p}" stroke="${stroke}" stroke-width="2.2"/>`;
+      break;
+    case "none":
+      earLayer = "";
+      break;
+    default:
+      earLayer = `
+        <circle cx="24" cy="20" r="6.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+        <circle cx="56" cy="20" r="6.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>`;
+  }
+
+  // 3. 身體輪廓（依 spec.body 呈現胖胖/修長/鳥型/恐龍/毛茸茸/刺蝟）
+  if (spec.body === "tall") {
+    bodyLayer = `
+      <rect x="29" y="59" width="7" height="12" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <rect x="44" y="59" width="7" height="12" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <rect x="26" y="39" width="28" height="23" rx="11" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>
+      <rect x="34" y="29" width="12" height="15" rx="5" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>`;
+  } else if (spec.body === "bird") {
+    bodyLayer = `
+      <line x1="34" y1="61" x2="32" y2="71" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="46" y1="61" x2="48" y2="71" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="40" cy="48" rx="17" ry="15" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>`;
+  } else if (spec.body === "spiky") {
+    bodyLayer = `
+      <rect x="28" y="60" width="8" height="10" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <rect x="44" y="60" width="8" height="10" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <polygon points="18,52 14,42 22,42 22,33 30,36 40,30 50,36 58,33 58,42 66,42 62,52 58,62 22,62" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <rect x="24" y="41" width="32" height="21" rx="10" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>`;
+  } else if (spec.body === "fluff") {
+    bodyLayer = `
+      <rect x="28" y="60" width="8" height="10" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <rect x="44" y="60" width="8" height="10" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.3"/>
+      <circle cx="26" cy="48" r="10" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>
+      <circle cx="54" cy="48" r="10" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>
+      <circle cx="40" cy="50" r="14" fill="${p}" stroke="${stroke}" stroke-width="2.3"/>`;
+  } else {
+    bodyLayer = `
+      <rect x="28" y="59" width="8" height="11" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.4"/>
+      <rect x="44" y="59" width="8" height="11" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.4"/>
+      <rect x="22" y="38" width="36" height="25" rx="12" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>
+      <rect x="14" y="42" width="10" height="7" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>
+      <rect x="56" y="42" width="10" height="7" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>`;
+  }
+
+  // 4. 臉部專屬特徵（鳥喙 / 象鼻 / 豬鼻 / 貓鬚 / 熊貓黑眼圈 / 老虎斑紋）
+  const headY = spec.body === "tall" ? 24 : 31;
+  if (spec.body === "bird") {
+    faceExtra += `<polygon points="36,${headY + 2} 44,${headY + 2} 40,${headY + 8}" fill="#f59e0b" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  } else if (spec.id === "elephant" || spec.id === "mammoth") {
+    faceExtra += `<path d="M37,${headY + 2} Q37,${headY + 13} 44,${headY + 11}" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>`;
+  } else if (spec.id === "pig") {
+    faceExtra += `<ellipse cx="40" cy="${headY + 3}" rx="5" ry="3.5" fill="${cheek}" stroke="${stroke}" stroke-width="1.8"/>`;
+  } else if (spec.id === "panda" || spec.id === "raccoon") {
+    faceExtra += `<circle cx="33" cy="${headY - 1}" r="4.5" fill="#334155"/><circle cx="47" cy="${headY - 1}" r="4.5" fill="#334155"/>`;
+  } else if (spec.id === "cat" || spec.id === "tiger" || spec.id === "fox") {
+    faceExtra += `<line x1="18" y1="${headY + 2}" x2="25" y2="${headY + 3}" stroke="${stroke}" stroke-width="1.5"/>
+      <line x1="55" y1="${headY + 3}" x2="62" y2="${headY + 2}" stroke="${stroke}" stroke-width="1.5"/>`;
+  }
+
+  // 5. 神話獨角與節慶專屬頭飾
+  if (spec.ear === "unihorn" || spec.ear === "winghorn") {
+    topDecor += `<polygon points="36,${headY - 13} 40,${headY - 27} 44,${headY - 13}" fill="#facc15" stroke="${stroke}" stroke-width="2"/>`;
+  } else if (spec.ear === "crown") {
+    topDecor += `<polygon points="32,${headY - 13} 35,${headY - 22} 40,${headY - 16} 45,${headY - 22} 48,${headY - 13}" fill="#facc15" stroke="${stroke}" stroke-width="1.8"/>`;
+  } else if (spec.ear === "hat") {
+    topDecor += `<polygon points="31,${headY - 13} 40,${headY - 26} 49,${headY - 13}" fill="#7e22ce" stroke="${stroke}" stroke-width="2"/>`;
   }
 
   return `
     <svg width="${size}" height="${size}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-      <!-- 陰影 -->
-      <ellipse cx="40" cy="72" rx="18" ry="4.5" fill="rgba(0,0,0,0.12)"/>
-      <!-- 雙耳 -->
-      <circle cx="24" cy="21" r="7" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>
-      <circle cx="56" cy="21" r="7" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>
-      ${crownOrHorn}
-      <!-- 雙腳 -->
-      <rect x="28" y="59" width="8" height="11" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>
-      <rect x="44" y="59" width="8" height="11" rx="4" fill="${s}" stroke="${stroke}" stroke-width="2.5"/>
-      <!-- 圓滾滾身體 -->
-      <rect x="22" y="38" width="36" height="25" rx="12" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>
-      <!-- 雙手 -->
-      <rect x="14" y="42" width="10" height="7" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>
-      <rect x="56" y="42" width="10" height="7" rx="3.5" fill="${s}" stroke="${stroke}" stroke-width="2.2"/>
-      <!-- 頭部 -->
-      <ellipse cx="40" cy="31" rx="19" ry="15" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>
-      <!-- 眼睛與腮紅 -->
-      <circle cx="33" cy="30" r="2.5" fill="${stroke}"/>
-      <circle cx="47" cy="30" r="2.5" fill="${stroke}"/>
-      <ellipse cx="27" cy="34" rx="3" ry="1.8" fill="${cheek}" opacity="0.8"/>
-      <ellipse cx="53" cy="34" rx="3" ry="1.8" fill="${cheek}" opacity="0.8"/>
-      <path d="M37,35 Q40,38 43,35" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="73" rx="18" ry="4.5" fill="rgba(0,0,0,0.12)"/>
+      ${backLayer}
+      ${earLayer}
+      ${bodyLayer}
+      <ellipse cx="40" cy="${headY}" rx="19" ry="15" fill="${p}" stroke="${stroke}" stroke-width="2.5"/>
+      ${topDecor}
+      ${faceExtra}
+      <circle cx="33" cy="${headY - 1}" r="2.5" fill="${isSilhouette ? stroke : '#1e293b'}"/>
+      <circle cx="47" cy="${headY - 1}" r="2.5" fill="${isSilhouette ? stroke : '#1e293b'}"/>
+      ${isSilhouette ? "" : `<circle cx="33.8" cy="${headY - 1.8}" r="0.9" fill="#ffffff"/><circle cx="47.8" cy="${headY - 1.8}" r="0.9" fill="#ffffff"/>`}
+      <ellipse cx="27" cy="${headY + 3}" rx="3" ry="1.8" fill="${cheek}" opacity="0.8"/>
+      <ellipse cx="53" cy="${headY + 3}" rx="3" ry="1.8" fill="${cheek}" opacity="0.8"/>
+      ${spec.body !== "bird" ? `<path d="M37,${headY + 4} Q40,${headY + 7} 43,${headY + 4}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>` : ""}
     </svg>
   `;
 }
@@ -2985,115 +2615,302 @@ function updateAndDrawAnimal(ctx, a, w, h) {
 
   ctx.translate(drawX, drawY);
 
-  // 可愛小尾巴
-  ctx.fillStyle = pal.secondary;
+  // 1. 依物種繪製獨特尾巴與羽翼（背景層）
   ctx.strokeStyle = "#451a03";
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(-13 * a.dir, 0, 5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 雙腳（前後交替擺動）
-  ctx.fillStyle = pal.secondary;
-  ctx.beginPath();
-  ctx.roundRect(-8 + legSwing, 4, 6, 8, 3);
-  ctx.roundRect(2 - legSwing, 4, 6, 8, 3);
-  ctx.fill();
-  ctx.stroke();
-
-  // 圓滾滾身體
-  ctx.fillStyle = pal.primary;
-  ctx.beginPath();
-  ctx.roundRect(-13, -10, 26, 17, 8);
-  ctx.fill();
-  ctx.stroke();
-
-  // 雙手（自然揮動）
-  ctx.fillStyle = pal.secondary;
-  ctx.beginPath();
-  ctx.roundRect(-16, -6 + armSwing * 0.5, 6, 8, 3);
-  ctx.roundRect(10, -6 - armSwing * 0.5, 6, 8, 3);
-  ctx.fill();
-  ctx.stroke();
-
-  // 頭部
-  ctx.fillStyle = pal.primary;
-  ctx.beginPath();
-  ctx.ellipse(0, -18, 15, 12, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 雙耳
-  ctx.fillStyle = pal.secondary;
-  ctx.beginPath();
-  ctx.arc(-10, -27, 4.5, 0, Math.PI * 2);
-  ctx.arc(10, -27, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 稀有物種頭飾（恐龍背棘 / 神話獨角 / 節慶紅帽）
-  if (spec.cat === "dino") {
-    ctx.fillStyle = "#22c55e";
+  if (spec.tail === "bushy" || spec.tail === "multi") {
+    ctx.fillStyle = pal.secondary;
     ctx.beginPath();
-    ctx.moveTo(-3, -29);
-    ctx.lineTo(0, -37);
-    ctx.lineTo(3, -29);
+    ctx.ellipse(-15 * a.dir, -2, 8, 5, -0.5 * a.dir, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (spec.tail === "multi") {
+      ctx.fillStyle = pal.primary;
+      ctx.beginPath();
+      ctx.ellipse(-16 * a.dir, -8, 7, 4, -0.8 * a.dir, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  } else if (spec.tail === "heavy" || spec.tail === "spiketail" || spec.tail === "club") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.moveTo(-10 * a.dir, 0);
+    ctx.lineTo(-24 * a.dir, 3);
+    ctx.lineTo(-12 * a.dir, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.tail === "flame" || spec.tail === "rainbow") {
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath();
+    ctx.ellipse(-15 * a.dir, -3, 8, 4.5, -0.4 * a.dir, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.tail === "fan") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(0, -10, 18, Math.PI, 0);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.tail !== "none") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(-13 * a.dir, 0, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  if (spec.ear === "wing" || spec.ear === "winghorn" || spec.id === "pterosaur" || spec.id === "owl") {
+    const flap = Math.sin(a.phase * 2) * 3;
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.ellipse(-15, -6 + flap, 7, 4, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(15, -6 + flap, 7, 4, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 2. 雙腳（鳥類細腳爪 vs 四足圓腳）
+  if (spec.body === "bird") {
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-4, 6);
+    ctx.lineTo(-5 + legSwing * 0.6, 13);
+    ctx.moveTo(4, 6);
+    ctx.lineTo(5 - legSwing * 0.6, 13);
+    ctx.stroke();
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 2;
+  } else {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.roundRect(-8 + legSwing, 4, 6, 8, 3);
+    ctx.roundRect(2 - legSwing, 4, 6, 8, 3);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 3. 依物種體型繪製不同身體（修長長頸 / 刺蝟尖刺 / 綿羊蓬鬆 / 經典圓身）
+  const headOffsetY = spec.body === "tall" ? -25 : -18;
+  if (spec.body === "tall") {
+    ctx.fillStyle = pal.primary;
+    ctx.beginPath();
+    ctx.roundRect(-11, -10, 22, 16, 8);
+    ctx.fill();
+    ctx.stroke();
+    // 長脖子
+    ctx.beginPath();
+    ctx.roundRect(-5, -21, 10, 13, 4);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.body === "spiky") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(0, -3, 16, Math.PI, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pal.primary;
+    ctx.beginPath();
+    ctx.roundRect(-13, -9, 26, 16, 8);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.body === "fluff") {
+    ctx.fillStyle = pal.primary;
+    ctx.beginPath();
+    ctx.arc(-8, -2, 8, 0, Math.PI * 2);
+    ctx.arc(8, -2, 8, 0, Math.PI * 2);
+    ctx.arc(0, -3, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = pal.primary;
+    ctx.beginPath();
+    ctx.roundRect(-13, -10, 26, 17, 8);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 乳牛 / 長頸鹿 / 斑點花紋
+  if (spec.id === "cow" || spec.id === "giraffe") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(-5, -2, 3.5, 0, Math.PI * 2);
+    ctx.arc(5, 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 雙手（鳥類無手臂，其他物種自然揮動）
+  if (spec.body !== "bird") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.roundRect(-16, -6 + armSwing * 0.5, 6, 8, 3);
+    ctx.roundRect(10, -6 - armSwing * 0.5, 6, 8, 3);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 4. 依物種耳朵 / 犄角 / 鬃毛繪製頭頂輪廓
+  if (spec.ear === "mane") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(0, headOffsetY, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "frill") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.ellipse(0, headOffsetY - 3, 18, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 頭部主體
+  ctx.fillStyle = pal.primary;
+  ctx.beginPath();
+  ctx.ellipse(0, headOffsetY, 15, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // 雙耳 / 角 / 鹿角 / 兔耳
+  if (spec.ear === "long") {
+    ctx.fillStyle = pal.primary;
+    ctx.beginPath();
+    ctx.roundRect(-10, headOffsetY - 22, 5.5, 14, 3);
+    ctx.roundRect(4.5, headOffsetY - 22, 5.5, 14, 3);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "point") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.moveTo(-13, headOffsetY - 5);
+    ctx.lineTo(-10, headOffsetY - 17);
+    ctx.lineTo(-4, headOffsetY - 9);
+    ctx.moveTo(13, headOffsetY - 5);
+    ctx.lineTo(10, headOffsetY - 17);
+    ctx.lineTo(4, headOffsetY - 9);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "flop") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.ellipse(-15, headOffsetY - 1, 3.5, 7, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(15, headOffsetY - 1, 3.5, 7, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "fan") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.ellipse(-17, headOffsetY, 6, 8.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(17, headOffsetY, 6, 8.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "antler") {
+    ctx.strokeStyle = "#78350f";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-7, headOffsetY - 10);
+    ctx.lineTo(-11, headOffsetY - 20);
+    ctx.moveTo(-9, headOffsetY - 15);
+    ctx.lineTo(-14, headOffsetY - 17);
+    ctx.moveTo(7, headOffsetY - 10);
+    ctx.lineTo(11, headOffsetY - 20);
+    ctx.moveTo(9, headOffsetY - 15);
+    ctx.lineTo(14, headOffsetY - 17);
+    ctx.stroke();
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 2;
+  } else if (spec.ear === "horn" || spec.ear === "tusk") {
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath();
+    ctx.moveTo(-11, headOffsetY - 8);
+    ctx.lineTo(-15, headOffsetY - 16);
+    ctx.lineTo(-7, headOffsetY - 10);
+    ctx.moveTo(11, headOffsetY - 8);
+    ctx.lineTo(15, headOffsetY - 16);
+    ctx.lineTo(7, headOffsetY - 10);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear === "comb") {
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(-2, headOffsetY - 13, 3, 0, Math.PI * 2);
+    ctx.arc(2, headOffsetY - 13, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.ear !== "none") {
+    const earR = spec.ear === "biground" ? 6.5 : 4.5;
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.arc(-10, headOffsetY - 9, earR, 0, Math.PI * 2);
+    ctx.arc(10, headOffsetY - 9, earR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 稀有物種頭飾（恐龍背棘 / 神話獨角）
+  if (spec.cat === "dino") {
+    ctx.fillStyle = pal.secondary;
+    ctx.beginPath();
+    ctx.moveTo(-4, headOffsetY - 11);
+    ctx.lineTo(0, headOffsetY - 19);
+    ctx.lineTo(4, headOffsetY - 11);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
   } else if (spec.cat === "myth") {
     ctx.fillStyle = "#facc15";
     ctx.beginPath();
-    ctx.moveTo(-2.5, -29);
-    ctx.lineTo(0, -39);
-    ctx.lineTo(2.5, -29);
+    ctx.moveTo(-2.5, headOffsetY - 11);
+    ctx.lineTo(0, headOffsetY - 21);
+    ctx.lineTo(2.5, headOffsetY - 11);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
   }
 
-  // 福利社購買的可愛頭飾配件 (支援全部 28 種頭飾視覺呈現)
+  // 福利社購買的可愛頭飾配件
   if (gameState.equippedHat && gameState.equippedHat !== "none") {
     const hatItem = SHOP_ITEMS.find(i => i.hatType === gameState.equippedHat);
+    const hatY = headOffsetY - 11;
     if (gameState.equippedHat === "bow") {
       ctx.fillStyle = "#f472b6";
       ctx.strokeStyle = "#831843";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(0, -29);
-      ctx.lineTo(-7, -34);
-      ctx.lineTo(-7, -25);
+      ctx.moveTo(0, hatY);
+      ctx.lineTo(-7, hatY - 5);
+      ctx.lineTo(-7, hatY + 4);
       ctx.closePath();
-      ctx.moveTo(0, -29);
-      ctx.lineTo(7, -34);
-      ctx.lineTo(7, -25);
+      ctx.moveTo(0, hatY);
+      ctx.lineTo(7, hatY - 5);
+      ctx.lineTo(7, hatY + 4);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(0, -29, 2.5, 0, Math.PI * 2);
+      ctx.arc(0, hatY, 2.5, 0, Math.PI * 2);
       ctx.fill();
     } else if (gameState.equippedHat === "tophat") {
       ctx.fillStyle = "#1e293b";
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 1.6;
-      ctx.fillRect(-9, -31, 18, 3);
-      ctx.fillRect(-6, -41, 12, 10);
+      ctx.fillRect(-9, hatY - 2, 18, 3);
+      ctx.fillRect(-6, hatY - 12, 12, 10);
       ctx.fillStyle = "#ef4444";
-      ctx.fillRect(-6, -34, 12, 2.5);
+      ctx.fillRect(-6, hatY - 5, 12, 2.5);
     } else if (gameState.equippedHat === "crown") {
       ctx.fillStyle = "#facc15";
       ctx.strokeStyle = "#854d0e";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(-7, -29);
-      ctx.lineTo(-8, -38);
-      ctx.lineTo(-3, -33);
-      ctx.lineTo(0, -40);
-      ctx.lineTo(3, -33);
-      ctx.lineTo(8, -38);
-      ctx.lineTo(7, -29);
+      ctx.moveTo(-7, hatY);
+      ctx.lineTo(-8, hatY - 9);
+      ctx.lineTo(-3, hatY - 4);
+      ctx.lineTo(0, hatY - 11);
+      ctx.lineTo(3, hatY - 4);
+      ctx.lineTo(8, hatY - 9);
+      ctx.lineTo(7, hatY);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
@@ -3101,23 +2918,59 @@ function updateAndDrawAnimal(ctx, a, w, h) {
       ctx.font = "15px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(hatItem.icon, 0, -35);
+      ctx.fillText(hatItem.icon, 0, hatY - 6);
     }
   }
 
-  // 眼睛與腮紅（隨朝向微偏移）
+  // 5. 眼睛、腮紅與物種專屬鼻子/鳥喙（隨朝向微偏移）
   const lookX = a.dir * 2.5;
-  ctx.fillStyle = "#451a03";
+  if (spec.id === "panda" || spec.id === "raccoon") {
+    ctx.fillStyle = "#334155";
+    ctx.beginPath();
+    ctx.arc(-5 + lookX, headOffsetY, 3.6, 0, Math.PI * 2);
+    ctx.arc(5 + lookX, headOffsetY, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = (spec.id === "panda" || spec.id === "raccoon") ? "#ffffff" : "#451a03";
   ctx.beginPath();
-  ctx.arc(-5 + lookX, -18, 2, 0, Math.PI * 2);
-  ctx.arc(5 + lookX, -18, 2, 0, Math.PI * 2);
+  ctx.arc(-5 + lookX, headOffsetY, 2, 0, Math.PI * 2);
+  ctx.arc(5 + lookX, headOffsetY, 2, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = pal.cheek;
   ctx.beginPath();
-  ctx.ellipse(-9 + lookX, -15, 2.5, 1.5, 0, 0, Math.PI * 2);
-  ctx.ellipse(9 + lookX, -15, 2.5, 1.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(-9 + lookX, headOffsetY + 3, 2.5, 1.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(9 + lookX, headOffsetY + 3, 2.5, 1.5, 0, 0, Math.PI * 2);
   ctx.fill();
+
+  if (spec.body === "bird") {
+    ctx.fillStyle = "#f59e0b";
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-3 + lookX, headOffsetY + 2);
+    ctx.lineTo(3 + lookX, headOffsetY + 2);
+    ctx.lineTo(lookX, headOffsetY + 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (spec.id === "elephant" || spec.id === "mammoth") {
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(lookX, headOffsetY + 2);
+    ctx.quadraticCurveTo(lookX + a.dir * 6, headOffsetY + 8, lookX + a.dir * 2, headOffsetY + 11);
+    ctx.stroke();
+  } else if (spec.id === "pig") {
+    ctx.fillStyle = pal.cheek;
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(lookX, headOffsetY + 3, 4, 2.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
 
   // 單字名牌膠囊
   ctx.font = "800 11px sans-serif";
