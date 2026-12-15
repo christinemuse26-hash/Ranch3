@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>單字牧場 Word Ranch｜雲端試算表擴充版</title>
 <style>
   :root {
@@ -66,6 +69,86 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .xp-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .xp-badge {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color: #451a03;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1.5px solid var(--wood-border);
+  }
+
+  .xp-bar-bg {
+    width: 78px;
+    height: 8px;
+    background: #fef3c7;
+    border: 1.5px solid var(--wood-border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4ade80, #16a34a);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .xp-text {
+    font-size: 10px;
+    font-weight: 800;
+    color: #92400e;
+  }
+
+  .btn-orders {
+    background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+    border-color: #c2410c;
+    color: #7c2d12;
+    box-shadow: 0 2px 0 #c2410c;
+  }
+
+  .btn-defense {
+    background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+    border-color: #b91c1c;
+    color: #7f1d1d;
+    box-shadow: 0 2px 0 #b91c1c;
+  }
+
+  .order-card {
+    background: #ffffff;
+    border: 2.5px solid #fdba74;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 0 rgba(194, 65, 12, 0.15);
+  }
+
+  .defense-hp-bar {
+    width: 100%;
+    height: 14px;
+    background: #fee2e2;
+    border: 2px solid #991b1b;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .defense-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #b91c1c);
+    transition: width 0.25s ease;
   }
 
   .brand-logo {
@@ -837,12 +920,19 @@
         <span class="sync-dot" id="syncDot"></span>
         <span id="dbSourceLabel">內建題庫 (75字)</span>
       </div>
+      <div class="xp-wrap" title="孵化單字、完成委託與擊退怪獸可獲得經驗值升級！">
+        <span class="xp-badge" id="ranchLevelBadge">Lv.1 見習農夫</span>
+        <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+        <span class="xp-text" id="xpProgressText">0/100 XP</span>
+      </div>
     </div>
   </div>
 
   <div class="stats-bar">
     <div class="stat-pill" title="牧場金幣">🪙 <span id="coinCount">120</span></div>
     <div class="stat-pill" title="已解鎖單字動物">🐾 <span id="unlockedCount">0</span>/<span id="totalWordCount">75</span></div>
+    <button class="btn-top btn-orders" onclick="openOrdersModal()">📋 居民委託</button>
+    <button class="btn-top btn-defense" onclick="openDefenseModal()">🐺 怪獸防衛戰</button>
     <button class="btn-top btn-shop" onclick="openShopModal()">🏪 福利社</button>
     <button class="btn-top btn-cloud" onclick="openCloudModal()">☁️ 試算表題庫</button>
     <button class="btn-top" onclick="openDexModal()">📖 圖鑑/穀倉</button>
@@ -1037,10 +1127,39 @@
   </div>
 </div>
 
+<!-- 彈窗 6：小鎮居民委託訂單 -->
+<div class="modal-backdrop" id="ordersModal">
+  <div class="modal-box" style="max-width:620px;">
+    <div class="modal-header">
+      <h2>📋 小鎮居民委託訂單（完成賺取大量金幣與 XP）</h2>
+      <button class="btn-close" onclick="closeModal('ordersModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fff7ed;padding:10px 14px;border-radius:14px;border:2px solid #fed7aa;">
+        <span style="font-size:12px;font-weight:800;color:#9a3412;">💡 依照居民線索去工作台孵化對應單字，即可自動完成委託領獎！</span>
+        <button class="btn-sub" onclick="refreshAllOrders()">🔄 刷新委託 (15 🪙)</button>
+      </div>
+      <div id="ordersListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 7：限時怪獸防衛戰 -->
+<div class="modal-backdrop" id="defenseModal">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h2>🐺 限時怪獸防衛戰（守護牧場草地！）</h2>
+      <button class="btn-close" onclick="closeDefenseModal()">✕</button>
+    </div>
+    <div class="modal-body" id="defenseBody" style="text-align:center;"></div>
+  </div>
+</div>
+
 <script>
 /* ==========================================================================
    1. 全域常數、預設 Google 試算表 CSV 網址與核心資料結構
    ========================================================================== */
+const APP_VERSION = "2026.12.15.3";
 const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv";
 const STORAGE_KEY_STATE = "word_ranch_cloud_state_v3";
 const STORAGE_KEY_CLOUD_URL = "word_ranch_cloud_url_v3";
@@ -1126,27 +1245,27 @@ const PALETTE_CATALOG = [
 const SHOP_ITEMS = (() => {
   const items = [];
 
-  // 10 種單字扭蛋盲盒
+  // 10 種單字扭蛋盲盒（售價全面調高至 500 🪙 起）
   const gachas = [
-    { id: "gacha_unit", name: "本單元單字扭蛋", icon: "🥚", price: 35, desc: "隨機孵出目前所選單元尚未解鎖的單字夥伴！", gachaMode: "unit" },
-    { id: "gacha_all", name: "全冊精選單字蛋", icon: "🎁", price: 45, desc: "從全冊題庫中隨機孵出一位尚未解鎖的單字夥伴！", gachaMode: "all" },
-    { id: "gacha_dino", name: "史前恐龍化石蛋", icon: "🦕", price: 65, desc: "高機率孵出恐龍與古生物造型的單字夥伴！", gachaMode: "dino" },
-    { id: "gacha_myth", name: "傳說神話幻獸蛋", icon: "🦄", price: 80, desc: "高機率孵出獨角獸、飛馬、鳳凰等傳說夥伴！", gachaMode: "myth" },
-    { id: "gacha_fest", name: "節慶限定驚喜蛋", icon: "🎄", price: 75, desc: "孵出戴著聖誕鹿角、巫師帽或皇冠的限定夥伴！", gachaMode: "festival" },
-    { id: "gacha_double", name: "雙倍金幣幸運蛋", icon: "✨", price: 90, desc: "孵出新單字並額外返還 20～50 枚幸運金幣！", gachaMode: "lucky" },
-    { id: "gacha_prefix", name: "字首大師神秘盒", icon: "🔵", price: 50, desc: "優先孵出帶有常見字首（pre-/re-/un-/tele-）的單字！", gachaMode: "all" },
-    { id: "gacha_root", name: "字根博士神秘盒", icon: "🟢", price: 50, desc: "優先孵出核心字根單字夥伴！", gachaMode: "all" },
-    { id: "gacha_suffix", name: "字尾達人神秘盒", icon: "🩷", price: 50, desc: "優先孵出帶有詞性字尾的單字夥伴！", gachaMode: "all" },
-    { id: "gacha_golden", name: "黃金皇家奇蹟蛋", icon: "👑", price: 120, desc: "必出未解鎖單字並附贈 +60 牧場金幣紅包！", gachaMode: "lucky" }
+    { id: "gacha_unit", name: "本單元單字扭蛋", icon: "🥚", price: 500, desc: "隨機孵出目前所選單元尚未解鎖的單字夥伴！", gachaMode: "unit" },
+    { id: "gacha_all", name: "全冊精選單字蛋", icon: "🎁", price: 650, desc: "從全冊題庫中隨機孵出一位尚未解鎖的單字夥伴！", gachaMode: "all" },
+    { id: "gacha_dino", name: "史前恐龍化石蛋", icon: "🦕", price: 850, desc: "高機率孵出恐龍與古生物造型的單字夥伴！", gachaMode: "dino" },
+    { id: "gacha_myth", name: "傳說神話幻獸蛋", icon: "🦄", price: 1000, desc: "高機率孵出獨角獸、飛馬、鳳凰等傳說夥伴！", gachaMode: "myth" },
+    { id: "gacha_fest", name: "節慶限定驚喜蛋", icon: "🎄", price: 950, desc: "孵出戴著聖誕鹿角、巫師帽或皇冠的限定夥伴！", gachaMode: "festival" },
+    { id: "gacha_double", name: "雙倍金幣幸運蛋", icon: "✨", price: 1100, desc: "孵出新單字並額外返還幸運金幣紅包！", gachaMode: "lucky" },
+    { id: "gacha_prefix", name: "字首大師神秘盒", icon: "🔵", price: 700, desc: "優先孵出帶有常見字首（pre-/re-/un-/tele-）的單字！", gachaMode: "all" },
+    { id: "gacha_root", name: "字根博士神秘盒", icon: "🟢", price: 700, desc: "優先孵出核心字根單字夥伴！", gachaMode: "all" },
+    { id: "gacha_suffix", name: "字尾達人神秘盒", icon: "🩷", price: 700, desc: "優先孵出帶有詞性字尾的單字夥伴！", gachaMode: "all" },
+    { id: "gacha_golden", name: "黃金皇家奇蹟蛋", icon: "👑", price: 1500, desc: "必出未解鎖單字並附贈幸運金幣大紅包！", gachaMode: "lucky" }
   ];
   gachas.forEach(g => items.push({ ...g, cat: "gacha", bonus: 0 }));
 
-  // 100 種牧場建築與景觀
+  // 100 種牧場建築與景觀（售價全面調高至 500 🪙 起）
   const specialDecors = [
-    { id: "decor_pond", name: "荷花錦鯉小池塘", icon: "🪷", price: 80, bonus: 15, desc: "在草地左下角建造清澈荷花池，全牧場產幣 +15%！" },
-    { id: "decor_windmill", name: "荷蘭旋轉大風車", icon: "🌬️", price: 120, bonus: 20, desc: "草地左側豎立會轉動的荷蘭風車，全牧場產幣 +20%！" },
-    { id: "decor_rainbow", name: "晴空七彩大彩虹", icon: "🌈", price: 150, bonus: 25, desc: "牧場天空掛起七色彩虹拱門，全牧場產幣 +25%！" },
-    { id: "decor_balloon", name: "單字探險熱氣球", icon: "🎈", price: 180, bonus: 30, desc: "天空飄浮可愛熱氣球，全牧場產幣 +30%！" }
+    { id: "decor_pond", name: "荷花錦鯉小池塘", icon: "🪷", price: 600, bonus: 15, desc: "在草地左下角建造清澈荷花池，全牧場產幣 +15%！" },
+    { id: "decor_windmill", name: "荷蘭旋轉大風車", icon: "🌬️", price: 850, bonus: 20, desc: "草地左側豎立會轉動的荷蘭風車，全牧場產幣 +20%！" },
+    { id: "decor_rainbow", name: "晴空七彩大彩虹", icon: "🌈", price: 1100, bonus: 25, desc: "牧場天空掛起七色彩虹拱門，全牧場產幣 +25%！" },
+    { id: "decor_balloon", name: "單字探險熱氣球", icon: "🎈", price: 1350, bonus: 30, desc: "天空飄浮可愛熱氣球，全牧場產幣 +30%！" }
   ];
   specialDecors.forEach(d => items.push({ ...d, cat: "decor" }));
 
@@ -1164,7 +1283,7 @@ const SHOP_ITEMS = (() => {
     const [baseName, icon] = decorTemplates[i % decorTemplates.length];
     const tier = Math.floor(i / decorTemplates.length) + 1;
     const suffix = tier === 1 ? "" : (tier === 2 ? "・豪華版" : "・傳說版");
-    const price = 60 + i * 15;
+    const price = 500 + i * 25;
     const bonus = 5 + (i % 6) * 2;
     items.push({
       id: `decor_extra_${i + 1}`,
@@ -1177,11 +1296,11 @@ const SHOP_ITEMS = (() => {
     });
   }
 
-  // 100 種動物可愛頭飾
+  // 100 種動物可愛頭飾（售價全面調高至 500 🪙 起）
   const specialHats = [
-    { id: "hat_bow", name: "粉紅蝴蝶結", icon: "🎀", price: 60, hatType: "bow", desc: "為牧場所有小動物戴上甜美粉紅蝴蝶結！" },
-    { id: "hat_tophat", name: "紳士高禮帽", icon: "🎩", price: 90, hatType: "tophat", desc: "為牧場所有小動物戴上英倫紳士高禮帽！" },
-    { id: "hat_crown", name: "黃金國王小皇冠", icon: "👑", price: 140, hatType: "crown", desc: "為牧場所有小動物戴上閃亮黃金皇冠！" }
+    { id: "hat_bow", name: "粉紅蝴蝶結", icon: "🎀", price: 500, hatType: "bow", desc: "為牧場所有小動物戴上甜美粉紅蝴蝶結！" },
+    { id: "hat_tophat", name: "紳士高禮帽", icon: "🎩", price: 750, hatType: "tophat", desc: "為牧場所有小動物戴上英倫紳士高禮帽！" },
+    { id: "hat_crown", name: "黃金國王小皇冠", icon: "👑", price: 1200, hatType: "crown", desc: "為牧場所有小動物戴上閃亮黃金皇冠！" }
   ];
   specialHats.forEach(h => items.push({ ...h, cat: "hat", bonus: 0 }));
 
@@ -1200,19 +1319,20 @@ const SHOP_ITEMS = (() => {
     const [baseName, icon] = hatTemplates[i % hatTemplates.length];
     const tier = Math.floor(i / hatTemplates.length) + 1;
     const suffix = tier === 1 ? "" : (tier === 2 ? " II" : " III");
+    const price = 500 + i * 20;
     items.push({
       id: `hat_extra_${i + 1}`,
       cat: "hat",
       name: `${baseName}${suffix}`,
       icon,
-      price: 55 + i * 12,
+      price,
       bonus: 0,
       hatType: `custom_hat_${i + 1}`,
       desc: `購買後可隨時一鍵為全牧場動物換上「${baseName}${suffix}」！`
     });
   }
 
-  // 34 種產幣與牧場升級道具
+  // 34 種產幣與牧場升級道具（售價全面調高至 550 🪙 起）
   const boostNames = [
     "有機營養牧草田", "黃金自動灑水器", "賢者單字水晶球", "智慧語音擴音器",
     "雙倍金幣幸運符", "牧場太陽能電池", "超級營養飼料槽", "微風吹拂風鈴陣",
@@ -1229,7 +1349,7 @@ const SHOP_ITEMS = (() => {
       cat: "boost",
       name: `${baseName} Lv.${lv}`,
       icon: i % 2 === 0 ? "⚡" : "🌟",
-      price: 70 + i * 25,
+      price: 550 + i * 40,
       bonus,
       desc: `牧場科技永久升級！全體動物產幣速度永久 +${bonus}%！`
     });
@@ -1260,10 +1380,13 @@ let floatingParticles = [];
 
 let gameState = {
   coins: 120,
+  level: 1,
+  xp: 0,
   unlockedWords: [],
   grazingWords: [],
   ownedItems: [],
-  equippedHat: "none"
+  equippedHat: "none",
+  activeOrders: []
 };
 
 /* ==========================================================================
@@ -1283,13 +1406,100 @@ function loadGameState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       gameState.coins = typeof parsed.coins === "number" ? parsed.coins : 120;
+      gameState.level = typeof parsed.level === "number" ? parsed.level : 1;
+      gameState.xp = typeof parsed.xp === "number" ? parsed.xp : 0;
       gameState.unlockedWords = Array.isArray(parsed.unlockedWords) ? parsed.unlockedWords : [];
       gameState.grazingWords = Array.isArray(parsed.grazingWords) ? parsed.grazingWords : [];
       gameState.ownedItems = Array.isArray(parsed.ownedItems) ? parsed.ownedItems : [];
       gameState.equippedHat = parsed.equippedHat || "none";
+      gameState.activeOrders = Array.isArray(parsed.activeOrders) ? parsed.activeOrders : [];
     }
   } catch (e) {
     console.warn("讀取存檔失敗，使用預設初始進度:", e);
+  }
+}
+
+const RANCH_TITLES = [
+  "見習農夫", "詞綴學徒", "單字飼育員", "牧場探險家",
+  "字根鍊金師", "恐龍馴獸師", "幻獸守護者", "傳說大牧場主"
+];
+
+function getRequiredXp(lv) {
+  return 100 + (lv - 1) * 50;
+}
+
+function addRanchXp(amount) {
+  gameState.xp = (gameState.xp || 0) + amount;
+  let leveledUp = false;
+  while (gameState.xp >= getRequiredXp(gameState.level)) {
+    gameState.xp -= getRequiredXp(gameState.level);
+    gameState.level += 1;
+    leveledUp = true;
+  }
+  if (leveledUp) {
+    const bonus = gameState.level * 30;
+    gameState.coins += bonus;
+    const title = RANCH_TITLES[Math.min(RANCH_TITLES.length - 1, gameState.level - 1)];
+    showToast(`🎊 牧場升級至 Lv.${gameState.level}「${title}」！獲得升級禮金 +${bonus} 🪙！`);
+  }
+  saveGameState();
+  updateTopStats();
+}
+
+const TOWN_RESIDENTS = [
+  { name: "麵包師傅波比", avatar: "👨‍🍳" },
+  { name: "圖書館長愛麗絲", avatar: "👩‍🏫" },
+  { name: "探險家里昂", avatar: "🧭" },
+  { name: "花店店長小花", avatar: "👩‍🌾" },
+  { name: "郵差先生湯姆", avatar: "📮" },
+  { name: "天文學家露娜", avatar: "🔭" }
+];
+
+function ensureActiveOrders() {
+  if (wordDatabase.length === 0) return;
+  if (!Array.isArray(gameState.activeOrders)) gameState.activeOrders = [];
+  gameState.activeOrders = gameState.activeOrders.filter(o => wordDatabase.some(w => w.key === o.wordKey));
+  while (gameState.activeOrders.length < 3) {
+    const unitPool = wordDatabase.filter(w => w.unit === currentUnit);
+    const pool = unitPool.length >= 3 ? unitPool : wordDatabase;
+    const usedKeys = new Set(gameState.activeOrders.map(o => o.wordKey));
+    const candidates = pool.filter(w => !usedKeys.has(w.key));
+    const pickPool = candidates.length > 0 ? candidates : wordDatabase;
+    const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+    const npc = TOWN_RESIDENTS[Math.floor(Math.random() * TOWN_RESIDENTS.length)];
+    gameState.activeOrders.push({
+      id: "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      npcName: npc.name,
+      npcAvatar: npc.avatar,
+      wordKey: chosen.key,
+      rewardCoins: 45,
+      rewardXp: 40
+    });
+  }
+  saveGameState();
+}
+
+function checkOrdersOnHatch(wordKey) {
+  ensureActiveOrders();
+  let completed = 0;
+  let totalCoins = 0;
+  let totalXp = 0;
+  gameState.activeOrders = gameState.activeOrders.filter(o => {
+    if (o.wordKey === wordKey) {
+      completed++;
+      totalCoins += o.rewardCoins;
+      totalXp += o.rewardXp;
+      return false;
+    }
+    return true;
+  });
+  if (completed > 0) {
+    gameState.coins += totalCoins;
+    ensureActiveOrders();
+    addRanchXp(totalXp);
+    setTimeout(() => {
+      showToast(`📋 完成小鎮居民委託！額外獲得 +${totalCoins} 🪙 與 +${totalXp} XP！`);
+    }, 350);
   }
 }
 
@@ -1509,6 +1719,7 @@ function buildDatabaseFromRawList(rawList) {
 
   populateUnitSelectors();
   rebuildCardDeckForCurrentUnit();
+  ensureActiveOrders();
   rebuildPastureAnimals();
   updateTopStats();
 }
@@ -1891,6 +2102,9 @@ function hatchWord() {
     targetAnimal.bubbleTimer = 120;
   }
 
+  addRanchXp(isNew ? 35 : 15);
+  checkOrdersOnHatch(matched.key);
+
   clearSlots();
   saveGameState();
   updateTopStats();
@@ -1957,6 +2171,16 @@ function updateTopStats() {
   document.getElementById("grazingCount").textContent = gameState.grazingWords.length;
   document.getElementById("incomeRate").textContent = getIncomePer10Sec();
 
+  const lv = gameState.level || 1;
+  const reqXp = getRequiredXp(lv);
+  const title = RANCH_TITLES[Math.min(RANCH_TITLES.length - 1, lv - 1)];
+  const badgeEl = document.getElementById("ranchLevelBadge");
+  const fillEl = document.getElementById("xpBarFill");
+  const textEl = document.getElementById("xpProgressText");
+  if (badgeEl) badgeEl.textContent = `Lv.${lv} ${title}`;
+  if (fillEl) fillEl.style.width = `${Math.min(100, Math.round(((gameState.xp || 0) / reqXp) * 100))}%`;
+  if (textEl) textEl.textContent = `${gameState.xp || 0}/${reqXp} XP`;
+
   const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
   const unitUnlocked = unitWords.filter(w => gameState.unlockedWords.includes(w.key)).length;
   const progEl = document.getElementById("unitProgressText");
@@ -1968,6 +2192,159 @@ function updateTopStats() {
 /* ==========================================================================
    8. 彈窗控制、圖鑑/穀倉管理、聽音特訓與福利社商店
    ========================================================================== */
+function openOrdersModal() {
+  ensureActiveOrders();
+  renderOrders();
+  document.getElementById("ordersModal").classList.add("open");
+}
+
+function renderOrders() {
+  const container = document.getElementById("ordersListContainer");
+  if (!container) return;
+  container.innerHTML = gameState.activeOrders.map(o => {
+    const entry = wordDatabase.find(w => w.key === o.wordKey) || wordDatabase[0];
+    if (!entry) return "";
+    const clues = entry.parts.map(p => p.text).join(" + ");
+    return `
+      <div class="order-card">
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <span style="font-size:20px;">${o.npcAvatar}</span>
+            <strong style="font-size:14px;color:#7c2d12;">${o.npcName}</strong>
+            <span style="font-size:11px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:800;">${entry.unit}</span>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:#1e293b;">
+            需求單字動物：「<span style="color:#c2410c;">${entry.zh}</span>」 ${entry.kk || ""}
+          </div>
+          <div style="font-size:12px;color:#0369a1;font-weight:700;margin-top:2px;">
+            🧩 詞素配方線索：${clues}
+          </div>
+          <div style="font-size:12px;color:#15803d;font-weight:800;margin-top:4px;">
+            🎁 報酬：+${o.rewardCoins} 🪙 ｜ +${o.rewardXp} XP
+          </div>
+        </div>
+        <button class="btn-primary" onclick="jumpToOrderUnit('${entry.unit.replace(/'/g, "\\'")}', '${clues.replace(/'/g, "\\'")}')">前往配種 ➔</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function jumpToOrderUnit(unitName, clues) {
+  closeModal("ordersModal");
+  if (unitList.includes(unitName)) {
+    currentUnit = unitName;
+    const sel = document.getElementById("unitSelect");
+    if (sel) sel.value = unitName;
+    selectedCards = [];
+    updateBreedSlotsUI();
+    rebuildCardDeckForCurrentUnit();
+  }
+  showToast(`📋 已切換至「${unitName}」，找出「${clues}」進行孵化吧！`);
+}
+
+function refreshAllOrders() {
+  if (gameState.coins < 15) {
+    showToast("⚠️ 刷新委託需要 15 枚金幣！");
+    return;
+  }
+  gameState.coins -= 15;
+  gameState.activeOrders = [];
+  ensureActiveOrders();
+  saveGameState();
+  updateTopStats();
+  renderOrders();
+  showToast("🔄 已為你更新 3 筆小鎮居民新委託！");
+}
+
+let defenseTimer = null;
+let defenseTimeLeft = 40;
+let defenseBossHp = 5;
+let defenseCombo = 0;
+
+function openDefenseModal() {
+  if (wordDatabase.length < 4) {
+    showToast("⚠️ 題庫單字不足 4 個，無法啟動防衛戰！");
+    return;
+  }
+  defenseTimeLeft = 40;
+  defenseBossHp = 5;
+  defenseCombo = 0;
+  document.getElementById("defenseModal").classList.add("open");
+  nextDefenseQuestion();
+  if (defenseTimer) clearInterval(defenseTimer);
+  defenseTimer = setInterval(() => {
+    defenseTimeLeft--;
+    const tEl = document.getElementById("defTimerText");
+    if (tEl) tEl.textContent = `⏱ 剩餘 ${defenseTimeLeft} 秒`;
+    if (defenseTimeLeft <= 0) {
+      clearInterval(defenseTimer);
+      closeModal("defenseModal");
+      showToast("🐺 時間到！大野狼溜走了，下次再來守護牧場吧！");
+    }
+  }, 1000);
+}
+
+function closeDefenseModal() {
+  if (defenseTimer) clearInterval(defenseTimer);
+  closeModal("defenseModal");
+}
+
+function nextDefenseQuestion() {
+  const body = document.getElementById("defenseBody");
+  if (!body) return;
+  const unitPool = wordDatabase.filter(w => w.unit === currentUnit);
+  const pool = unitPool.length >= 4 ? unitPool : wordDatabase;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = wordDatabase.filter(w => w.key !== target.key).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+  speakEnglish(target.word);
+
+  const hpPct = Math.max(0, Math.round((defenseBossHp / 5) * 100));
+  body.innerHTML = `
+    <div style="background:#fff;border:2.5px solid #fca5a5;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;">
+        <span style="color:#b91c1c;">🐺 偷字大野狼 HP：${defenseBossHp} / 5</span>
+        <span style="color:#d97706;">🔥 連擊：${defenseCombo}</span>
+        <span id="defTimerText" style="color:#1e293b;">⏱ 剩餘 ${defenseTimeLeft} 秒</span>
+      </div>
+      <div class="defense-hp-bar"><div class="defense-hp-fill" style="width:${hpPct}%;"></div></div>
+      <div style="font-size:12px;font-weight:800;color:#475569;">快速選出符合中文釋義與發音的英文單字，擊退大野狼！</div>
+      <div style="font-size:20px;font-weight:900;color:#b91c1c;">「${target.zh}」 <span style="font-size:13px;color:#64748b;">${target.kk || ""}</span></div>
+      <button class="btn-secondary" style="align-self:center;" onclick="speakEnglish('${target.word.replace(/'/g, "\\'")}')">🔊 重聽發音</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        ${options.map(opt => `
+          <button class="btn-sub" style="padding:10px;font-size:14px;" onclick="handleDefenseAnswer('${opt.key === target.key}', '${target.word.replace(/'/g, "\\'")}')">
+            ${opt.word}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function handleDefenseAnswer(isRightStr, word) {
+  if (isRightStr === "true") {
+    defenseBossHp -= 1;
+    defenseCombo += 1;
+    if (defenseBossHp <= 0) {
+      clearInterval(defenseTimer);
+      closeModal("defenseModal");
+      const coinPrize = 60 + defenseCombo * 5;
+      gameState.coins += coinPrize;
+      addRanchXp(55);
+      saveGameState();
+      updateTopStats();
+      showToast(`🏆 成功擊退大野狼！獲得勝利寶箱 +${coinPrize} 🪙 與 +55 XP！`);
+    } else {
+      nextDefenseQuestion();
+    }
+  } else {
+    defenseCombo = 0;
+    showToast("❌ 攻擊失誤！大野狼躲開了，再聽一次發音！");
+    speakEnglish(word);
+  }
+}
+
 function openCloudModal() {
   document.getElementById("cloudModal").classList.add("open");
 }
@@ -2133,9 +2510,10 @@ function renderQuizQuestion() {
 function checkQuizChoice(isCorrectStr, word, zh) {
   if (isCorrectStr === "true") {
     gameState.coins += 15;
+    addRanchXp(15);
     saveGameState();
     updateTopStats();
-    showToast(`🎉 答對了！${word} (${zh})，獲得 +15 🪙！`);
+    showToast(`🎉 答對了！${word} (${zh})，獲得 +15 🪙 與 +15 XP！`);
     renderQuizQuestion();
   } else {
     showToast("❌ 再仔細聽一次發音看看喔！");
@@ -3210,9 +3588,27 @@ function animateLoop() {
 }
 
 /* ==========================================================================
-   13. 啟動初始化（Local-First 秒開 + 背景自動同步 Google 試算表）
+   13. 啟動初始化（Local-First 秒開 + 自動檢查版本更新 + 背景同步 Google 試算表）
    ========================================================================== */
+async function checkForAppUpdate() {
+  try {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const res = await fetch(`./index.html?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const html = await res.text();
+    const match = html.match(/const\s+APP_VERSION\s*=\s*["']([^"']+)["']/);
+    if (match && match[1] && match[1] !== APP_VERSION) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", match[1]);
+      window.location.replace(url.toString());
+    }
+  } catch (e) {
+    // 離線或本機開啟時略過版本檢查
+  }
+}
+
 window.onload = function () {
+  checkForAppUpdate();
   resizeCanvas();
   loadGameState();
 
