@@ -7208,6 +7208,7 @@ async function uploadMyScore() {
 
   try {
     const payload = {
+      action: "upsert",
       playerId: gameState.playerId,
       name: gameState.playerName,
       words: gameState.unlockedWords.length,
@@ -7216,13 +7217,21 @@ async function uploadMyScore() {
       coins: gameState.coins,
       theme: gameState.activeTheme || "default"
     };
-    // 使用 text/plain 避開 CORS 預檢 (preflight)，確保 Google Apps Script 穩定接收
-    const resp = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    const data = await resp.json();
+
+    let data = null;
+    try {
+      const resp = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      data = await resp.json();
+    } catch (postErr) {
+      const qs = new URLSearchParams(payload).toString();
+      const getResp = await fetch(`${apiUrl}?${qs}`, { cache: "no-store" });
+      data = await getResp.json();
+    }
+
     if (data && data.ok && Array.isArray(data.list)) {
       leaderboardData = data.list;
       document.getElementById("rankStatusLabel").textContent = `✅ 剛上傳成功｜共 ${leaderboardData.length} 位牧場主`;
