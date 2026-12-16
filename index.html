@@ -1534,7 +1534,7 @@
 /* ==========================================================================
 1. 全域常數、預設 Google 試算表 CSV 網址與核心資料結構
    ========================================================================== */
-const APP_VERSION = "2026.12.16.02";
+const APP_VERSION = "2026.12.16.03";
 const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv";
 const MAX_OWNERS_PER_GENDER = 10;
 const STORAGE_KEY_STATE = "word_ranch_cloud_state_v3";
@@ -6777,6 +6777,32 @@ function answerQuiz(isCorrectStr, word) {
 /* ==========================================================================
 12. 通用輔助函式、發音與自動版本檢查
    ========================================================================== */
+function enforceLatestVersionNoCache() {
+  try {
+    const url = new URL(window.location.href);
+    const currentVerParam = url.searchParams.get("_rv");
+    const lastSeenVer = localStorage.getItem("word_ranch_seen_version");
+
+    if (currentVerParam !== APP_VERSION) {
+      url.searchParams.set("_rv", APP_VERSION);
+      window.location.replace(url.toString());
+      return true;
+    }
+
+    if (lastSeenVer && lastSeenVer !== APP_VERSION) {
+      localStorage.setItem("word_ranch_seen_version", APP_VERSION);
+      if ("caches" in window) {
+        caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+      }
+    } else if (!lastSeenVer) {
+      localStorage.setItem("word_ranch_seen_version", APP_VERSION);
+    }
+  } catch (e) {
+    // 忽略網址改寫限制
+  }
+  return false;
+}
+
 function openCloudModal() {
   const savedUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL) || DEFAULT_SHEET_URL;
   document.getElementById("sheetUrlInput").value = savedUrl;
@@ -7269,6 +7295,8 @@ function renderLeaderboard() {
 13. 遊戲啟動入口
    ========================================================================== */
 window.addEventListener("DOMContentLoaded", () => {
+  if (enforceLatestVersionNoCache()) return;
+
   // 若網址帶有 ?rankApi=... 參數，自動儲存並啟用朋友分享的雲端排行榜
   try {
     const urlParams = new URLSearchParams(window.location.search);
