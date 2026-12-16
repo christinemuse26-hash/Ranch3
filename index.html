@@ -49,32 +49,93 @@
   }
 
   header {
-    position: sticky;
-    top: 0;
-    height: 60px;
+    position: relative;
+    min-height: 54px;
     background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
     border-bottom: 3px solid var(--wood-border);
-    padding: 0 12px;
+    padding: 5px 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     z-index: 30;
     box-shadow: 0 3px 10px rgba(69, 26, 3, 0.15);
     flex-shrink: 0;
   }
 
+  header::-webkit-scrollbar {
+    display: none;
+  }
+
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    background: #f59e0b;
+    border: 2px solid var(--wood-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 0 var(--wood-border);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .brand-title h1 {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--wood-border);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    color: #b45309;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.1;
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .sync-dot.cloud { background: #0284c7; box-shadow: 0 0 6px #38bdf8; }
+  .sync-dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
   .xp-wrap {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 2px;
+    gap: 5px;
+    margin-top: 1px;
   }
 
   .xp-badge {
@@ -82,18 +143,20 @@
     color: #451a03;
     font-size: 10px;
     font-weight: 900;
-    padding: 1px 7px;
+    padding: 1px 6px;
     border-radius: 999px;
     border: 1.5px solid var(--wood-border);
+    white-space: nowrap;
   }
 
   .xp-bar-bg {
-    width: 78px;
-    height: 8px;
+    width: 66px;
+    height: 7px;
     background: #fef3c7;
     border: 1.5px solid var(--wood-border);
     border-radius: 999px;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .xp-bar-fill {
@@ -107,6 +170,32 @@
     font-size: 10px;
     font-weight: 800;
     color: #92400e;
+    white-space: nowrap;
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-right: 4px;
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    border: 2px solid var(--wood-border);
+    border-radius: 999px;
+    padding: 4px 9px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 800;
+    font-size: 12px;
+    box-shadow: 0 2px 0 rgba(120, 53, 15, 0.25);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .btn-orders {
@@ -150,74 +239,11 @@
     transition: width 0.25s ease;
   }
 
-  .brand-logo {
-    width: 38px;
-    height: 38px;
-    background: #f59e0b;
-    border: 2.5px solid var(--wood-border);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 2px 0 var(--wood-border);
-  }
-
-  .brand-title h1 {
-    font-size: 16px;
-    font-weight: 900;
-    color: var(--wood-border);
-    line-height: 1.1;
-  }
-
-  .brand-sub {
-    font-size: 11px;
-    color: #b45309;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .sync-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #22c55e;
-    display: inline-block;
-  }
-  .sync-dot.cloud { background: #0284c7; box-shadow: 0 0 6px #38bdf8; }
-  .sync-dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
-
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-  .stats-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  .stat-pill {
-    background: #ffffff;
-    border: 2px solid var(--wood-border);
-    border-radius: 999px;
-    padding: 4px 10px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: 800;
-    font-size: 13px;
-    box-shadow: 0 2px 0 rgba(120, 53, 15, 0.25);
-    white-space: nowrap;
-  }
-
   .btn-top {
     background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
     border: 2px solid var(--wood-border);
     border-radius: 12px;
-    padding: 6px 10px;
+    padding: 5px 9px;
     font-weight: 800;
     font-size: 12px;
     color: var(--wood-border);
@@ -227,6 +253,7 @@
     align-items: center;
     gap: 4px;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 0.08s;
   }
 
@@ -254,6 +281,66 @@
     border-color: #a16207;
     color: #713f12;
     box-shadow: 0 2px 0 #a16207;
+  }
+
+  .btn-rank {
+    background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%);
+    border-color: #6d28d9;
+    color: #4c1d95;
+    box-shadow: 0 2px 0 #6d28d9;
+  }
+
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rank-row {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 0 rgba(120, 53, 15, 0.12);
+  }
+
+  .rank-row.top1 { border-color: #eab308; background: linear-gradient(90deg, #fefce8 0%, #ffffff 100%); }
+  .rank-row.top2 { border-color: #94a3b8; background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%); }
+  .rank-row.top3 { border-color: #d97706; background: linear-gradient(90deg, #fff7ed 0%, #ffffff 100%); }
+  .rank-row.me { box-shadow: 0 0 0 2.5px #7c3aed; }
+
+  .rank-medal {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #fef3c7;
+    border: 2px solid var(--wood-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--wood-border);
+    flex-shrink: 0;
+  }
+
+  .code-snippet-box {
+    width: 100%;
+    height: 120px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    padding: 8px 10px;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #e2e8f0;
+    resize: none;
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   .shop-tabs {
@@ -348,6 +435,80 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .decor-size-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    background: rgba(255, 251, 235, 0.95);
+    backdrop-filter: blur(6px);
+    border: 2.5px solid var(--wood-border);
+    border-radius: 16px;
+    padding: 8px 12px;
+    box-shadow: 0 6px 18px rgba(69, 26, 3, 0.28);
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    width: min(92%, 360px);
+  }
+
+  .decor-size-bar.open {
+    display: flex;
+  }
+
+  .decor-size-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .decor-size-slider {
+    flex: 1;
+    accent-color: #d97706;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .btn-size-step {
+    background: #ffffff;
+    border: 2px solid var(--wood-border);
+    border-radius: 9px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--wood-border);
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--wood-border);
+  }
+
+  .scroll-down-hint {
+    display: none;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    background: rgba(255, 251, 235, 0.9);
+    backdrop-filter: blur(4px);
+    border: 2px solid var(--wood-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--wood-border);
+    box-shadow: 0 3px 10px rgba(69, 26, 3, 0.2);
+    cursor: pointer;
+    white-space: nowrap;
+    animation: bounceHint 2.2s infinite;
+  }
+
+  @keyframes bounceHint {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 4px); }
   }
 
   .workbench {
@@ -890,7 +1051,7 @@
     top: 72px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 200;
+    z-index: 300;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -942,6 +1103,20 @@
     background: #f8fafc;
   }
 
+  @media (max-width: 768px) {
+    .pasture-area {
+      height: calc(100vh - 58px);
+      height: calc(100dvh - 58px);
+      min-height: 460px;
+      max-height: none;
+    }
+    .scroll-down-hint {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
   @media (max-width: 640px) {
     .brand-title h1 { font-size: 14px; }
     .breed-slot { min-width: 78px; height: 40px; }
@@ -954,7 +1129,7 @@
 
 <header>
   <div class="brand">
-    <div class="brand-logo">🐮</div>
+    <div class="brand-logo" onclick="onBrandLogoTap()" style="cursor:pointer;" title="單字牧場">🐮</div>
     <div class="brand-title">
       <h1>單字牧場 Word Ranch</h1>
       <div class="brand-sub">
@@ -972,6 +1147,7 @@
   <div class="stats-bar">
     <div class="stat-pill" title="牧場金幣">🪙 <span id="coinCount">120</span></div>
     <div class="stat-pill" title="已解鎖單字動物">🐾 <span id="unlockedCount">0</span>/<span id="totalWordCount">75</span></div>
+    <button class="btn-top btn-rank" onclick="openRankModal()">🏆 排行榜</button>
     <button class="btn-top btn-orders" onclick="openOrdersModal()">📋 居民委託</button>
     <button class="btn-top btn-defense" onclick="openDefenseModal()">🐺 怪獸防衛戰</button>
     <button class="btn-top btn-shop" onclick="openShopModal()">🏪 福利社</button>
@@ -990,13 +1166,38 @@
         <span style="color:#b45309;">|</span>
         <span>🌾 產幣：<strong id="incomeRate">0</strong>/50秒</span>
       </div>
-      <div class="hud-badge" style="cursor:pointer;" onclick="collectAllCoins()" title="每 50 秒可點擊一鍵收取牧場掉落金幣">
-        ✨ 點擊動物發音・一鍵收幣
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="hud-badge" id="btnDecorMode" style="cursor:pointer;" onclick="toggleDecorEditMode()" title="高亮顯示可移動與調整大小的佈景（平常也可直接按住佈景拖曳！）">
+          🪑 移動/縮放佈景
+        </div>
+        <div class="hud-badge" style="cursor:pointer;" onclick="collectAllCoins()" title="每 50 秒可點擊一鍵收取牧場掉落金幣">
+          ✨ 點擊動物發音・一鍵收幣
+        </div>
       </div>
     </div>
+
+    <div class="decor-size-bar" id="decorSizeBar">
+      <div class="decor-size-row">
+        <span id="decorSizeName" style="font-size:12px;font-weight:900;color:#78350f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🪑 請點選一個佈景</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <span id="decorSizePct" style="font-size:12px;font-weight:900;color:#b45309;">100%</span>
+          <button class="btn-size-step" style="padding:1px 7px;" onclick="closeDecorSizeBar()" title="關閉大小調整列">✕</button>
+        </div>
+      </div>
+      <div class="decor-size-row">
+        <button class="btn-size-step" onclick="stepDecorScale(-0.15)" title="縮小此佈景">➖</button>
+        <input type="range" id="decorSizeSlider" class="decor-size-slider" min="0.5" max="3" step="0.05" value="1" oninput="onDecorScaleInput(this.value)">
+        <button class="btn-size-step" onclick="stepDecorScale(0.15)" title="放大此佈景">➕</button>
+        <button class="btn-size-step" onclick="resetDecorScale()" title="恢復 100% 預設大小">↺</button>
+      </div>
+    </div>
+
+    <button class="scroll-down-hint" id="scrollDownHint" onclick="scrollToWorkbench()">
+      ⬇️ 往下滑動開啟配種牌庫
+    </button>
   </div>
 
-  <div class="workbench">
+  <div class="workbench" id="workbenchSection">
     <div class="incubator-row">
       <div class="slots-group">
         <div class="breed-slot" id="slot0" onclick="removeSlot(0)">
@@ -1043,7 +1244,7 @@
         <button class="pill-btn" data-filter="prefix" onclick="setCardFilter('prefix', this)">字首</button>
         <button class="pill-btn" data-filter="root" onclick="setCardFilter('root', this)">字根</button>
         <button class="pill-btn" data-filter="suffix" onclick="setCardFilter('suffix', this)">字尾</button>
-        <button class="pill-btn pill-shuffle" onclick="shuffleCurrentDeck()" title="重新隨機打散下方牌庫">🔀 洗牌</button>
+        <button class="pill-btn pill-shuffle" onclick="shuffleCurrentDeck()" title="將下方卡牌重新隨機洗牌">🔀 洗牌</button>
       </div>
     </div>
 
@@ -1107,7 +1308,7 @@
           <option value="festival">🎉 節慶限定隱藏版</option>
         </select>
       </div>
-      <div style="font-size:12px;font-weight:800;color:#78350f;display:flex;justify-content:space-between;">
+      <div style="font-size:12px;font-weight:800;color:#78350f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
         <span id="dexSummaryText">顯示 0 筆單字</span>
         <span>💡 點擊已解鎖動物可聽發音、換專屬頭飾或切換放牧／回穀倉</span>
       </div>
@@ -1118,7 +1319,7 @@
 </div>
 
 <!-- 彈窗 3：單字動物詳情卡片 -->
-<div class="modal-backdrop" id="detailModal">
+<div class="modal-backdrop" id="detailModal" style="z-index:120;">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
       <h2 id="detailTitle">單字小檔案</h2>
@@ -1143,25 +1344,32 @@
 <div class="modal-backdrop" id="shopModal">
   <div class="modal-box">
     <div class="modal-header">
-      <h2>🏪 牧場金幣福利社（共 244 種商品｜持有：<span id="shopCoinDisplay">0</span> 🪙）</h2>
+      <h2>🏪 牧場金幣福利社（共 318 種商品｜持有：<span id="shopCoinDisplay">0</span> 🪙）</h2>
       <button class="btn-close" onclick="closeModal('shopModal')">✕</button>
     </div>
     <div class="modal-body">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div class="shop-tabs">
-          <button class="pill-btn active" onclick="setShopCategory('all', this)">全部 (244)</button>
-          <button class="pill-btn" onclick="setShopCategory('gacha', this)">🥚 扭蛋盲盒 (10)</button>
-          <button class="pill-btn" onclick="setShopCategory('decor', this)">🏡 牧場建築 (100)</button>
+          <button class="pill-btn active" onclick="setShopCategory('all', this)">全部 (318)</button>
+          <button class="pill-btn" onclick="setShopCategory('owner', this)">🧑‍🌾 牧場主人 (2)</button>
+          <button class="pill-btn" onclick="setShopCategory('outfit', this)">👕 主人服飾 (30)</button>
+          <button class="pill-btn" onclick="setShopCategory('hair', this)">💇 主人髮型 (20)</button>
+          <button class="pill-btn" onclick="setShopCategory('theme', this)">🎨 背景風格 (6)</button>
+          <button class="pill-btn" onclick="setShopCategory('decor', this)">🏡 牧場佈景 (116)</button>
           <button class="pill-btn" onclick="setShopCategory('hat', this)">👒 動物頭飾 (100)</button>
+          <button class="pill-btn" onclick="setShopCategory('gacha', this)">🥚 扭蛋盲盒 (10)</button>
           <button class="pill-btn" onclick="setShopCategory('boost', this)">⚡ 產幣升級 (34)</button>
         </div>
-        <div style="font-size:12px;font-weight:800;color:#15803d;" id="shopBuffSummary">
-          目前產幣加成：+0%
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn" id="btnResetTheme" style="display:none;background:#e0f2fe;border-color:#0284c7;color:#0c4a6e;" onclick="equipTheme('default')">☀️ 恢復田園風</button>
+          <div style="font-size:12px;font-weight:800;color:#15803d;" id="shopBuffSummary">
+            目前產幣加成：+0%
+          </div>
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <input type="text" class="dex-search" id="shopSearchInput" placeholder="搜尋福利社商品名稱或功能..." oninput="shopPage=1;renderShop()">
-        <span id="shopCountLabel" style="font-size:12px;font-weight:800;color:#78350f;">顯示 244 項商品</span>
+        <span id="shopCountLabel" style="font-size:12px;font-weight:800;color:#78350f;">顯示 318 項商品</span>
       </div>
       <div class="shop-grid" id="shopGrid"></div>
       <div class="pagination-bar" id="shopPagination"></div>
@@ -1198,7 +1406,7 @@
 </div>
 
 <!-- 彈窗 8：選擇特定動物穿戴頭飾 -->
-<div class="modal-backdrop" id="hatAssignModal">
+<div class="modal-backdrop" id="hatAssignModal" style="z-index:120;">
   <div class="modal-box" style="max-width:520px;">
     <div class="modal-header">
       <h2 id="hatAssignTitle">👒 選擇要戴上頭飾的單字動物</h2>
@@ -1209,7 +1417,7 @@
 </div>
 
 <!-- 彈窗 9：中階／高階孵化驗證挑戰 -->
-<div class="modal-backdrop" id="hatchChallengeModal">
+<div class="modal-backdrop" id="hatchChallengeModal" style="z-index:120;">
   <div class="modal-box" style="max-width:460px;">
     <div class="modal-header">
       <h2 id="hatchChallengeTitle">🔥 孵化驗證挑戰</h2>
@@ -1219,16 +1427,121 @@
   </div>
 </div>
 
+<!-- 彈窗 10：隱藏開發者／老師測試後台 -->
+<div class="modal-backdrop" id="devModal" style="z-index:150;">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <h2>🛠️ 老師／開發者測試後台</h2>
+      <button class="btn-close" onclick="closeModal('devModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;font-weight:800;color:#78350f;background:#fef3c7;padding:10px 12px;border-radius:12px;border:1.5px solid #f59e0b;">
+        💡 測試專用快捷工具（平常隱藏，連點左上角「🐮」5 下即可開啟）。
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-primary" onclick="devAddCoins(1000)">🪙 +1,000 金幣</button>
+        <button class="btn-primary" onclick="devAddCoins(10000)">🪙 +10,000 金幣</button>
+        <button class="btn-primary" onclick="devAddCoins(50000)">💰 +50,000 金幣</button>
+        <button class="btn-primary" style="background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#14532d;" onclick="devAddXp(500)">⭐ +500 XP</button>
+        <button class="btn-primary" style="background:linear-gradient(180deg,#a855f7,#7c3aed);border-color:#4c1d95;" onclick="devUnlockAllThemes()">🎨 解鎖全部 6 款背景</button>
+        <button class="btn-primary" style="background:linear-gradient(180deg,#f59e0b,#d97706);border-color:#78350f;" onclick="devUnlockCurrentUnit()">🐣 解鎖本單元全單字</button>
+        <button class="btn-secondary" onclick="devResetCooldown()">⏱️ 重置收幣冷卻</button>
+        <button class="btn-secondary" onclick="devSetCoins(120)">↩️ 金幣歸回 120</button>
+      </div>
+      <button class="btn-secondary" id="btnDevResetAll" style="width:100%;border-color:#dc2626;color:#b91c1c;background:#fef2f2;" onclick="devResetAllProgress()">🗑️ 清空所有進度重來</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 11：好友／班級雲端排行榜 -->
+<div class="modal-backdrop" id="rankModal">
+  <div class="modal-box" style="max-width:660px;">
+    <div class="modal-header">
+      <h2>🏆 牧場好友排行榜（Google 試算表即時同步）</h2>
+      <button class="btn-close" onclick="closeModal('rankModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- 玩家暱稱與戰績上傳列 -->
+      <div class="cloud-card" style="background:#f5f3ff;border-color:#c4b5fd;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" class="dex-search" id="rankNicknameInput" maxlength="16" placeholder="輸入你的牧場暱稱（例如：小明）..." style="border-color:#7c3aed;background:#ffffff;">
+          <button class="btn-primary" id="btnUploadScore" style="background:linear-gradient(180deg,#8b5cf6,#6d28d9);border-color:#4c1d95;" onclick="uploadMyScore()">🚀 上傳我的戰績</button>
+          <button class="btn-secondary" onclick="fetchLeaderboard()">🔄 刷新</button>
+        </div>
+        <div id="rankMySummary" style="font-size:12px;font-weight:800;color:#5b21b6;">
+          我的目前戰績：載入中...
+        </div>
+      </div>
+
+      <!-- 排序切換列 -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="rankSortTabs">
+          <button class="pill-btn active" onclick="setRankSort('words', this)">🐾 解鎖單字數</button>
+          <button class="pill-btn" onclick="setRankSort('level', this)">⭐ 牧場等級</button>
+          <button class="pill-btn" onclick="setRankSort('coins', this)">🪙 持有金幣</button>
+        </div>
+        <span id="rankStatusLabel" style="font-size:11px;font-weight:800;color:#64748b;">尚未連線雲端排行榜</span>
+      </div>
+
+      <!-- 排行榜清單 -->
+      <div class="rank-list" id="rankListContainer"></div>
+
+      <!-- 老師／房主串接設定折疊區 -->
+      <details style="background:#f8fafc;border:2px dashed #94a3b8;border-radius:14px;padding:10px 12px;">
+        <summary style="font-size:13px;font-weight:900;color:#1e293b;cursor:pointer;">
+          ⚙️ 老師／房主設定：串接 Google 試算表排行榜（3 分鐘免費架設）
+        </summary>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+          <div style="font-size:12px;font-weight:800;color:#0c4a6e;">
+            🔗 貼上 Google Apps Script 部署後的「網頁應用程式網址 (.../exec)」：
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" class="cloud-input" id="rankApiUrlInput" style="flex:1;min-width:200px;" placeholder="https://script.google.com/macros/s/xxxxx/exec">
+            <button class="btn-primary" onclick="saveRankApiUrl()">💾 儲存並連線</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="copyGasScript()">📋 一鍵複製 Apps Script 程式碼</button>
+            <button class="btn-secondary" onclick="copyRankShareLink()">🔗 複製含排行榜網址給朋友</button>
+          </div>
+          <textarea id="gasCodePreview" class="code-snippet-box" readonly></textarea>
+          <div style="font-size:12px;line-height:1.6;color:#334155;">
+            <strong>📘 4 步驟啟用教學：</strong>
+            <ol style="padding-left:18px;margin-top:4px;">
+              <li>開啟你的 Google 試算表，點選上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</li>
+              <li>清空編輯器內的預設內容，點擊上方「<strong>📋 一鍵複製 Apps Script 程式碼</strong>」並貼上，按下 💾 儲存。</li>
+              <li>點右上角「<strong>部署</strong>」→「<strong>新增部署作業</strong>」→ 類型選「<strong>網頁應用程式</strong>」→ 存取權選「<strong>所有人</strong>」→ 按「部署」並完成授權。</li>
+              <li>複製產生的 <code>.../exec</code> 網址貼回上方輸入框按「儲存並連線」，再按「複製含排行榜網址給朋友」就能大家一起排名！（程式會自動在試算表建立「排行榜」分頁）</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 12：牧場主人命名與更衣室 -->
+<div class="modal-backdrop" id="ownerModal" style="z-index:130;">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h2 id="ownerModalTitle">🧑‍🌾 牧場主人管理・換裝與髮型</h2>
+      <button class="btn-close" onclick="closeModal('ownerModal')">✕</button>
+    </div>
+    <div class="modal-body" id="ownerModalBody" style="text-align:center;"></div>
+  </div>
+</div>
+
 <script>
 /* ==========================================================================
 1. 全域常數、預設 Google 試算表 CSV 網址與核心資料結構
    ========================================================================== */
-const APP_VERSION = "2026.12.15.14";
+const APP_VERSION = "2026.12.16.02";
 const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv";
-
+const MAX_OWNERS_PER_GENDER = 10;
 const STORAGE_KEY_STATE = "word_ranch_cloud_state_v3";
 const STORAGE_KEY_SHEET_URL = "word_ranch_cloud_sheet_url_v3";
 const STORAGE_KEY_CACHED_WORDS = "word_ranch_cloud_cached_words_v3";
+const STORAGE_KEY_RANK_URL = "word_ranch_rank_api_url_v1";
+const DEFAULT_RANK_API_URL = "https://script.google.com/macros/s/AKfycbx4qY6LcD1UAu4zm99hGhbmwUItCrHvsW6QApWpsv49vrH1QcegU_Cqv0W4LC-Cj2DY/exec";
 const MAX_PASTURE_LIMIT = 100;
 
 let wordDatabase = [];
@@ -1411,27 +1724,143 @@ const ANIMAL_SPECIES_POOL = [
 ];
 
 /* ==========================================================================
-4. 金幣福利社 244 項完整商品表（全面 500🪙 起跳，越稀有越貴）
+4. 金幣福利社 318 項完整商品表（2牧場主人[各上限10位] + 30服飾 + 20髮型 + 6背景風格 + 116佈景建築 + 10扭蛋 + 100頭飾 + 34產幣升級）
    ========================================================================== */
 const SHOP_ITEMS = (() => {
   const items = [];
+
+  // (-2) 2 種牧場主人型態 (owner) —— 統一售價 3,000 🪙，每個性別最多可買 10 位同時在牧場散步
+  items.push(
+    {
+      id: "owner_male",
+      cat: "owner",
+      gender: "male",
+      name: "牧場主人（男孩型態）",
+      icon: "🧑‍🌾",
+      price: 3000,
+      desc: "最多可購買 10 位男孩主人同時在牧場散步！每位皆可獨立命名、自由搭配 30 款服飾與 20 款髮型！"
+    },
+    {
+      id: "owner_female",
+      cat: "owner",
+      gender: "female",
+      name: "牧場主人（女孩型態）",
+      icon: "👩‍🌾",
+      price: 3000,
+      desc: "最多可購買 10 位女孩主人同時在牧場散步！每位皆可獨立命名、自由搭配 30 款服飾與 20 款髮型！"
+    }
+  );
+
+  // (-1.5) 20 款牧場主人專屬髮型 (hair) —— 500 ~ 1,900 🪙，前後雙層繪製完美貼合
+  const hairs = [
+    { id: "hair_1", name: "陽光栗子短髮", icon: "✂️", price: 500, style: "spiky", color: "#92400e", accent: "#f59e0b", desc: "清爽俏皮的陽光栗棕微翹短髮！" },
+    { id: "hair_2", name: "甜美焦糖波波頭", icon: "🍮", price: 550, style: "bob", color: "#b45309", accent: "#fde68a", desc: "圓潤可愛的內彎焦糖色鮑伯短髮！" },
+    { id: "hair_3", name: "俐落曜黑碎短髮", icon: "🖤", price: 600, style: "spiky", color: "#1e293b", accent: "#475569", desc: "自然層次感的酷帥曜黑碎髮！" },
+    { id: "hair_4", name: "元氣高馬尾", icon: "🎀", price: 650, style: "ponytail", color: "#7c2d12", accent: "#ef4444", desc: "綁著紅髮圈的活力高馬尾，散步還會跟著微擺！" },
+    { id: "hair_5", name: "櫻花粉雙馬尾", icon: "🌸", price: 700, style: "twintails", color: "#f472b6", accent: "#fff1f2", desc: "粉嫩夢幻的少女系蓬鬆雙馬尾！" },
+    { id: "hair_6", name: "奶油金齊瀏海長髮", icon: "✨", price: 750, style: "long_straight", color: "#eab308", accent: "#fef08a", desc: "柔順飄逸的金色及肩長直髮！" },
+    { id: "hair_7", name: "學院溫柔側分捲", icon: "📚", price: 800, style: "wavy", color: "#6b3e26", accent: "#d97706", desc: "氣質滿分的自然波浪側分中長髮！" },
+    { id: "hair_8", name: "萌萌雙丸子包頭", icon: "🍡", price: 850, style: "buns", color: "#27272a", accent: "#ef4444", desc: "可愛對稱雙丸子頭配紅絲帶髮圈！" },
+    { id: "hair_9", name: "搖滾銀白狼尾頭", icon: "🎸", price: 900, style: "wolf", color: "#e2e8f0", accent: "#94a3b8", desc: "前短後長個性十足的銀白狼尾造型！" },
+    { id: "hair_10", name: "復古深藍飛機頭", icon: "🕶️", price: 950, style: "pompadour", color: "#1e3a8a", accent: "#38bdf8", desc: "帥氣高聳的復古搖滾油頭造型！" },
+    { id: "hair_11", name: "森林橘雙麻花辮", icon: "🌾", price: 1000, style: "braids", color: "#ea580c", accent: "#16a34a", desc: "綁著綠絲帶的田園風雙側麻花辮！" },
+    { id: "hair_12", name: "蓬鬆爆炸捲捲頭", icon: "☁️", price: 1050, style: "afro", color: "#451a03", accent: "#78350f", desc: "超大團超軟萌的復古爆炸捲髮！" },
+    { id: "hair_13", name: "古典黑姬髮式長髮", icon: "🏮", price: 1100, style: "hime", color: "#0f172a", accent: "#dc2626", desc: "兩側齊耳切齊的華麗日系公主長直髮！" },
+    { id: "hair_14", name: "薄荷綠精靈短髮", icon: "🍃", price: 1150, style: "bob", color: "#34d399", accent: "#a7f3d0", desc: "清新森系薄荷綠俏麗短髮！" },
+    { id: "hair_15", name: "薰衣草波浪長捲髮", icon: "💜", price: 1250, style: "wavy", color: "#a855f7", accent: "#f3e8ff", desc: "浪漫優雅的粉紫大波浪長捲髮！" },
+    { id: "hair_16", name: "烈焰紅熱血刺蝟頭", icon: "🔥", price: 1350, style: "spiky", color: "#dc2626", accent: "#facc15", desc: "燃燒熱血靈魂的張揚火紅刺蝟頭！" },
+    { id: "hair_17", name: "海洋藍挑染中分頭", icon: "🌊", price: 1450, style: "curtain", color: "#0284c7", accent: "#67e8f9", desc: "清爽俐落的韓系海洋藍中分瀏海！" },
+    { id: "hair_18", name: "星空紫青仙女長髮", icon: "🌌", price: 1600, style: "galaxy", color: "#4f46e5", accent: "#22d3ee", desc: "點綴點點星光的夢幻星空長髮！" },
+    { id: "hair_19", name: "黃金獅王狂野長髮", icon: "🦁", price: 1750, style: "wolf", color: "#f59e0b", accent: "#fef08a", desc: "氣勢非凡的蓬鬆耀眼黃金長髮！" },
+    { id: "hair_20", name: "彩虹幻彩傳說雙馬尾", icon: "🌈", price: 1900, style: "rainbow_twins", color: "#ec4899", accent: "#38bdf8", desc: "雙色幻彩馬尾搭配星星髮夾的傳說級髮型！" }
+  ];
+  hairs.forEach(h => items.push({ ...h, cat: "hair" }));
+
+  // (-1) 30 款牧場主人專屬服飾 (outfit) —— 最便宜 500 🪙 起
+  const outfits = [
+    { id: "outfit_1", name: "經典牛仔吊帶褲", icon: "👖", price: 500, style: "overalls", primary: "#2563eb", secondary: "#fef08a", accent: "#f59e0b", desc: "最經典耐穿的牧場牛仔吊帶工作服！" },
+    { id: "outfit_2", name: "陽光條紋休閒裝", icon: "👕", price: 550, style: "striped", primary: "#38bdf8", secondary: "#ffffff", accent: "#0284c7", desc: "藍白水手條紋上衣配牛仔短褲，清爽又有活力！" },
+    { id: "outfit_3", name: "活力橘子連帽衫", icon: "🧥", price: 600, style: "hoodie", primary: "#f97316", secondary: "#ffedd5", accent: "#334155", desc: "寬鬆舒適的街頭連帽外套與口袋設計！" },
+    { id: "outfit_4", name: "校園清爽水手服", icon: "⛵", price: 650, style: "sailor", primary: "#ffffff", secondary: "#1e3a8a", accent: "#ef4444", desc: "深藍水手領配紅領結的青春學院穿搭！" },
+    { id: "outfit_5", name: "熱血紅白球衣", icon: "🏀", price: 700, style: "sport", primary: "#ef4444", secondary: "#ffffff", accent: "#facc15", desc: "印有背號條紋的運動場熱血球衣！" },
+    { id: "outfit_6", name: "熱帶夏日花襯衫", icon: "🌺", price: 750, style: "summer", primary: "#14b8a6", secondary: "#fde047", accent: "#fb7185", desc: "充滿海島度假風情的印花襯衫！" },
+    { id: "outfit_7", name: "軟綿綿星空睡衣", icon: "🌙", price: 800, style: "pajama", primary: "#a78bfa", secondary: "#fef08a", accent: "#e9d5ff", desc: "印滿小星星的粉紫居家睡衣套裝！" },
+    { id: "outfit_8", name: "星級主廚圍裙裝", icon: "🧑‍🍳", price: 850, style: "chef", primary: "#ffffff", secondary: "#dc2626", accent: "#1e293b", desc: "雙排扣白廚師服與紅領巾，隨時準備牧場料理！" },
+    { id: "outfit_9", name: "仁心白袍醫師服", icon: "🩺", price: 900, style: "doctor", primary: "#f8fafc", secondary: "#0ea5e9", accent: "#475569", desc: "專業潔白長袍配聽診器，守護動物健康！" },
+    { id: "outfit_10", name: "叢林探險卡其裝", icon: "🧭", price: 950, style: "explorer", primary: "#ca8a04", secondary: "#fef3c7", accent: "#78350f", desc: "多口袋探險襯衫配斜背皮帶！" },
+    { id: "outfit_11", name: "草莓奶油澎澎裙", icon: "🎀", price: 1000, style: "dress", primary: "#f472b6", secondary: "#fff1f2", accent: "#ec4899", desc: "甜美蝴蝶結與奶油蕾絲邊洋裝！" },
+    { id: "outfit_12", name: "英倫紳士小西裝", icon: "🤵", price: 1050, style: "suit", primary: "#1e293b", secondary: "#ffffff", accent: "#dc2626", desc: "俐落剪裁黑西裝配紅領結，正式又帥氣！" },
+    { id: "outfit_13", name: "夢幻蕾絲女僕裝", icon: "🖤", price: 1100, style: "maid", primary: "#1e293b", secondary: "#ffffff", accent: "#f472b6", desc: "經典黑白荷葉邊圍裙禮服！" },
+    { id: "outfit_14", name: "龐克鉚釘皮夾克", icon: "🎸", price: 1150, style: "punk", primary: "#18181b", secondary: "#e11d48", accent: "#cbd5e1", desc: "暗黑搖滾風翻領皮衣與格紋內搭！" },
+    { id: "outfit_15", name: "暖呼呼冬日大衣", icon: "🧣", price: 1200, style: "winter", primary: "#b45309", secondary: "#dc2626", accent: "#fef3c7", desc: "焦糖毛呢大衣配紅圍巾，雪國牧場絕配！" },
+    { id: "outfit_16", name: "京都櫻花和服", icon: "👘", price: 1250, style: "kimono", primary: "#f9a8d4", secondary: "#be185d", accent: "#fde047", desc: "優雅交領粉櫻和服與金邊腰帶！" },
+    { id: "outfit_17", name: "典雅雲紋漢服", icon: "🏮", price: 1300, style: "hanfu", primary: "#38bdf8", secondary: "#e0f2fe", accent: "#f59e0b", desc: "飄逸廣袖古風長袍配玉佩腰帶！" },
+    { id: "outfit_18", name: "暗夜疾風忍者服", icon: "🥷", price: 1350, style: "ninja", primary: "#1e293b", secondary: "#dc2626", accent: "#64748b", desc: "俐落深色夜行衣配紅圍巾與綁帶！" },
+    { id: "outfit_19", name: "七海船長海盜服", icon: "🏴‍☠️", price: 1400, style: "pirate", primary: "#991b1b", secondary: "#fef3c7", accent: "#facc15", desc: "金釦船長大衣與粗獷皮腰帶！" },
+    { id: "outfit_20", name: "萌萌小恐龍連身衣", icon: "🦖", price: 1450, style: "onesie_dino", primary: "#22c55e", secondary: "#dcfce7", accent: "#f59e0b", desc: "附可愛背鰭與小尾巴的恐龍睡衣裝！" },
+    { id: "outfit_21", name: "暖暖泰迪熊連身衣", icon: "🐻", price: 1500, style: "onesie_bear", primary: "#b45309", secondary: "#fde68a", accent: "#78350f", desc: "毛茸茸小熊肚肚與圓耳連身裝！" },
+    { id: "outfit_22", name: "聖誕紅白毛絨裝", icon: "🎅", price: 1550, style: "santa", primary: "#dc2626", secondary: "#ffffff", accent: "#facc15", desc: "白毛邊聖誕節慶禮服與金扣腰帶！" },
+    { id: "outfit_23", name: "哥德暗黑歌劇禮服", icon: "🦇", price: 1650, style: "gothic", primary: "#3b0764", secondary: "#e9d5ff", accent: "#f43f5e", desc: "華麗暗紫荷葉領與寶石胸針禮服！" },
+    { id: "outfit_24", name: "閃耀舞台偶像服", icon: "🎤", price: 1750, style: "idol", primary: "#ec4899", secondary: "#fde047", accent: "#38bdf8", desc: "繽紛星光亮片演出服，牧場最亮焦點！" },
+    { id: "outfit_25", name: "蒸汽龐克齒輪裝", icon: "⚙️", price: 1850, style: "steampunk", primary: "#78350f", secondary: "#d97706", accent: "#facc15", desc: "銅釦馬甲配皮革斜帶，重工業風完美搭檔！" },
+    { id: "outfit_26", name: "星辰魔法師長袍", icon: "🧙", price: 1950, style: "witch", primary: "#4338ca", secondary: "#fde047", accent: "#c084fc", desc: "繡滿金星與新月的神秘魔法長袍！" },
+    { id: "outfit_27", name: "聖光白銀騎士鎧甲", icon: "🛡️", price: 2050, style: "armor", primary: "#cbd5e1", secondary: "#2563eb", accent: "#facc15", desc: "閃亮銀甲配皇家藍披風，帥氣守護牧場！" },
+    { id: "outfit_28", name: "霓虹賽博機能裝", icon: "🌆", price: 2150, style: "cyber", primary: "#0f172a", secondary: "#22d3ee", accent: "#f472b6", desc: "發光霓虹線條的未來科技風機能外套！" },
+    { id: "outfit_29", name: "銀河探索太空衣", icon: "🧑‍🚀", price: 2300, style: "space", primary: "#f8fafc", secondary: "#f97316", accent: "#38bdf8", desc: "附胸前控制儀表與反光條的星際太空服！" },
+    { id: "outfit_30", name: "彩虹皇家加冕禮袍", icon: "👑", price: 2500, style: "royal", primary: "#7c3aed", secondary: "#fde047", accent: "#ef4444", desc: "尊貴金邊紅披風與寶石徽章，牧場傳說級禮服！" }
+  ];
+  outfits.forEach(o => items.push({ ...o, cat: "outfit" }));
+
+  // (0) 6 種牧場背景風格 (theme) —— 統一售價 3,000 🪙
+  const themes = [
+    { id: "theme_industrial", themeId: "industrial", name: "重工業蒸汽風", icon: "⚙️", price: 3000, desc: "紅磚工廠煙囪、旋轉巨型齒輪、鋼骨桁架與工業警示線地面，硬派又帥氣！" },
+    { id: "theme_girly", themeId: "girly", name: "夢幻少女甜心風", icon: "🎀", price: 3000, desc: "粉紫馬卡龍天空、彩虹拱橋、愛心飄浮與棒棒糖風車，粉嫩療癒滿分！" },
+    { id: "theme_sakura", themeId: "sakura", name: "京都粉櫻和風", icon: "🌸", price: 3000, desc: "晚霞富士山遠景、漫天飛舞櫻花瓣、朱紅鳥居與和風木屋！" },
+    { id: "theme_starry", themeId: "starry", name: "璀璨星夜極光風", icon: "🌌", price: 3000, desc: "流動翡翠極光、閃爍繁星彎月與天文觀測圓頂，靜謐又夢幻！" },
+    { id: "theme_cyber", themeId: "cyber", name: "霓虹賽博龐克風", icon: "🌆", price: 3000, desc: "復古合成波落日、霓虹都會剪影、螢光網格地面與全息能量環！" },
+    { id: "theme_snow", themeId: "snow", name: "極地童話雪國風", icon: "❄️", price: 3000, desc: "靄靄白雪山丘、漫天飄落雪花、暖光小木屋與可愛雪人！" }
+  ];
+  themes.forEach(t => items.push({ ...t, cat: "theme" }));
 
   // (1) 10 種扭蛋盲盒 (gacha) —— 500 ~ 2,800 🪙
   const gachas = [
     { id: "gacha_basic", name: "牧場幸運蛋", icon: "🥚", price: 500, desc: "隨機孵化 1 隻尚未解鎖的單字動物！" },
     { id: "gacha_mystery", name: "雲端奇蹟盲盒", icon: "✨", price: 650, desc: "從目前題庫隨機帶回 1 隻可愛夥伴！" },
-    { id: "gacha_xp_book", name: "詞綴大師經驗百科", icon: "📘", price: 850, desc: "研讀百科立即獲得 +120 XP 快速升級！" },
-    { id: "gacha_dino", name: "史前恐龍化石蛋", icon: "🦕", price: 900, desc: "優先孵出 1 隻恐龍古生物系列單字動物！" },
+    { id: "gacha_xp_book", name: "詞綴大師經驗百科", icon: "📘", price: 700, desc: "研讀百科立即獲得 +120 XP 快速升級！" },
+    { id: "gacha_dino", name: "史前恐龍化石蛋", icon: "🦕", price: 950, desc: "優先孵出 1 隻恐龍古生物系列單字動物！" },
     { id: "gacha_myth", name: "神話幻獸星辰蛋", icon: "🦄", price: 1200, desc: "優先孵出 1 隻傳說神話幻獸單字動物！" },
+    { id: "gacha_fest", name: "節慶限定驚喜蛋", icon: "🎁", price: 1350, desc: "優先孵出 1 隻節慶隱藏版單字動物！" },
+    { id: "gacha_royal", name: "皇家經驗扭蛋", icon: "👑", price: 1500, desc: "孵化 1 隻新動物並立即獲得 +80 XP！" },
+    { id: "gacha_twin", name: "雙胞胎彩虹扭蛋", icon: "🌈", price: 1800, desc: "一次連續孵化 2 隻全新單字動物！" },
     { id: "gacha_coin_bag", name: "神秘招財金幣福袋", icon: "💰", price: 1200, desc: "開出 600～2,400 枚隨機幸運金幣！" },
-    { id: "gacha_royal", name: "皇家經驗扭蛋", icon: "👑", price: 1400, desc: "孵化 1 隻新動物並立即獲得 +80 XP！" },
-    { id: "gacha_fest", name: "節慶限定驚喜蛋", icon: "🎁", price: 1500, desc: "優先孵出 1 隻節慶隱藏版單字動物！" },
-    { id: "gacha_twin", name: "雙胞胎彩虹扭蛋", icon: "🌈", price: 1600, desc: "一次連續孵化 2 隻全新單字動物！" },
     { id: "gacha_grand", name: "牧場嘉年華大禮盒", icon: "🎪", price: 2800, desc: "一次孵化 3 隻新動物並加贈 +150 XP！" }
   ];
   gachas.forEach(g => items.push({ ...g, cat: "gacha" }));
 
-  // (2) 100 種牧場建築裝飾 (decor) —— 500 ~ 4,955 🪙（依階級遞增）
+  // (2) 116 種牧場建築與主題佈景道具 (decor) —— 500 ~ 4,955 🪙（依階級遞增）
+  const themedDecors = [
+    // 重工業風專屬佈景道具
+    { id: "decor_ind_1", icon: "🏭", name: "【重工業】蒸汽煉鋼廠", price: 1200, bonusPct: 8, desc: "重工業風必備佈景！冒著蒸汽的復古廠房，永久提升產幣 +8%！" },
+    { id: "decor_ind_2", icon: "⚙️", name: "【重工業】巨型青銅齒輪塔", price: 1500, bonusPct: 10, desc: "精密咬合的蒸汽龐克齒輪機組，永久提升產幣 +10%！" },
+    { id: "decor_ind_3", icon: "🏗️", name: "【重工業】港口鋼骨吊車", price: 1800, bonusPct: 12, desc: "高聳的黃黑鋼骨起重機，展現硬派工業美學，永久提升產幣 +12%！" },
+    { id: "decor_ind_4", icon: "🛢️", name: "【重工業】復古油桶與探照燈", price: 900, bonusPct: 6, desc: "粗獷金屬油桶與工業強光燈組，永久提升產幣 +6%！" },
+    // 少女風專屬佈景道具
+    { id: "decor_girl_1", icon: "🧁", name: "【少女風】草莓杯子蛋糕屋", price: 1200, bonusPct: 8, desc: "少女風必備佈景！奶油與草莓點綴的甜心小屋，永久提升產幣 +8%！" },
+    { id: "decor_girl_2", icon: "🎀", name: "【少女風】粉紅蝴蝶結拱門", price: 950, bonusPct: 6, desc: "綁滿絲帶與蕾絲的夢幻拍照拱門，永久提升產幣 +6%！" },
+    { id: "decor_girl_3", icon: "🍭", name: "【少女風】彩虹棒棒糖花園", price: 1450, bonusPct: 10, desc: "種滿七彩旋轉棒棒糖的夢幻花圃，永久提升產幣 +10%！" },
+    { id: "decor_girl_4", icon: "🩰", name: "【少女風】水晶音樂盒舞台", price: 1900, bonusPct: 12, desc: "會散發粉彩星光的小小芭蕾音樂舞台，永久提升產幣 +12%！" },
+    // 其他主題特色佈景道具
+    { id: "decor_sak_1", icon: "🏮", name: "【和風】祈願紅燈籠架", price: 1100, bonusPct: 7, desc: "散發溫暖微光的京都祭典紅燈籠，永久提升產幣 +7%！" },
+    { id: "decor_sak_2", icon: "🍵", name: "【和風】粉櫻抹茶茶屋", price: 1650, bonusPct: 11, desc: "飄落櫻花瓣的露天和風茶席，永久提升產幣 +11%！" },
+    { id: "decor_star_1", icon: "🔭", name: "【星夜】星象青銅望遠鏡", price: 1350, bonusPct: 9, desc: "能觀測單字星座的精工望遠鏡，永久提升產幣 +9%！" },
+    { id: "decor_star_2", icon: "🌙", name: "【星夜】彎月琉璃鞦韆", price: 1750, bonusPct: 11, desc: "懸掛在星光下的發光新月鞦韆，永久提升產幣 +11%！" },
+    { id: "decor_cyb_1", icon: "🤖", name: "【賽博】霓虹全息機器人", price: 1600, bonusPct: 10, desc: "負責巡邏牧場的未來感賽博機器人，永久提升產幣 +10%！" },
+    { id: "decor_cyb_2", icon: "🕹️", name: "【賽博】復古霓虹電玩亭", price: 1300, bonusPct: 8, desc: "閃耀紫藍螢光的 80 年代街機小亭，永久提升產幣 +8%！" },
+    { id: "decor_snow_1", icon: "⛄", name: "【雪國】紅圍巾大雪人", price: 1050, bonusPct: 7, desc: "戴著胡蘿蔔鼻子與紅圍巾的笑臉雪人，永久提升產幣 +7%！" },
+    { id: "decor_snow_2", icon: "🛷", name: "【雪國】極光麋鹿雪橇", price: 1850, bonusPct: 12, desc: "滿載禮物的童話冰晶雪橇，永久提升產幣 +12%！" }
+  ];
+  themedDecors.forEach(d => items.push({ ...d, cat: "decor" }));
+
   const decorThemes = [
     ["🌻", "向日葵花圃"], ["🌷", "鬱金香花園"], ["🌸", "櫻花野餐樹"], ["🌲", "北歐冷杉林"], ["🌴", "熱帶椰子樹"],
     ["⛲", "許願大理石噴泉"], ["🏡", "鄉村紅磚農舍"], ["⛺", "星空露營帳篷"], ["🎠", "夢幻旋轉木馬"], ["🎡", "牧場摩天輪"],
@@ -1597,13 +2026,18 @@ const DIFFICULTY_CONFIG = {
 };
 
 let gameState = {
+  playerId: "",
+  playerName: "",
   coins: 120,
   level: 1,
   xp: 0,
   difficulty: "easy",
+  activeTheme: "default",
+  ranchOwners: [],
   unlockedWords: [],
   grazingWords: [],
   ownedItems: [],
+  decorPositions: {},
   equippedHat: "none",
   animalHats: {},
   animalHatWardrobe: {},
@@ -1651,14 +2085,47 @@ function loadGameState() {
     const raw = localStorage.getItem(STORAGE_KEY_STATE);
     if (raw) {
       const parsed = JSON.parse(raw);
+      let loadedOwners = [];
+      if (Array.isArray(parsed.ranchOwners)) {
+        loadedOwners = parsed.ranchOwners
+          .filter(o => o && (o.gender === "male" || o.gender === "female"))
+          .map((o, idx) => ({
+            id: String(o.id || `own_init_${idx}`),
+            gender: o.gender,
+            name: (typeof o.name === "string" && o.name.trim()) ? o.name.trim() : "牧場主人",
+            equippedOutfit: typeof o.equippedOutfit === "string" ? o.equippedOutfit : "default",
+            equippedHair: typeof o.equippedHair === "string" ? o.equippedHair : "default"
+          }));
+      } else if (parsed.ranchOwner && typeof parsed.ranchOwner === "object") {
+        // 自動相容舊存檔：將原本單一主人無縫轉移到多位主人清單
+        const old = parsed.ranchOwner;
+        const oldGenders = Array.isArray(old.ownedGenders) ? old.ownedGenders : (old.activeGender ? [old.activeGender] : []);
+        oldGenders.forEach((g, idx) => {
+          if (g === "male" || g === "female") {
+            loadedOwners.push({
+              id: `own_migrated_${idx}_${g}`,
+              gender: g,
+              name: (typeof old.name === "string" && old.name.trim()) ? old.name.trim() : (g === "female" ? "女孩主人" : "男孩主人"),
+              equippedOutfit: typeof old.equippedOutfit === "string" ? old.equippedOutfit : "default",
+              equippedHair: "default"
+            });
+          }
+        });
+      }
+
       gameState = {
+        playerId: typeof parsed.playerId === "string" ? parsed.playerId : "",
+        playerName: typeof parsed.playerName === "string" ? parsed.playerName : "",
         coins: typeof parsed.coins === "number" ? parsed.coins : 120,
         level: typeof parsed.level === "number" ? parsed.level : 1,
         xp: typeof parsed.xp === "number" ? parsed.xp : 0,
         difficulty: ["easy", "medium", "hard"].includes(parsed.difficulty) ? parsed.difficulty : "easy",
+        activeTheme: typeof parsed.activeTheme === "string" ? parsed.activeTheme : "default",
+        ranchOwners: loadedOwners,
         unlockedWords: Array.isArray(parsed.unlockedWords) ? parsed.unlockedWords : [],
         grazingWords: Array.isArray(parsed.grazingWords) ? parsed.grazingWords : [],
         ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : [],
+        decorPositions: (parsed.decorPositions && typeof parsed.decorPositions === "object") ? parsed.decorPositions : {},
         equippedHat: parsed.equippedHat || "none",
         animalHats: (parsed.animalHats && typeof parsed.animalHats === "object") ? parsed.animalHats : {},
         animalHatWardrobe: (parsed.animalHatWardrobe && typeof parsed.animalHatWardrobe === "object") ? parsed.animalHatWardrobe : {},
@@ -1667,6 +2134,10 @@ function loadGameState() {
     }
   } catch (e) {
     console.warn("Load failed:", e);
+  }
+  if (!gameState.playerId) {
+    gameState.playerId = "wr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    saveGameState();
   }
 }
 
@@ -2652,6 +3123,179 @@ function getAnimalVisualTraits(gene) {
 
   return { spec, archetype, subType, detail, body, belly, ear, tail, wing, snout, pattern, festHat };
 }
+
+/* --- 圖鑑與福利社頭飾彈窗專用：多物種 Q 版動物 SVG 繪製引擎 --- */
+function buildChibiAnimalSVG(gene, size = 64, hatIcon = "") {
+  const { archetype, subType, detail, body, belly, ear, tail, snout, pattern, festHat } = getAnimalVisualTraits(gene);
+  let shapes = `<ellipse cx="40" cy="73" rx="18" ry="4.5" fill="rgba(69,26,3,0.18)"/>`;
+  let hatY = 14;
+
+  const eyes = (x1, y1, x2, y2, darkBg = false) => {
+    const f1 = darkBg ? "#ffffff" : "#451a03";
+    const f2 = darkBg ? "#1e293b" : "#ffffff";
+    let s = `<circle cx="${x1}" cy="${y1}" r="2.6" fill="${f1}"/><circle cx="${x1 + 0.8}" cy="${y1 - 0.8}" r="0.9" fill="${f2}"/>`;
+    if (x2 !== null) {
+      s += `<circle cx="${x2}" cy="${y2}" r="2.6" fill="${f1}"/><circle cx="${x2 + 0.8}" cy="${y2 - 0.8}" r="0.9" fill="${f2}"/>`;
+    }
+    return s;
+  };
+
+  if (archetype === "bird") {
+    if (subType === "fan_bird") {
+      const fanCol = detail === "peacock" ? "#14b8a6" : (detail === "turkey" ? "#b45309" : "#f97316");
+      shapes += `<circle cx="24" cy="40" r="14" fill="${fanCol}" stroke="#451a03" stroke-width="2.2"/><circle cx="56" cy="40" r="14" fill="${fanCol}" stroke="#451a03" stroke-width="2.2"/><circle cx="40" cy="30" r="15" fill="${fanCol}" stroke="#451a03" stroke-width="2.2"/>`;
+    }
+    const legCol = detail === "booby" ? "#0284c7" : "#ea580c";
+    shapes += `<line x1="34" y1="60" x2="34" y2="71" stroke="${legCol}" stroke-width="3" stroke-linecap="round"/><line x1="46" y1="60" x2="46" y2="71" stroke="${legCol}" stroke-width="3" stroke-linecap="round"/>`;
+    shapes += `<ellipse cx="40" cy="44" rx="17" ry="19" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += `<ellipse cx="40" cy="48" rx="11" ry="13" fill="${belly}"/>`;
+    shapes += `<ellipse cx="22" cy="45" rx="6" ry="11" transform="rotate(18 22 45)" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<ellipse cx="58" cy="45" rx="6" ry="11" transform="rotate(-18 58 45)" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    if (subType === "owl") {
+      shapes += `<polygon points="27,27 23,16 34,24" fill="${body}" stroke="#451a03" stroke-width="2"/><polygon points="53,27 57,16 46,24" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+      shapes += `<circle cx="33" cy="37" r="5.5" fill="#ffffff" stroke="#451a03" stroke-width="1.8"/><circle cx="47" cy="37" r="5.5" fill="#ffffff" stroke="#451a03" stroke-width="1.8"/>`;
+    }
+    shapes += eyes(33, 37, 47, 37);
+    const beakCol = snout === "toucan" ? "#f97316" : "#facc15";
+    shapes += `<polygon points="36,41 44,41 40,48" fill="${beakCol}" stroke="#451a03" stroke-width="1.8"/>`;
+    hatY = 20;
+  } else if (archetype === "dino") {
+    shapes += `<path d="M24,60 Q8,62 12,46 Q20,48 28,56 Z" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    if (subType === "stego") {
+      shapes += `<polygon points="22,42 26,31 31,42" fill="#f59e0b" stroke="#451a03" stroke-width="2"/><polygon points="32,37 37,26 42,37" fill="#f59e0b" stroke="#451a03" stroke-width="2"/>`;
+    }
+    shapes += `<rect x="28" y="58" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="44" y="58" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<ellipse cx="40" cy="51" rx="17" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.3"/><ellipse cx="42" cy="53" rx="9" ry="7.5" fill="${belly}"/>`;
+    if (subType === "tricera") {
+      shapes += `<circle cx="40" cy="30" r="16" fill="${body}" stroke="#451a03" stroke-width="2.2"/><polygon points="29,22 23,11 34,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/><polygon points="51,22 57,11 46,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/>`;
+    } else if (subType === "dragon") {
+      shapes += `<path d="M32,19 L27,9 M48,19 L53,9" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    shapes += `<ellipse cx="42" cy="31" rx="15" ry="12" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += eyes(36, 30, 48, 30);
+    shapes += `<path d="M37,36 Q42,39 47,36" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>`;
+    hatY = 15;
+  } else if (archetype === "marine") {
+    if (subType === "jellyfish") {
+      shapes += `<path d="M29,48 Q26,59 29,68 M36,48 Q39,59 36,68 M44,48 Q41,59 44,68 M51,48 Q54,59 51,68" fill="none" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>`;
+      shapes += `<path d="M21,48 A19,19 0 0,1 59,48 Z" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+      shapes += eyes(34, 41, 46, 41);
+      hatY = 23;
+    } else if (subType === "octopus") {
+      shapes += `<path d="M26,52 Q20,62 18,68 M34,54 Q32,63 30,69 M46,54 Q48,63 50,69 M54,52 Q60,62 62,68" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/>`;
+      shapes += `<circle cx="40" cy="38" r="17" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+      shapes += eyes(34, 37, 46, 37);
+      shapes += `<circle cx="40" cy="44" r="2.5" fill="none" stroke="#451a03" stroke-width="1.8"/>`;
+      hatY = 17;
+    } else if (subType === "turtle") {
+      shapes += `<ellipse cx="30" cy="60" rx="6" ry="4" fill="${body}" stroke="#451a03" stroke-width="2"/><ellipse cx="50" cy="60" rx="6" ry="4" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+      shapes += `<path d="M19,58 A21,21 0 0,1 61,58 Z" fill="#15803d" stroke="#451a03" stroke-width="2.3"/><path d="M25,50 L55,50 M40,37 L40,58" stroke="#bbf7d0" stroke-width="1.8"/>`;
+      shapes += `<circle cx="62" cy="50" r="8.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += eyes(65, 48, null, null);
+      hatY = 30;
+    } else {
+      shapes += `<path d="M20,46 L10,36 L14,46 L10,56 Z" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<ellipse cx="42" cy="46" rx="21" ry="14" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+      shapes += `<ellipse cx="45" cy="53" rx="14" ry="5" fill="${belly}"/>`;
+      shapes += eyes(51, 43, null, null);
+      hatY = 26;
+    }
+  } else if (archetype === "insect") {
+    shapes += `<path d="M35,28 Q31,18 26,18 M45,28 Q49,18 54,18" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="18" r="2.5" fill="#fb7185"/><circle cx="54" cy="18" r="2.5" fill="#fb7185"/>`;
+    if (subType === "butterfly") {
+      shapes += `<ellipse cx="25" cy="39" rx="13" ry="10" fill="${body}" stroke="#451a03" stroke-width="2.2"/><ellipse cx="55" cy="39" rx="13" ry="10" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<ellipse cx="28" cy="52" rx="9" ry="8" fill="#f472b6" stroke="#451a03" stroke-width="2.2"/><ellipse cx="52" cy="52" rx="9" ry="8" fill="#f472b6" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<ellipse cx="40" cy="44" rx="6" ry="15" fill="#451a03"/>`;
+      shapes += eyes(37.5, 37, 42.5, 37, true);
+    } else if (subType === "ladybug") {
+      shapes += `<circle cx="40" cy="47" r="17" fill="#ef4444" stroke="#451a03" stroke-width="2.3"/><line x1="40" y1="36" x2="40" y2="64" stroke="#451a03" stroke-width="2"/>`;
+      shapes += `<path d="M31,37 A9,9 0 0,1 49,37 Z" fill="#1e293b"/>`;
+      shapes += `<circle cx="32" cy="46" r="3" fill="#1e293b"/><circle cx="48" cy="46" r="3" fill="#1e293b"/><circle cx="34" cy="56" r="2.5" fill="#1e293b"/><circle cx="46" cy="56" r="2.5" fill="#1e293b"/>`;
+      shapes += eyes(36.5, 34, 43.5, 34, true);
+    } else {
+      shapes += `<ellipse cx="32" cy="32" rx="10" ry="6" transform="rotate(-20 32 32)" fill="#e0f2fe" stroke="#451a03" stroke-width="2"/><ellipse cx="48" cy="32" rx="10" ry="6" transform="rotate(20 48 32)" fill="#e0f2fe" stroke="#451a03" stroke-width="2"/>`;
+      shapes += `<ellipse cx="40" cy="47" rx="17" ry="13" fill="#facc15" stroke="#451a03" stroke-width="2.3"/><rect x="33" y="35" width="4.5" height="24" fill="#1e293b"/><rect x="42" y="35" width="4.5" height="24" fill="#1e293b"/>`;
+      shapes += eyes(50, 44, null, null);
+    }
+    hatY = 20;
+  } else if (archetype === "giraffe") {
+    shapes += `<rect x="30" y="54" width="5.5" height="17" fill="${body}" stroke="#451a03" stroke-width="2"/><rect x="44" y="54" width="5.5" height="17" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+    shapes += `<ellipse cx="38" cy="52" rx="14" ry="9" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="40" y="23" width="9" height="28" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="34" cy="51" r="3" fill="#92400e"/><circle cx="44" cy="36" r="2.5" fill="#92400e"/>`;
+    shapes += `<line x1="42" y1="16" x2="40" y2="9" stroke="#92400e" stroke-width="2.5"/><circle cx="40" cy="9" r="2.5" fill="#78350f"/><line x1="48" y1="16" x2="50" y2="9" stroke="#92400e" stroke-width="2.5"/><circle cx="50" cy="9" r="2.5" fill="#78350f"/>`;
+    shapes += `<ellipse cx="46" cy="21" rx="10" ry="7.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += eyes(49, 20, null, null);
+    hatY = 6;
+  } else if (archetype === "sheep") {
+    shapes += `<rect x="31" y="57" width="5.5" height="13" fill="#78350f"/><rect x="43" y="57" width="5.5" height="13" fill="#78350f"/>`;
+    shapes += `<circle cx="29" cy="46" r="10" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="51" cy="46" r="10" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="40" cy="38" r="11" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="40" cy="52" r="11" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+    shapes += `<ellipse cx="40" cy="36" rx="10" ry="8.5" fill="#fde68a" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += eyes(36, 35, 44, 35);
+    hatY = 21;
+  } else if (archetype === "elephant") {
+    shapes += `<rect x="28" y="56" width="8" height="14" rx="3" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="44" y="56" width="8" height="14" rx="3" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<ellipse cx="40" cy="49" rx="17" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += `<ellipse cx="20" cy="31" rx="10" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.2"/><ellipse cx="60" cy="31" rx="10" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="40" cy="31" r="14" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += eyes(34, 29, 46, 29);
+    shapes += `<path d="M37,33 Q40,47 49,44 Q51,41 47,39 Q43,40 42,33 Z" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+    hatY = 14;
+  } else if (archetype === "lion") {
+    shapes += `<rect x="29" y="57" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="43" y="57" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<rect x="26" y="42" width="28" height="20" rx="10" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="40" cy="30" r="19" fill="#b45309" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="40" cy="30" r="13.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += eyes(35, 29, 45, 29);
+    shapes += `<polygon points="38,33 42,33 40,36" fill="#78350f"/>`;
+    hatY = 9;
+  } else {
+    // 特色哺乳類與幻獸
+    if (ear === "bunny") {
+      shapes += `<rect x="28" y="4" width="7" height="19" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="45" y="4" width="7" height="19" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      hatY = 8;
+    } else if (ear === "antlers") {
+      shapes += `<path d="M31,18 L25,6 M28,11 L21,9 M49,18 L55,6 M52,11 L59,9" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round"/>`;
+    } else if (ear === "pointy" || ear === "unicorn") {
+      shapes += `<polygon points="24,25 28,9 36,21" fill="${body}" stroke="#451a03" stroke-width="2.2"/><polygon points="56,25 52,9 44,21" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      if (ear === "unicorn") shapes += `<polygon points="37,18 40,4 43,18" fill="#facc15" stroke="#451a03" stroke-width="2"/>`;
+    } else if (ear === "panda") {
+      shapes += `<circle cx="25" cy="17" r="6.5" fill="#1e293b" stroke="#451a03" stroke-width="2.2"/><circle cx="55" cy="17" r="6.5" fill="#1e293b" stroke="#451a03" stroke-width="2.2"/>`;
+    } else if (ear === "koala") {
+      shapes += `<circle cx="22" cy="21" r="8" fill="${body}" stroke="#451a03" stroke-width="2.2"/><circle cx="58" cy="21" r="8" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    } else if (ear === "cow") {
+      shapes += `<polygon points="29,17 27,10 33,15" fill="#fef08a" stroke="#451a03" stroke-width="1.8"/><polygon points="51,17 53,10 47,15" fill="#fef08a" stroke="#451a03" stroke-width="1.8"/>`;
+    } else {
+      shapes += `<circle cx="26" cy="18" r="6" fill="${body}" stroke="#451a03" stroke-width="2.2"/><circle cx="54" cy="18" r="6" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    }
+    shapes += `<rect x="29" y="59" width="8" height="12" rx="4" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="43" y="59" width="8" height="12" rx="4" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<rect x="24" y="41" width="32" height="23" rx="11" fill="${body}" stroke="#451a03" stroke-width="2.3"/><ellipse cx="40" cy="53" rx="10" ry="7.5" fill="${belly}"/>`;
+    if (pattern === "panda") shapes += `<rect x="24" y="42" width="32" height="7" rx="3" fill="#1e293b"/>`;
+    shapes += `<ellipse cx="40" cy="30" rx="17" ry="14" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    if (pattern === "panda") {
+      shapes += `<ellipse cx="33" cy="29" rx="4.5" ry="3.8" fill="#1e293b"/><ellipse cx="47" cy="29" rx="4.5" ry="3.8" fill="#1e293b"/>`;
+    }
+    shapes += eyes(33, 29, 47, 29, pattern === "panda");
+    if (snout === "pig" || snout === "cow") {
+      shapes += `<ellipse cx="40" cy="35" rx="6" ry="3.8" fill="#fbcfe8" stroke="#451a03" stroke-width="1.8"/>`;
+    } else if (snout === "koala") {
+      shapes += `<ellipse cx="40" cy="33" rx="3.6" ry="4.6" fill="#1e293b"/>`;
+    } else {
+      shapes += `<circle cx="40" cy="32.5" r="2" fill="${festHat === "santa" ? "#ef4444" : "#451a03"}"/><path d="M37,35.5 Q40,38 43,35.5" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>`;
+    }
+  }
+
+  if (festHat === "santa") {
+    shapes += `<polygon points="31,${hatY + 4} 40,${hatY - 9} 49,${hatY + 4}" fill="#ef4444" stroke="#451a03" stroke-width="1.8"/><circle cx="40" cy="${hatY - 9}" r="2.8" fill="#ffffff"/>`;
+  } else if (festHat === "pumpkin") {
+    shapes += `<ellipse cx="40" cy="${hatY}" rx="7" ry="4.5" fill="#f97316" stroke="#451a03" stroke-width="1.8"/>`;
+  }
+
+  if (hatIcon) {
+    shapes += `<text x="40" y="${Math.max(10, hatY - 2)}" text-anchor="middle" dominant-baseline="central" font-size="18">${hatIcon}</text>`;
+  }
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" style="overflow:visible;">${shapes}</svg>`;
+}
 /* --- 牧場 Canvas 多物種專屬繪製引擎（完整呈現各物種花紋、角、尾、翅與節慶特徵） --- */
 function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
   const { archetype, subType, detail, body, belly, ear, tail, snout, pattern, festHat } = traits;
@@ -3507,12 +4151,562 @@ const ctx = canvas.getContext("2d");
 let ranchW = 800;
 let ranchH = 320;
 let pastureAnimals = [];
+let pastureOwners = [];
+let isDecorEditMode = false;
+let selectedDecorId = null;
+let draggingDecorId = null;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let dragStartX = 0;
+let dragStartY = 0;
+let hasDraggedDecor = false;
+let suppressNextCanvasClick = false;
 let ranchClouds = [
   { x: 90, y: 38, s: 0.9, v: 0.18 },
   { x: 340, y: 26, s: 1.15, v: 0.12 },
   { x: 610, y: 44, s: 0.85, v: 0.22 }
 ];
 let windmillAngle = 0;
+let bgAmbientTick = 0;
+let bgParticles = Array.from({ length: 28 }, (_, i) => ({
+  x: (i * 73) % 900,
+  y: (i * 41) % 340,
+  r: 2 + (i % 4),
+  speed: 0.35 + (i % 5) * 0.14,
+  phase: i * 0.7
+}));
+
+function drawGearShape(ctx, x, y, outerR, teeth, angle, fillColor, strokeColor) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.fillStyle = fillColor;
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  const innerR = outerR - 5;
+  for (let i = 0; i < teeth * 2; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (i / (teeth * 2)) * Math.PI * 2;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = strokeColor;
+  ctx.beginPath();
+  ctx.arc(0, 0, outerR * 0.28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPastureBackground(ctx, w, h, themeId) {
+  bgAmbientTick += 0.02;
+  windmillAngle += 0.015;
+  const horizonY = h * 0.38;
+
+  if (themeId === "industrial") {
+    // 1. 重工業蒸汽風：鐵鏽黃昏天 + 鋼骨橋架 + 紅磚煙囪工廠 + 旋轉齒輪 + 警示線水泥地
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#334155");
+    sky.addColorStop(0.55, "#64748b");
+    sky.addColorStop(1, "#d97706");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 遠景鋼骨桁架橋
+    ctx.strokeStyle = "rgba(30, 41, 59, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY - 20); ctx.lineTo(w, horizonY - 20);
+    ctx.moveTo(0, horizonY - 5); ctx.lineTo(w, horizonY - 5);
+    for (let x = 0; x < w; x += 24) {
+      ctx.moveTo(x, horizonY - 20); ctx.lineTo(x + 12, horizonY - 5);
+      ctx.lineTo(x + 24, horizonY - 20);
+    }
+    ctx.stroke();
+
+    // 煙囪排出的白色蒸汽團
+    ranchClouds.forEach((c, idx) => {
+      c.x += c.v * 1.1;
+      if (c.x > w + 60) c.x = 60;
+      ctx.save();
+      ctx.translate(c.x, c.y + Math.sin(bgAmbientTick + idx) * 4);
+      ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.arc(14, -5, 17, 0, Math.PI * 2);
+      ctx.arc(28, 1, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 深灰鋼板水泥地
+    const ground = ctx.createLinearGradient(0, horizonY, 0, h);
+    ground.addColorStop(0, "#64748b");
+    ground.addColorStop(1, "#475569");
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, horizonY, w, h - horizonY);
+
+    // 工業地面接縫線
+    ctx.strokeStyle = "rgba(30, 41, 59, 0.25)";
+    ctx.lineWidth = 1.5;
+    for (let y = horizonY + 32; y < h; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // 黃黑工業警示邊條
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(0, horizonY - 2, w, 9);
+    ctx.fillStyle = "#1e293b";
+    for (let x = -10; x < w + 20; x += 24) {
+      ctx.beginPath();
+      ctx.moveTo(x, horizonY - 2); ctx.lineTo(x + 12, horizonY - 2);
+      ctx.lineTo(x + 6, horizonY + 7); ctx.lineTo(x - 6, horizonY + 7);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // 左側紅磚蒸汽工廠與雙煙囪
+    const fx = 72;
+    ctx.fillStyle = "#475569"; ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2;
+    ctx.fillRect(fx - 26, horizonY - 58, 11, 32); ctx.strokeRect(fx - 26, horizonY - 58, 11, 32);
+    ctx.fillRect(fx - 10, horizonY - 50, 11, 24); ctx.strokeRect(fx - 10, horizonY - 50, 11, 24);
+    ctx.fillStyle = "#991b1b";
+    ctx.fillRect(fx - 32, horizonY - 32, 64, 32); ctx.strokeRect(fx - 32, horizonY - 32, 64, 32);
+    // 溫暖工業廠房窗光
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(fx - 22, horizonY - 22, 12, 10);
+    ctx.fillRect(fx - 4, horizonY - 22, 12, 10);
+    ctx.fillRect(fx + 14, horizonY - 22, 12, 10);
+
+    // 右側連動巨型蒸汽齒輪塔
+    const gx = w - 92;
+    ctx.fillStyle = "#334155"; ctx.strokeStyle = "#0f172a";
+    ctx.fillRect(gx - 18, horizonY - 34, 36, 34); ctx.strokeRect(gx - 18, horizonY - 34, 36, 34);
+    drawGearShape(ctx, gx - 6, horizonY - 36, 20, 8, windmillAngle, "#d97706", "#451a03");
+    drawGearShape(ctx, gx + 17, horizonY - 20, 13, 6, -windmillAngle * 1.35, "#94a3b8", "#1e293b");
+    return;
+  }
+
+  if (themeId === "girly") {
+    // 2. 夢幻少女甜心風：粉紫漸層天空 + 彩虹 + 棉花糖雲 + 粉嫩馬卡龍城堡 + 旋轉棒棒糖風車
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#f9a8d4");
+    sky.addColorStop(0.55, "#fbcfe8");
+    sky.addColorStop(1, "#fef3c7");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 柔和粉彩彩虹拱橋
+    const rbColors = ["#fda4af", "#fdba74", "#fde047", "#86efac", "#93c5fd", "#d8b4fe"];
+    rbColors.forEach((col, i) => {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 4.5;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, horizonY + 25, Math.min(w * 0.36, 175) - i * 4.5, Math.PI, 0);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+
+    // 粉色棉花糖雲
+    ranchClouds.forEach(c => {
+      c.x += c.v;
+      if (c.x > w + 60) c.x = -60;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.scale(c.s, c.s);
+      ctx.fillStyle = "rgba(255, 241, 242, 0.94)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.arc(14, -4, 18, 0, Math.PI * 2);
+      ctx.arc(28, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 粉嫩奶油草地
+    const grass = ctx.createLinearGradient(0, horizonY, 0, h);
+    grass.addColorStop(0, "#fce7f3");
+    grass.addColorStop(0.25, "#fbcfe8");
+    grass.addColorStop(1, "#f9a8d4");
+    ctx.fillStyle = grass;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY);
+    ctx.quadraticCurveTo(w * 0.5, h * 0.32, w, horizonY);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fill();
+
+    // 飄浮愛心與小星星點綴
+    bgParticles.slice(0, 14).forEach((p, idx) => {
+      const py = ((p.y - bgAmbientTick * 14 * p.speed) % h + h) % h;
+      const px = (p.x % Math.max(200, w)) + Math.sin(bgAmbientTick + p.phase) * 8;
+      ctx.font = idx % 2 === 0 ? "12px sans-serif" : "10px sans-serif";
+      ctx.globalAlpha = 0.65;
+      ctx.fillText(idx % 2 === 0 ? "💖" : "✨", px, py);
+    });
+    ctx.globalAlpha = 1;
+
+    // 左側馬卡龍甜心城堡
+    const cx = 74;
+    ctx.fillStyle = "#fff1f2"; ctx.strokeStyle = "#be185d"; ctx.lineWidth = 2;
+    ctx.fillRect(cx - 24, horizonY - 30, 48, 32); ctx.strokeRect(cx - 24, horizonY - 30, 48, 32);
+    ctx.fillRect(cx - 32, horizonY - 40, 14, 42); ctx.strokeRect(cx - 32, horizonY - 40, 14, 42);
+    ctx.fillRect(cx + 18, horizonY - 40, 14, 42); ctx.strokeRect(cx + 18, horizonY - 40, 14, 42);
+    // 尖塔粉紅屋頂
+    ctx.fillStyle = "#ec4899";
+    [cx - 25, cx, cx + 25].forEach((tx, idx) => {
+      const topY = idx === 1 ? horizonY - 52 : horizonY - 54;
+      const baseY = idx === 1 ? horizonY - 30 : horizonY - 40;
+      const halfW = idx === 1 ? 14 : 9;
+      ctx.beginPath(); ctx.moveTo(tx - halfW, baseY); ctx.lineTo(tx, topY); ctx.lineTo(tx + halfW, baseY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    });
+    ctx.fillStyle = "#f472b6";
+    ctx.beginPath(); ctx.arc(cx, horizonY - 8, 7, Math.PI, 0); ctx.lineTo(cx + 7, horizonY + 2); ctx.lineTo(cx - 7, horizonY + 2); ctx.closePath(); ctx.fill();
+
+    // 右側旋轉棒棒糖風車
+    const lx = w - 92;
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#be185d"; ctx.lineWidth = 2;
+    ctx.fillRect(lx - 4, horizonY - 36, 8, 38); ctx.strokeRect(lx - 4, horizonY - 36, 8, 38);
+    ctx.save();
+    ctx.translate(lx, horizonY - 40);
+    ctx.rotate(windmillAngle * 1.4);
+    const pinColors = ["#f472b6", "#c084fc", "#fde047", "#67e8f9"];
+    for (let b = 0; b < 4; b++) {
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = pinColors[b];
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, -11, 10, -Math.PI / 2, Math.PI / 2); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (themeId === "sakura") {
+    // 3. 京都粉櫻和風：柔粉夕陽 + 富士山 + 朱紅鳥居 + 飄落櫻花瓣
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#fda4af");
+    sky.addColorStop(0.6, "#fecdd3");
+    sky.addColorStop(1, "#fff1f2");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 富士山遠景
+    ctx.fillStyle = "#818cf8";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5 - 110, horizonY + 6);
+    ctx.lineTo(w * 0.5 - 24, horizonY - 58);
+    ctx.lineTo(w * 0.5 + 24, horizonY - 58);
+    ctx.lineTo(w * 0.5 + 110, horizonY + 6);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5 - 24, horizonY - 58);
+    ctx.lineTo(w * 0.5 + 24, horizonY - 58);
+    ctx.lineTo(w * 0.5 + 42, horizonY - 38);
+    ctx.lineTo(w * 0.5 + 15, horizonY - 45);
+    ctx.lineTo(w * 0.5, horizonY - 36);
+    ctx.lineTo(w * 0.5 - 15, horizonY - 45);
+    ctx.lineTo(w * 0.5 - 42, horizonY - 38);
+    ctx.closePath(); ctx.fill();
+
+    // 春日抹茶粉草地
+    const grass = ctx.createLinearGradient(0, horizonY, 0, h);
+    grass.addColorStop(0, "#bbf7d0");
+    grass.addColorStop(1, "#86efac");
+    ctx.fillStyle = grass;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY); ctx.quadraticCurveTo(w * 0.5, h * 0.33, w, horizonY);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    // 左側朱紅鳥居
+    const tx = 76;
+    ctx.fillStyle = "#dc2626"; ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 2;
+    ctx.fillRect(tx - 20, horizonY - 42, 7, 44); ctx.strokeRect(tx - 20, horizonY - 42, 7, 44);
+    ctx.fillRect(tx + 13, horizonY - 42, 7, 44); ctx.strokeRect(tx + 13, horizonY - 42, 7, 44);
+    ctx.fillRect(tx - 28, horizonY - 46, 56, 7); ctx.strokeRect(tx - 28, horizonY - 46, 56, 7);
+    ctx.fillRect(tx - 22, horizonY - 34, 44, 5); ctx.strokeRect(tx - 22, horizonY - 34, 44, 5);
+
+    // 右側滿開櫻花樹
+    const sx = w - 92;
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(sx - 6, horizonY - 26, 12, 28);
+    ctx.fillStyle = "#f9a8d4"; ctx.strokeStyle = "#be185d"; ctx.lineWidth = 1.8;
+    [[-16, -34, 15], [14, -34, 15], [0, -45, 17], [-6, -26, 12], [8, -26, 12]].forEach(([ox, oy, r]) => {
+      ctx.beginPath(); ctx.arc(sx + ox, horizonY + oy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+
+    // 漫天飄落櫻花瓣
+    bgParticles.forEach(p => {
+      const px = ((p.x + bgAmbientTick * 22 * p.speed) % (w + 20)) - 10;
+      const py = ((p.y + bgAmbientTick * 16 * p.speed) % h);
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(bgAmbientTick * 2 + p.phase);
+      ctx.fillStyle = "#f472b6";
+      ctx.beginPath(); ctx.ellipse(0, 0, 4, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    return;
+  }
+
+  if (themeId === "starry") {
+    // 4. 璀璨星夜極光風：深藍星空 + 流動極光 + 彎月 + 天文觀測台
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#0f172a");
+    sky.addColorStop(0.65, "#1e1b4b");
+    sky.addColorStop(1, "#312e81");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 流動極光帶
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    const aurGrad = ctx.createLinearGradient(0, 10, w, horizonY);
+    aurGrad.addColorStop(0, "#2dd4bf");
+    aurGrad.addColorStop(0.5, "#34d399");
+    aurGrad.addColorStop(1, "#a78bfa");
+    ctx.strokeStyle = aurGrad;
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.moveTo(0, 44);
+    ctx.bezierCurveTo(w * 0.3, 18 + Math.sin(bgAmbientTick) * 14, w * 0.7, 74 - Math.sin(bgAmbientTick) * 14, w, 36);
+    ctx.stroke();
+    ctx.restore();
+
+    // 閃爍繁星
+    bgParticles.forEach((p, i) => {
+      const sx = (p.x * 1.1) % w;
+      const sy = (p.y * 0.4) % (horizonY - 8);
+      ctx.fillStyle = `rgba(254, 240, 138, ${0.35 + 0.6 * Math.abs(Math.sin(bgAmbientTick * 2 + i))})`;
+      ctx.beginPath(); ctx.arc(sx, sy, (i % 2) + 1.2, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 彎月
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(w - 64, 42, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#1e1b4b";
+    ctx.beginPath(); ctx.arc(w - 56, 37, 17, 0, Math.PI * 2); ctx.fill();
+
+    // 月光靜謐夜草地
+    const grass = ctx.createLinearGradient(0, horizonY, 0, h);
+    grass.addColorStop(0, "#1e3a5f");
+    grass.addColorStop(1, "#0f766e");
+    ctx.fillStyle = grass;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY); ctx.quadraticCurveTo(w * 0.5, h * 0.32, w, horizonY);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    // 左側白色天文觀測台
+    const ox = 74;
+    ctx.fillStyle = "#e2e8f0"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ox, horizonY - 22, 24, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillRect(ox - 24, horizonY - 22, 48, 24); ctx.strokeRect(ox - 24, horizonY - 22, 48, 24);
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(ox + 8, horizonY - 34); ctx.lineTo(ox + 26, horizonY - 46); ctx.stroke();
+
+    // 右側發光星燈塔
+    const tx = w - 92;
+    ctx.fillStyle = "#334155"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.8;
+    ctx.fillRect(tx - 9, horizonY - 38, 18, 40); ctx.strokeRect(tx - 9, horizonY - 38, 18, 40);
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(tx, horizonY - 42, 10, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+
+  if (themeId === "cyber") {
+    // 5. 霓虹賽博龐克風：紫黑夜空 + 合成波落日 + 都會剪影 + 霓虹透視網格地
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#090418");
+    sky.addColorStop(0.65, "#2e1065");
+    sky.addColorStop(1, "#be185d");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 合成波條紋大落日
+    const sunGrad = ctx.createLinearGradient(0, 22, 0, horizonY);
+    sunGrad.addColorStop(0, "#fde047");
+    sunGrad.addColorStop(0.5, "#f97316");
+    sunGrad.addColorStop(1, "#ec4899");
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath(); ctx.arc(w * 0.5, horizonY - 4, 42, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = "#2e1065";
+    for (let sy = horizonY - 26; sy < horizonY; sy += 7) {
+      ctx.fillRect(w * 0.5 - 46, sy, 92, 2.5);
+    }
+
+    // 霓虹摩天樓剪影
+    ctx.fillStyle = "#0f172a";
+    const bldgs = [30, 52, 26, 60, 38, 48, 34, 56, 28, 46];
+    bldgs.forEach((bh, i) => {
+      const bx = (i / bldgs.length) * w;
+      const bw = w / bldgs.length - 6;
+      if (Math.abs(bx - w * 0.5) > 54) {
+        ctx.fillRect(bx, horizonY - bh, bw, bh);
+        ctx.fillStyle = i % 2 === 0 ? "#22d3ee" : "#f472b6";
+        ctx.fillRect(bx + 5, horizonY - bh + 8, 4, 4);
+        ctx.fillRect(bx + 13, horizonY - bh + 18, 4, 4);
+        ctx.fillStyle = "#0f172a";
+      }
+    });
+
+    // 深紫賽博網格地
+    ctx.fillStyle = "#170b2b";
+    ctx.fillRect(0, horizonY, w, h - horizonY);
+    ctx.strokeStyle = "rgba(34, 211, 238, 0.45)";
+    ctx.lineWidth = 1.4;
+    for (let y = horizonY; y < h; y += 22) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    for (let x = -w; x <= w * 2; x += 64) {
+      ctx.beginPath(); ctx.moveTo(w * 0.5 + (x - w * 0.5) * 0.25, horizonY); ctx.lineTo(x, h); ctx.stroke();
+    }
+
+    // 右側旋轉全息能量環
+    const hx = w - 92;
+    ctx.save();
+    ctx.translate(hx, horizonY - 28);
+    ctx.rotate(windmillAngle * 1.5);
+    ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 1.5); ctx.stroke();
+    ctx.strokeStyle = "#f472b6";
+    ctx.beginPath(); ctx.arc(0, 0, 11, Math.PI * 0.5, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (themeId === "snow") {
+    // 6. 極地童話雪國風：冰藍冬空 + 靄靄雪地 + 暖光小木屋 + 雪人 + 飄雪
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    sky.addColorStop(0, "#38bdf8");
+    sky.addColorStop(0.6, "#bae6fd");
+    sky.addColorStop(1, "#f0f9ff");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h * 0.46);
+
+    // 雪白童話山丘
+    const snowGround = ctx.createLinearGradient(0, horizonY, 0, h);
+    snowGround.addColorStop(0, "#f8fafc");
+    snowGround.addColorStop(1, "#dbeafe");
+    ctx.fillStyle = snowGround;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY); ctx.quadraticCurveTo(w * 0.5, h * 0.32, w, horizonY);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    // 左側積雪暖光小木屋
+    const bx = 74;
+    ctx.fillStyle = "#92400e"; ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+    ctx.fillRect(bx - 24, horizonY - 28, 48, 30); ctx.strokeRect(bx - 24, horizonY - 28, 48, 30);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(bx - 12, horizonY - 18, 12, 10); ctx.strokeRect(bx - 12, horizonY - 18, 12, 10);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.moveTo(bx - 30, horizonY - 28); ctx.lineTo(bx, horizonY - 48); ctx.lineTo(bx + 30, horizonY - 28); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // 右側雪人與積雪冷杉
+    const sx = w - 92;
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(sx, horizonY - 6, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx, horizonY - 24, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ef4444"; ctx.fillRect(sx - 8, horizonY - 17, 16, 4);
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.moveTo(sx + 1, horizonY - 24); ctx.lineTo(sx + 10, horizonY - 22); ctx.lineTo(sx + 1, horizonY - 21); ctx.closePath(); ctx.fill();
+
+    // 飄落雪花
+    bgParticles.forEach(p => {
+      const px = (p.x + Math.sin(bgAmbientTick + p.phase) * 14) % w;
+      const py = (p.y + bgAmbientTick * 18 * p.speed) % h;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.beginPath(); ctx.arc(px < 0 ? px + w : px, py, p.r * 0.8, 0, Math.PI * 2); ctx.fill();
+    });
+    return;
+  }
+
+  // 預設：經典陽光田園風 (default)
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.42);
+  skyGrad.addColorStop(0, "#7dd3fc");
+  skyGrad.addColorStop(1, "#e0f2fe");
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, w, h * 0.44);
+
+  ctx.fillStyle = "#fde047";
+  ctx.beginPath();
+  ctx.arc(w - 64, 44, 24, 0, Math.PI * 2);
+  ctx.fill();
+
+  ranchClouds.forEach(c => {
+    c.x += c.v;
+    if (c.x > w + 60) c.x = -60;
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(c.s, c.s);
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.beginPath();
+    ctx.arc(0, 0, 15, 0, Math.PI * 2);
+    ctx.arc(14, -4, 18, 0, Math.PI * 2);
+    ctx.arc(28, 0, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  const grassGrad = ctx.createLinearGradient(0, h * 0.36, 0, h);
+  grassGrad.addColorStop(0, "#86efac");
+  grassGrad.addColorStop(1, "#4ade80");
+  ctx.fillStyle = grassGrad;
+  ctx.beginPath();
+  ctx.moveTo(0, horizonY);
+  ctx.quadraticCurveTo(w * 0.5, h * 0.32, w, horizonY);
+  ctx.lineTo(w, h);
+  ctx.lineTo(0, h);
+  ctx.closePath();
+  ctx.fill();
+
+  const barnX = 72;
+  ctx.fillStyle = "#ef4444";
+  ctx.strokeStyle = "#78350f";
+  ctx.lineWidth = 2;
+  ctx.fillRect(barnX - 24, horizonY - 30, 48, 32);
+  ctx.strokeRect(barnX - 24, horizonY - 30, 48, 32);
+  ctx.fillStyle = "#fef3c7";
+  ctx.beginPath();
+  ctx.moveTo(barnX - 28, horizonY - 30);
+  ctx.lineTo(barnX, horizonY - 48);
+  ctx.lineTo(barnX + 28, horizonY - 30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const millX = w - 96;
+  ctx.fillStyle = "#fef3c7";
+  ctx.beginPath();
+  ctx.moveTo(millX - 14, horizonY);
+  ctx.lineTo(millX - 9, horizonY - 34);
+  ctx.lineTo(millX + 9, horizonY - 34);
+  ctx.lineTo(millX + 14, horizonY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(millX, horizonY - 30);
+  ctx.rotate(windmillAngle);
+  ctx.strokeStyle = "#78350f";
+  ctx.lineWidth = 2;
+  for (let b = 0; b < 4; b++) {
+    ctx.rotate(Math.PI / 2);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -22);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(2, -20, 5, 13);
+  }
+  ctx.restore();
+}
 
 function resizeRanchCanvas() {
   const container = document.getElementById("pastureContainer");
@@ -3558,117 +4752,695 @@ function rebuildPastureAnimals() {
   });
 }
 
-function drawRanchFrame() {
-  ctx.clearRect(0, 0, ranchW, ranchH);
+function syncPastureOwners() {
+  const owners = Array.isArray(gameState.ranchOwners) ? gameState.ranchOwners : [];
+  const validIds = new Set(owners.map(o => o.id));
+  pastureOwners = pastureOwners.filter(po => validIds.has(po.ownerId));
 
-  // 天空與草地漸層背景
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, ranchH * 0.42);
-  skyGrad.addColorStop(0, "#7dd3fc");
-  skyGrad.addColorStop(1, "#e0f2fe");
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, ranchW, ranchH * 0.44);
-
-  // 太陽
-  ctx.fillStyle = "#fde047";
-  ctx.beginPath();
-  ctx.arc(ranchW - 64, 44, 24, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 飄動雲朵
-  ranchClouds.forEach(c => {
-    c.x += c.v;
-    if (c.x > ranchW + 60) c.x = -60;
-    ctx.save();
-    ctx.translate(c.x, c.y);
-    ctx.scale(c.s, c.s);
-    ctx.fillStyle = "rgba(255,255,255,0.88)";
-    ctx.beginPath();
-    ctx.arc(0, 0, 15, 0, Math.PI * 2);
-    ctx.arc(14, -4, 18, 0, Math.PI * 2);
-    ctx.arc(28, 0, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+  const minY = ranchH * 0.45;
+  const maxY = ranchH - 44;
+  owners.forEach((ownerData) => {
+    if (!pastureOwners.some(po => po.ownerId === ownerData.id)) {
+      const x = 60 + Math.random() * Math.max(80, ranchW - 120);
+      const y = minY + Math.random() * Math.max(30, maxY - minY);
+      pastureOwners.push({
+        ownerId: ownerData.id,
+        x,
+        y,
+        tx: x,
+        ty: y,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        phase: Math.random() * Math.PI * 2,
+        state: "walk",
+        timer: 60 + Math.floor(Math.random() * 80),
+        jumpOffset: 0,
+        jumpVel: 0,
+        bubbleText: `大家好！我是 ${ownerData.name} ✨`,
+        bubbleTimer: 120
+      });
+    }
   });
+}
 
-  // 綠油油牧場草地
-  const grassGrad = ctx.createLinearGradient(0, ranchH * 0.36, 0, ranchH);
-  grassGrad.addColorStop(0, "#86efac");
-  grassGrad.addColorStop(1, "#4ade80");
-  ctx.fillStyle = grassGrad;
-  ctx.beginPath();
-  ctx.moveTo(0, ranchH * 0.38);
-  ctx.quadraticCurveTo(ranchW * 0.5, ranchH * 0.32, ranchW, ranchH * 0.38);
-  ctx.lineTo(ranchW, ranchH);
-  ctx.lineTo(0, ranchH);
-  ctx.closePath();
-  ctx.fill();
+/* --- 牧場主人（人類 Q 版角色）繪製引擎：嚴格分層（後髮 → 身體衣服 → 臉部 → 前瀏海 → 頭飾）確保完美貼合 --- */
+function drawRanchOwnerOnCanvas(ctx, o, ownerData, legSwing, armSwing) {
+  const gender = ownerData.gender || "male";
+  const outfit = SHOP_ITEMS.find(i => i.cat === "outfit" && i.id === ownerData.equippedOutfit) || {
+    style: "default",
+    primary: gender === "female" ? "#fb7185" : "#38bdf8",
+    secondary: "#fef3c7",
+    accent: "#78350f"
+  };
+  const hairItem = SHOP_ITEMS.find(i => i.cat === "hair" && i.id === ownerData.equippedHair);
+  const hairStyle = hairItem ? hairItem.style : (gender === "female" ? "default_female" : "default_male");
+  const hairCol = hairItem ? hairItem.color : (gender === "female" ? "#5c2d16" : "#3b2314");
+  const hairAccent = hairItem ? hairItem.accent : "#f472b6";
 
-  // 紅色小穀倉
-  const barnX = 72;
-  const barnY = ranchH * 0.38;
-  ctx.fillStyle = "#ef4444";
-  ctx.strokeStyle = "#78350f";
+  const skin = "#fde6c8";
+  const st = outfit.style;
+  const p = outfit.primary;
+  const s = outfit.secondary;
+  const ac = outfit.accent;
+  const hasSkirt = ["dress", "maid", "gothic", "idol", "sailor"].includes(st);
+  const hasLongRobe = ["kimono", "hanfu", "witch", "royal", "doctor", "winter", "santa"].includes(st);
+  const hasCape = ["armor", "royal", "pirate", "witch", "gothic"].includes(st);
+  const headY = -16;
+
+  ctx.strokeStyle = "#451a03";
   ctx.lineWidth = 2;
-  ctx.fillRect(barnX - 24, barnY - 30, 48, 32);
-  ctx.strokeRect(barnX - 24, barnY - 30, 48, 32);
-  ctx.fillStyle = "#fef3c7";
-  ctx.beginPath();
-  ctx.moveTo(barnX - 28, barnY - 30);
-  ctx.lineTo(barnX, barnY - 48);
-  ctx.lineTo(barnX + 28, barnY - 30);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
 
-  // 旋轉風車
-  const millX = ranchW - 96;
-  const millY = ranchH * 0.38;
-  ctx.fillStyle = "#fef3c7";
-  ctx.beginPath();
-  ctx.moveTo(millX - 14, millY);
-  ctx.lineTo(millX - 9, millY - 34);
-  ctx.lineTo(millX + 9, millY - 34);
-  ctx.lineTo(millX + 14, millY);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  windmillAngle += 0.015;
-  ctx.save();
-  ctx.translate(millX, millY - 30);
-  ctx.rotate(windmillAngle);
-  ctx.strokeStyle = "#78350f";
-  ctx.lineWidth = 2;
-  for (let b = 0; b < 4; b++) {
-    ctx.rotate(Math.PI / 2);
+  // 【層級 1】披風 / 連身衣尾巴（最底層）
+  if (hasCape) {
+    ctx.fillStyle = st === "armor" ? s : (st === "royal" ? ac : p);
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -22);
+    ctx.moveTo(-6, -4);
+    ctx.lineTo(-17, 13);
+    ctx.quadraticCurveTo(-8, 17, 4, 12);
+    ctx.closePath();
+    ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(2, -20, 5, 13);
+  } else if (st === "onesie_dino") {
+    ctx.fillStyle = p;
+    ctx.beginPath();
+    ctx.moveTo(-8, 7); ctx.quadraticCurveTo(-21, 9, -18, 0); ctx.quadraticCurveTo(-13, 3, -7, 3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
   }
-  ctx.restore();
 
-  // 已購牧場建築裝飾
-  const ownedDecors = gameState.ownedItems
-    .map(id => SHOP_ITEMS.find(i => i.id === id && i.cat === "decor"))
-    .filter(Boolean)
-    .slice(0, 12);
-  if (ownedDecors.length > 0) {
-    ctx.font = "20px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ownedDecors.forEach((dec, idx) => {
-      const dx = 135 + idx * Math.min(54, (ranchW - 260) / Math.max(1, ownedDecors.length));
-      const dy = ranchH * 0.41 + (idx % 2) * 10;
-      ctx.fillText(dec.icon, dx, dy);
+  // 【層級 2】後層頭髮（長髮 / 馬尾 / 雙馬尾 / 包頭 / 辮子 / 爆炸頭 / 狼尾，在身體後方）
+  const hairSway = Math.sin(o.phase * 1.4) * 1.5;
+  ctx.fillStyle = hairCol;
+  if (hairStyle === "default_female") {
+    ctx.beginPath(); ctx.roundRect(-14, headY - 6, 28, 22, 9); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-14, headY + 4, 4.5, 8.5, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "bob") {
+    // 焦糖/薄荷波波頭：圓潤內彎後髮罩
+    ctx.beginPath();
+    ctx.arc(0, headY - 1, 15, Math.PI * 0.85, Math.PI * 2.15);
+    ctx.quadraticCurveTo(16, headY + 11, 8, headY + 11);
+    ctx.lineTo(-8, headY + 11);
+    ctx.quadraticCurveTo(-16, headY + 11, -15, headY + 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "long_straight" || hairStyle === "hime" || hairStyle === "galaxy") {
+    ctx.beginPath(); ctx.roundRect(-14.5, headY - 6, 29, 27, 8); ctx.fill(); ctx.stroke();
+    if (hairStyle === "galaxy") {
+      ctx.fillStyle = hairAccent;
+      ctx.beginPath(); ctx.arc(-9, headY + 14, 1.8, 0, Math.PI * 2); ctx.arc(9, headY + 12, 1.6, 0, Math.PI * 2); ctx.arc(-5, headY + 18, 1.3, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (hairStyle === "wavy") {
+    ctx.beginPath(); ctx.roundRect(-15, headY - 6, 30, 24, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-13, headY + 12, 5.5, 0, Math.PI * 2); ctx.arc(13, headY + 12, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "ponytail") {
+    ctx.beginPath();
+    ctx.moveTo(-8, headY - 10);
+    ctx.quadraticCurveTo(-25, headY - 16 + hairSway, -22, headY + 9 + hairSway);
+    ctx.quadraticCurveTo(-13, headY + 8, -10, headY - 4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = hairAccent;
+    ctx.beginPath(); ctx.arc(-11, headY - 9, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "twintails" || hairStyle === "rainbow_twins") {
+    // 左右外翹雙馬尾
+    ctx.fillStyle = hairCol;
+    ctx.beginPath();
+    ctx.moveTo(-12, headY - 8);
+    ctx.quadraticCurveTo(-26, headY - 6 + hairSway, -22, headY + 13 + hairSway);
+    ctx.quadraticCurveTo(-14, headY + 12, -12, headY + 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = hairStyle === "rainbow_twins" ? hairAccent : hairCol;
+    ctx.beginPath();
+    ctx.moveTo(12, headY - 8);
+    ctx.quadraticCurveTo(26, headY - 6 - hairSway, 22, headY + 13 - hairSway);
+    ctx.quadraticCurveTo(14, headY + 12, 12, headY + 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = hairStyle === "rainbow_twins" ? "#facc15" : hairAccent;
+    ctx.beginPath(); ctx.arc(-13, headY - 6, 3, 0, Math.PI * 2); ctx.arc(13, headY - 6, 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "buns") {
+    ctx.beginPath(); ctx.arc(-12, headY - 13, 6.5, 0, Math.PI * 2); ctx.arc(12, headY - 13, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = hairAccent;
+    ctx.fillRect(-15.5, headY - 8.5, 7, 2.8); ctx.fillRect(8.5, headY - 8.5, 7, 2.8);
+  } else if (hairStyle === "braids") {
+    for (let b = 0; b < 3; b++) {
+      ctx.beginPath();
+      ctx.arc(-13.5, headY + 1 + b * 6, 4, 0, Math.PI * 2);
+      ctx.arc(13.5, headY + 1 + b * 6, 4, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = hairAccent;
+    ctx.beginPath(); ctx.arc(-13.5, headY + 16, 2.8, 0, Math.PI * 2); ctx.arc(13.5, headY + 16, 2.8, 0, Math.PI * 2); ctx.fill();
+  } else if (hairStyle === "wolf") {
+    ctx.beginPath();
+    ctx.moveTo(-14, headY - 4); ctx.lineTo(-20, headY + 15); ctx.lineTo(-9, headY + 10);
+    ctx.lineTo(0, headY + 15); ctx.lineTo(9, headY + 10); ctx.lineTo(20, headY + 15); ctx.lineTo(14, headY - 4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "afro") {
+    const afroPuffs = [[-13, -10, 8], [13, -10, 8], [-15, 0, 7.5], [15, 0, 7.5], [0, -16, 9], [-8, -14, 8], [8, -14, 8]];
+    afroPuffs.forEach(([ax, ay, ar]) => {
+      ctx.beginPath(); ctx.arc(ax, headY + ay, ar, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     });
   }
 
-  // 依 Y 軸深度排序繪製所有放牧動物
-  const sorted = [...pastureAnimals].sort((a, b) => a.y - b.y);
-  sorted.forEach(a => {
+  // 【層級 3】雙腳擺動（褲管與鞋子）
+  const pantsCol = (st === "overalls" || st === "striped" || st === "hoodie") ? "#1d4ed8"
+    : (st === "space" || st === "doctor") ? "#e2e8f0"
+    : (st === "armor") ? "#94a3b8"
+    : (st === "onesie_dino" || st === "onesie_bear" || st === "pajama" || st === "ninja" || st === "cyber") ? p
+    : "#334155";
+
+  ctx.save();
+  ctx.translate(-4, 10);
+  ctx.rotate(-legSwing * 0.75);
+  ctx.fillStyle = hasSkirt ? skin : pantsCol;
+  ctx.beginPath(); ctx.roundRect(-3, 0, 6, 10, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#451a03";
+  ctx.beginPath(); ctx.roundRect(-3.2, 7.5, 7, 3.5, 1.8); ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(4, 10);
+  ctx.rotate(legSwing * 0.75);
+  ctx.fillStyle = hasSkirt ? skin : pantsCol;
+  ctx.beginPath(); ctx.roundRect(-3, 0, 6, 10, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#451a03";
+  ctx.beginPath(); ctx.roundRect(-3.2, 7.5, 7, 3.5, 1.8); ctx.fill();
+  ctx.restore();
+
+  // 【層級 4】後手擺動
+  ctx.save();
+  ctx.translate(6, -2);
+  ctx.rotate(-armSwing * 0.8);
+  ctx.fillStyle = (st === "summer" || st === "sport") ? skin : p;
+  ctx.beginPath(); ctx.roundRect(-2.6, 0, 5.2, 9.5, 2.6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.arc(0, 9.5, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // 【層級 5】身體與 30 款專屬服飾造型
+  if (hasSkirt) {
+    ctx.fillStyle = p;
+    ctx.beginPath();
+    ctx.moveTo(-8, -5); ctx.lineTo(8, -5); ctx.lineTo(13, 12);
+    ctx.quadraticCurveTo(0, 15, -13, 12);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    if (st === "maid" || st === "dress") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.lineTo(7.5, 12.5); ctx.lineTo(-7.5, 12.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(0, -2, 2.5, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "sailor") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.moveTo(-9, -5); ctx.lineTo(9, -5); ctx.lineTo(0, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-10.5, 5, 21, 7);
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(1, 1, 2.3, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "idol") {
+      ctx.fillStyle = s; ctx.fillRect(-10, 4, 20, 3);
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(0, -1, 2.6, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "gothic") {
+      ctx.fillStyle = s; ctx.fillRect(-3, -4, 6, 9);
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(0, -2, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (hasLongRobe) {
+    ctx.fillStyle = p;
+    ctx.beginPath(); ctx.roundRect(-10, -5, 20, 18, 6); ctx.fill(); ctx.stroke();
+
+    if (st === "kimono" || st === "hanfu") {
+      ctx.strokeStyle = s; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(4, 5); ctx.moveTo(6, -4); ctx.lineTo(-2, 3); ctx.stroke();
+      ctx.fillStyle = s; ctx.fillRect(-10, 3, 20, 4);
+      ctx.fillStyle = ac; ctx.fillRect(-10, 4.3, 20, 1.5);
+      ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+    } else if (st === "doctor") {
+      ctx.fillStyle = s; ctx.fillRect(-4, -4, 8, 16);
+      ctx.strokeStyle = ac; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, -1, 4.5, 0, Math.PI); ctx.stroke();
+      ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+    } else if (st === "santa" || st === "royal") {
+      ctx.fillStyle = s; ctx.fillRect(-2.5, -5, 5, 18); ctx.fillRect(-10, 10, 20, 3.2);
+      ctx.fillStyle = ac; ctx.fillRect(-10, 4, 20, 2.8);
+    } else if (st === "witch") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.arc(-4, 2, 1.6, 0, Math.PI * 2); ctx.arc(5, 6, 1.8, 0, Math.PI * 2); ctx.arc(1, 10, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ac; ctx.fillRect(-10, 4, 20, 2.5);
+    } else if (st === "winter") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.roundRect(-10, -6, 20, 5, 2.5); ctx.fill(); ctx.stroke();
+      ctx.fillRect(3, -2, 4.5, 9);
+    }
+  } else {
+    ctx.fillStyle = p;
+    ctx.beginPath(); ctx.roundRect(-10, -5, 20, 16, 6); ctx.fill(); ctx.stroke();
+
+    if (st === "overalls") {
+      ctx.fillStyle = s; ctx.fillRect(-9, -4, 18, 6);
+      ctx.fillStyle = p; ctx.fillRect(-6, -4, 3, 7); ctx.fillRect(3, -4, 3, 7);
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(-4.5, 2.5, 1.4, 0, Math.PI * 2); ctx.arc(4.5, 2.5, 1.4, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "striped") {
+      ctx.fillStyle = s; ctx.fillRect(-9, -2, 18, 2.5); ctx.fillRect(-9, 3, 18, 2.5);
+    } else if (st === "suit" || st === "punk") {
+      ctx.fillStyle = s; ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(4, -5); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(0, -3, 2, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "hoodie") {
+      ctx.fillStyle = s; ctx.beginPath(); ctx.roundRect(-6, 3, 12, 5.5, 2.5); ctx.fill();
+    } else if (st === "chef") {
+      ctx.fillStyle = s; ctx.beginPath(); ctx.roundRect(-7, -5, 14, 3.5, 1.5); ctx.fill();
+      ctx.fillStyle = ac;
+      ctx.beginPath(); ctx.arc(-3, 2, 1.2, 0, Math.PI * 2); ctx.arc(3, 2, 1.2, 0, Math.PI * 2); ctx.arc(-3, 6, 1.2, 0, Math.PI * 2); ctx.arc(3, 6, 1.2, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "sport") {
+      ctx.fillStyle = s; ctx.fillRect(-9, 0, 18, 3.5);
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(0, 1.8, 1.6, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "summer") {
+      ctx.fillStyle = s; ctx.beginPath(); ctx.arc(-4, 0, 2, 0, Math.PI * 2); ctx.arc(5, 4, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(4, -1, 1.8, 0, Math.PI * 2); ctx.arc(-4, 6, 1.8, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "pajama") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.arc(-4, 1, 1.8, 0, Math.PI * 2); ctx.arc(4, 5, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ac;
+      ctx.beginPath(); ctx.arc(3, -1, 1.5, 0, Math.PI * 2); ctx.arc(-4, 6, 1.5, 0, Math.PI * 2); ctx.fill();
+    } else if (st === "explorer" || st === "pirate" || st === "steampunk") {
+      ctx.strokeStyle = ac; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-8, -4); ctx.lineTo(8, 8); ctx.stroke();
+      ctx.fillStyle = ac; ctx.fillRect(-10, 4, 20, 2.5);
+      ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+    } else if (st === "ninja" || st === "cyber") {
+      ctx.strokeStyle = s; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(-8, 1); ctx.lineTo(8, 1); ctx.moveTo(-8, 5); ctx.lineTo(8, 5); ctx.stroke();
+      ctx.fillStyle = ac; ctx.fillRect(-10, 6, 20, 2.2);
+      ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+    } else if (st === "onesie_dino" || st === "onesie_bear") {
+      ctx.fillStyle = s;
+      ctx.beginPath(); ctx.ellipse(0, 4, 6.5, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // 【層級 6】頭部、臉部五官與腮紅
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.arc(0, headY, 13.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#451a03";
+  ctx.beginPath();
+  ctx.arc(-4.5, headY + 1, 2, 0, Math.PI * 2);
+  ctx.arc(5.5, headY + 1, 2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(-3.9, headY + 0.4, 0.75, 0, Math.PI * 2);
+  ctx.arc(6.1, headY + 0.4, 0.75, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(251, 113, 133, 0.65)";
+  ctx.beginPath();
+  ctx.ellipse(-7, headY + 4, 2.5, 1.4, 0, 0, Math.PI * 2);
+  ctx.ellipse(8.5, headY + 4, 2.5, 1.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#451a03";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(1, headY + 4, 2.5, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+  ctx.lineWidth = 2;
+
+  // 【層級 7】前層瀏海與髮頂造型（依不同髮型呈現明確不同的輪廓與瀏海）
+  ctx.fillStyle = hairCol;
+  if (hairStyle === "pompadour") {
+    // 復古高聳飛機油頭
+    ctx.beginPath();
+    ctx.moveTo(-13, headY - 3);
+    ctx.quadraticCurveTo(-15, headY - 21, 4, headY - 23);
+    ctx.quadraticCurveTo(19, headY - 20, 13, headY - 6);
+    ctx.quadraticCurveTo(3, headY - 12, -13, headY - 3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "spiky") {
+    // 刺蝟／熱血尖翹短髮
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.5, Math.PI * 0.95, Math.PI * 2.05);
+    ctx.lineTo(12, headY - 6); ctx.lineTo(6, headY - 10); ctx.lineTo(2, headY - 4);
+    ctx.lineTo(-4, headY - 10); ctx.lineTo(-10, headY - 4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-9, headY - 12); ctx.lineTo(-12, headY - 22); ctx.lineTo(-3, headY - 15);
+    ctx.lineTo(2, headY - 24); ctx.lineTo(7, headY - 15); ctx.lineTo(12, headY - 20); ctx.lineTo(11, headY - 11);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "curtain") {
+    // 韓系中分瀏海 + 挑染
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.6, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.quadraticCurveTo(9, headY - 2, 2, headY - 10);
+    ctx.quadraticCurveTo(-5, headY - 2, -13, headY - 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = hairAccent; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(4, headY - 11); ctx.quadraticCurveTo(10, headY - 8, 12, headY - 3); ctx.stroke();
+    ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
+  } else if (hairStyle === "afro") {
+    // 爆炸捲捲頭前額蓬鬆波浪
+    const frontAfro = [[-9, -11, 5.5], [-2, -13, 6], [5, -13, 6], [11, -10, 5]];
+    frontAfro.forEach(([fx, fy, fr]) => {
+      ctx.beginPath(); ctx.arc(fx, headY + fy, fr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  } else if (hairStyle === "bob") {
+    // 圓潤弧形內彎瀏海
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.8, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.quadraticCurveTo(0, headY - 9, -13.5, headY - 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "ponytail" || hairStyle === "twintails" || hairStyle === "rainbow_twins") {
+    // 馬尾／雙馬尾：露出清爽額頭與斜分瀏海＋髮夾
+    ctx.beginPath();
+    ctx.arc(0, headY - 2.5, 13.6, Math.PI * 0.95, Math.PI * 2.05);
+    ctx.quadraticCurveTo(4, headY - 11, -13, headY - 4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = hairStyle === "rainbow_twins" ? "#facc15" : hairAccent;
+    ctx.beginPath(); ctx.roundRect(-8, headY - 11, 6, 3, 1.5); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "buns") {
+    // 雙丸子包頭：中分空氣瀏海
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.6, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.quadraticCurveTo(6, headY - 5, 1, headY - 10);
+    ctx.quadraticCurveTo(-4, headY - 5, -13, headY - 3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "braids") {
+    // 麻花辮：鋸齒俏皮短瀏海
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.6, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.lineTo(10, headY - 6); ctx.lineTo(5, headY - 9); ctx.lineTo(0, headY - 6);
+    ctx.lineTo(-5, headY - 9); ctx.lineTo(-10, headY - 6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "hime") {
+    // 姬髮式：俐落平齊瀏海 + 兩側齊耳鬢角
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.7, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.lineTo(12.5, headY - 5.5); ctx.lineTo(-12.5, headY - 5.5);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(-14, headY - 5, 4.5, 11.5, 2);
+    ctx.roundRect(9.5, headY - 5, 4.5, 11.5, 2);
+    ctx.fill(); ctx.stroke();
+  } else if (hairStyle === "wavy" || hairStyle === "long_straight" || hairStyle === "galaxy" || hairStyle === "wolf") {
+    // 長髮／波浪／星空／狼尾：側邊垂髮＋柔順瀏海
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.7, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.quadraticCurveTo(3, headY - 9, -13, headY - 3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(-14, headY - 4, 4.2, 10, 2);
+    ctx.roundRect(9.8, headY - 4, 4.2, 10, 2);
+    ctx.fill(); ctx.stroke();
+  } else {
+    // 預設男／女短髮
+    ctx.beginPath();
+    ctx.arc(0, headY - 2, 13.6, Math.PI * 0.92, Math.PI * 2.08);
+    if (hairStyle === "default_male") {
+      ctx.lineTo(9, headY - 5); ctx.lineTo(4, headY - 9); ctx.lineTo(0, headY - 4); ctx.lineTo(-6, headY - 9); ctx.lineTo(-12, headY - 4);
+    } else {
+      ctx.lineTo(11, headY - 3); ctx.quadraticCurveTo(5, headY - 8, 0, headY - 4); ctx.quadraticCurveTo(-6, headY - 8, -12, headY - 2);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (hairStyle === "default_female") {
+      ctx.fillStyle = hairAccent;
+      ctx.beginPath(); ctx.roundRect(-10, headY - 11, 6, 3.2, 1.5); ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // 【層級 8】衣服附帶頭飾（永遠疊在髮型最上方，不穿模）
+  const crownOffsetY = (hairStyle === "afro" || hairStyle === "pompadour" || hairStyle === "spiky") ? -4 : 0;
+  if (st === "onesie_bear") {
+    ctx.fillStyle = p;
+    ctx.beginPath(); ctx.arc(-9, headY - 13 + crownOffsetY, 4.5, 0, Math.PI * 2); ctx.arc(9, headY - 13 + crownOffsetY, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (st === "onesie_dino") {
+    ctx.fillStyle = ac;
+    ctx.beginPath(); ctx.moveTo(-6, headY - 14 + crownOffsetY); ctx.lineTo(-2, headY - 21 + crownOffsetY); ctx.lineTo(2, headY - 14 + crownOffsetY); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (st === "royal") {
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.moveTo(-6, headY - 13 + crownOffsetY); ctx.lineTo(-7, headY - 20 + crownOffsetY); ctx.lineTo(-2, headY - 16 + crownOffsetY);
+    ctx.lineTo(0, headY - 22 + crownOffsetY); ctx.lineTo(2, headY - 16 + crownOffsetY); ctx.lineTo(7, headY - 20 + crownOffsetY); ctx.lineTo(6, headY - 13 + crownOffsetY);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (st === "space") {
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, headY, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#451a03";
+  }
+
+  // 【層級 9】前手擺動
+  ctx.save();
+  ctx.translate(-5, -2);
+  ctx.rotate(armSwing * 0.8);
+  ctx.fillStyle = (st === "summer" || st === "sport") ? skin : p;
+  ctx.beginPath(); ctx.roundRect(-2.6, 0, 5.2, 9.5, 2.6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.arc(0, 9.5, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function getOwnedPastureDecors() {
+  return [...gameState.ownedItems]
+    .reverse()
+    .map(id => SHOP_ITEMS.find(i => i.id === id && i.cat === "decor"))
+    .filter(Boolean)
+    .slice(0, 30);
+}
+
+function getDecorCanvasCoords(decorId, idx, total) {
+  const saved = gameState.decorPositions && gameState.decorPositions[decorId];
+  if (saved && typeof saved.rx === "number" && typeof saved.ry === "number") {
+    return {
+      x: Math.max(24, Math.min(ranchW - 24, saved.rx * ranchW)),
+      y: Math.max(ranchH * 0.34, Math.min(ranchH - 22, saved.ry * ranchH))
+    };
+  }
+  const span = Math.max(80, ranchW - 220);
+  const dx = 110 + idx * Math.min(54, span / Math.max(1, total));
+  const dy = ranchH * 0.43 + (idx % 2) * 16;
+  return {
+    x: Math.max(24, Math.min(ranchW - 24, dx)),
+    y: Math.max(ranchH * 0.34, Math.min(ranchH - 22, dy))
+  };
+}
+
+function getDecorScale(decorId) {
+  const saved = gameState.decorPositions && gameState.decorPositions[decorId];
+  if (saved && typeof saved.scale === "number") {
+    return Math.max(0.5, Math.min(3.0, saved.scale));
+  }
+  return 1.0;
+}
+
+function updateDecorSizeBarUI() {
+  const bar = document.getElementById("decorSizeBar");
+  const hint = document.getElementById("scrollDownHint");
+  if (!bar) return;
+
+  const ownedDecors = getOwnedPastureDecors();
+  const target = ownedDecors.find(d => d.id === selectedDecorId);
+
+  if (target) {
+    const scale = getDecorScale(target.id);
+    document.getElementById("decorSizeName").textContent = `${target.icon} ${target.name}`;
+    document.getElementById("decorSizePct").textContent = `${Math.round(scale * 100)}%`;
+    document.getElementById("decorSizeSlider").value = scale.toFixed(2);
+    bar.classList.add("open");
+    if (hint) hint.style.visibility = "hidden";
+  } else {
+    bar.classList.remove("open");
+    if (hint) hint.style.visibility = "visible";
+  }
+}
+
+function closeDecorSizeBar() {
+  selectedDecorId = null;
+  updateDecorSizeBarUI();
+}
+
+function setSelectedDecor(decorId) {
+  selectedDecorId = decorId;
+  updateDecorSizeBarUI();
+}
+
+function setDecorScaleById(decorId, newScale) {
+  if (!decorId) return 1.0;
+  const clamped = Math.max(0.5, Math.min(3.0, Math.round(newScale * 20) / 20));
+  if (!gameState.decorPositions) gameState.decorPositions = {};
+  const ownedDecors = getOwnedPastureDecors();
+  const idx = ownedDecors.findIndex(d => d.id === decorId);
+  const curPos = getDecorCanvasCoords(decorId, Math.max(0, idx), Math.max(1, ownedDecors.length));
+  const prev = gameState.decorPositions[decorId] || {
+    rx: curPos.x / Math.max(1, ranchW),
+    ry: curPos.y / Math.max(1, ranchH)
+  };
+  gameState.decorPositions[decorId] = {
+    rx: prev.rx,
+    ry: prev.ry,
+    scale: clamped
+  };
+  if (selectedDecorId === decorId) {
+    updateDecorSizeBarUI();
+  }
+  saveGameState();
+  return clamped;
+}
+
+function applyDecorScale(newScale) {
+  if (!selectedDecorId) return;
+  setDecorScaleById(selectedDecorId, newScale);
+}
+
+function onShopDecorScaleInput(decorId, val) {
+  const clamped = setDecorScaleById(decorId, parseFloat(val));
+  const pctEl = document.getElementById(`shopScalePct_${decorId}`);
+  if (pctEl) pctEl.textContent = `${Math.round(clamped * 100)}%`;
+}
+
+function stepShopDecorScale(decorId, delta) {
+  const clamped = setDecorScaleById(decorId, getDecorScale(decorId) + delta);
+  const pctEl = document.getElementById(`shopScalePct_${decorId}`);
+  const sliderEl = document.getElementById(`shopScaleSlider_${decorId}`);
+  if (pctEl) pctEl.textContent = `${Math.round(clamped * 100)}%`;
+  if (sliderEl) sliderEl.value = clamped.toFixed(2);
+}
+
+function onDecorScaleInput(val) {
+  applyDecorScale(parseFloat(val));
+}
+
+function stepDecorScale(delta) {
+  if (!selectedDecorId) return;
+  applyDecorScale(getDecorScale(selectedDecorId) + delta);
+}
+
+function resetDecorScale() {
+  if (!selectedDecorId) return;
+  applyDecorScale(1.0);
+  showToast("↺ 已將此佈景恢復為 100% 預設大小");
+}
+
+function scrollToWorkbench() {
+  const wb = document.getElementById("workbenchSection");
+  if (wb) wb.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function toggleDecorEditMode() {
+  const ownedDecors = getOwnedPastureDecors();
+  if (ownedDecors.length === 0) {
+    showToast("💡 目前還沒有牧場佈景喔！先去「🏪 福利社 → 🏡 牧場佈景」兌換吧！");
+    return;
+  }
+  isDecorEditMode = !isDecorEditMode;
+  const btn = document.getElementById("btnDecorMode");
+  if (btn) {
+    if (isDecorEditMode) {
+      btn.style.background = "#fef08a";
+      btn.style.borderColor = "#ca8a04";
+      btn.textContent = "✅ 完成佈置";
+    } else {
+      btn.style.background = "";
+      btn.style.borderColor = "";
+      btn.textContent = "🪑 移動/縮放佈景";
+    }
+  }
+  if (isDecorEditMode) {
+    if (!selectedDecorId || !ownedDecors.some(d => d.id === selectedDecorId)) {
+      selectedDecorId = ownedDecors[0].id;
+    }
+    updateDecorSizeBarUI();
+    showToast("🪑 佈置模式已開啟！拖曳佈景移動位置，點選佈景可用下方滑桿縮放大小");
+  } else {
+    selectedDecorId = null;
+    updateDecorSizeBarUI();
+    showToast("✅ 已儲存牧場佈景位置與大小！");
+  }
+}
+
+function drawDecorItemOnCanvas(ctx, dec, dx, dy, isDragging, isSelected) {
+  const scale = getDecorScale(dec.id);
+  const drawScale = isDragging ? scale * 1.12 : scale;
+
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.scale(drawScale, drawScale);
+
+  // 佈景陰影
+  ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+  ctx.beginPath();
+  ctx.ellipse(0, 12, 13, 4.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 編輯模式或拖曳中顯示虛線抓取框
+  if (isDecorEditMode || isDragging) {
+    ctx.save();
+    ctx.strokeStyle = (isDragging || isSelected) ? "#eab308" : "#0284c7";
+    ctx.fillStyle = (isDragging || isSelected) ? "rgba(254, 240, 138, 0.45)" : "rgba(224, 242, 254, 0.35)";
+    ctx.lineWidth = Math.max(1.2, 2 / drawScale);
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 繪製佈景圖示
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#000000";
+  ctx.font = "26px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(dec.icon, 0, 0);
+
+  // 拖曳時顯示佈景名稱提示（反向縮放文字保持清晰）
+  if (isDragging) {
+    ctx.save();
+    ctx.scale(1 / drawScale, 1 / drawScale);
+    const labelY = -Math.round(28 * drawScale) - 6;
+    ctx.font = "bold 10px sans-serif";
+    const labelText = `${dec.name} (${Math.round(scale * 100)}%)`;
+    const tw = ctx.measureText(labelText).width + 10;
+    ctx.fillStyle = "rgba(255, 251, 235, 0.95)";
+    ctx.strokeStyle = "#ca8a04";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(-tw / 2, labelY - 8, tw, 16, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#78350f";
+    ctx.fillText(labelText, 0, labelY);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function drawRanchFrame() {
+  const dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, ranchW, ranchH);
+
+  // 繪製當前套用的牧場背景風格
+  drawPastureBackground(ctx, ranchW, ranchH, gameState.activeTheme || "default");
+
+  // 準備佈景道具與動物的統一深度排序清單（讓動物能自然穿梭在佈景前後）
+  const ownedDecors = getOwnedPastureDecors();
+  const renderQueue = [];
+  let draggedDecorRender = null;
+
+  ownedDecors.forEach((dec, idx) => {
+    const pos = getDecorCanvasCoords(dec.id, idx, ownedDecors.length);
+    const scale = getDecorScale(dec.id);
+    const item = { kind: "decor", dec, x: pos.x, y: pos.y, sortY: pos.y + 12 * scale };
+    if (dec.id === draggingDecorId) {
+      draggedDecorRender = item;
+    } else {
+      renderQueue.push(item);
+    }
+  });
+
+  pastureAnimals.forEach(a => {
     if (a.bubbleTimer > 0) a.bubbleTimer--;
 
     if (a.state === "jump") {
@@ -3706,6 +5478,119 @@ function drawRanchFrame() {
       }
     }
 
+    renderQueue.push({ kind: "animal", a, sortY: a.y + 18 });
+  });
+
+  // 更新並加入所有牧場主人（人類角色，無單字屬性，最多男10+女10=20位）
+  pastureOwners.forEach(o => {
+    const ownerData = (gameState.ranchOwners || []).find(item => item.id === o.ownerId);
+    if (!ownerData) return;
+    if (o.bubbleTimer > 0) o.bubbleTimer--;
+    if (o.state === "jump") {
+      o.jumpOffset += o.jumpVel;
+      o.jumpVel += 0.55;
+      if (o.jumpOffset >= 0) {
+        o.jumpOffset = 0;
+        o.jumpVel = 0;
+        o.state = "idle";
+        o.timer = 45;
+      }
+    } else {
+      o.timer--;
+      if (o.state === "idle") {
+        o.phase += 0.05;
+        if (o.timer <= 0) {
+          o.tx = 54 + Math.random() * Math.max(80, ranchW - 108);
+          o.ty = (ranchH * 0.45) + Math.random() * Math.max(30, (ranchH - 46) - (ranchH * 0.45));
+          o.state = "walk";
+          o.timer = 130 + Math.floor(Math.random() * 110);
+        }
+      } else {
+        o.phase += 0.14;
+        const dx = o.tx - o.x;
+        const dy = o.ty - o.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 3) {
+          o.x += (dx / dist) * 0.72;
+          o.y += (dy / dist) * 0.72;
+          if (Math.abs(dx) > 1) o.dir = dx > 0 ? 1 : -1;
+        } else {
+          o.state = "idle";
+          o.timer = 60 + Math.floor(Math.random() * 90);
+        }
+      }
+    }
+    renderQueue.push({ kind: "owner", o, ownerData, sortY: o.y + 19 });
+  });
+
+  renderQueue.sort((u, v) => u.sortY - v.sortY);
+
+  renderQueue.forEach(item => {
+    if (item.kind === "decor") {
+      drawDecorItemOnCanvas(ctx, item.dec, item.x, item.y, false, item.dec.id === selectedDecorId);
+      return;
+    }
+
+    if (item.kind === "owner") {
+      const o = item.o;
+      const ownerData = item.ownerData;
+      const bob = Math.abs(Math.sin(o.phase)) * 2.5;
+      const legSwing = Math.sin(o.phase * 1.4) * 0.5;
+      const armSwing = Math.sin(o.phase * 1.4) * 0.52;
+      const drawY = o.y - bob + o.jumpOffset;
+
+      ctx.save();
+      ctx.translate(o.x, drawY);
+
+      // 腳底陰影
+      ctx.fillStyle = "rgba(69,26,3,0.2)";
+      ctx.beginPath();
+      ctx.ellipse(0, 21 - o.jumpOffset, 15, 4.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 人類角色主體
+      ctx.save();
+      ctx.scale(o.dir, 1);
+      drawRanchOwnerOnCanvas(ctx, o, ownerData, legSwing, armSwing);
+      ctx.restore();
+
+      // 牧場主人專屬金色名牌（非單字屬性）
+      ctx.font = "bold 11px sans-serif";
+      const label = `🌟 ${ownerData.name || "牧場主人"}`;
+      const tw = ctx.measureText(label).width + 12;
+      ctx.fillStyle = "#fef9c3";
+      ctx.strokeStyle = "#ca8a04";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, 22, tw, 17, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#713f12";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, 0, 30.5);
+
+      // 互動對話泡泡
+      if (o.bubbleTimer > 0 && o.bubbleText) {
+        ctx.font = "bold 11px sans-serif";
+        const bw = ctx.measureText(o.bubbleText).width + 14;
+        ctx.fillStyle = "#fffbeb";
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -56, bw, 20, 9);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#78350f";
+        ctx.fillText(o.bubbleText, 0, -46);
+      }
+
+      ctx.restore();
+      return;
+    }
+
+    const a = item.a;
     const bob = Math.abs(Math.sin(a.phase)) * 2.8;
     const legSwing = Math.sin(a.phase * 1.4) * 0.48;
     const armSwing = Math.sin(a.phase * 1.4) * 0.55;
@@ -3727,15 +5612,19 @@ function drawRanchFrame() {
     const hatAnchorY = drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing);
     ctx.restore();
 
-    // 單隻動物專屬頭飾（正向繪製）
+    // 單隻動物專屬頭飾（正向繪製，重設不透明畫筆避免沿用腳底陰影的 0.18 透明度）
     const animalHat = getAnimalEquippedHat(a.wordKey);
     if (animalHat && animalHat !== "none") {
       const hatItem = SHOP_ITEMS.find(i => i.hatType === animalHat);
       if (hatItem) {
-        ctx.font = "15px sans-serif";
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#000000";
+        ctx.font = "18px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(hatItem.icon, 0, hatAnchorY - 4);
+        ctx.restore();
       }
     }
 
@@ -3774,13 +5663,144 @@ function drawRanchFrame() {
     ctx.restore();
   });
 
+  // 正在拖曳的佈景永遠繪製在最上層
+  if (draggedDecorRender) {
+    drawDecorItemOnCanvas(ctx, draggedDecorRender.dec, draggedDecorRender.x, draggedDecorRender.y, true, true);
+  }
+
   requestAnimationFrame(drawRanchFrame);
 }
 
-canvas.addEventListener("click", (e) => {
+function getCanvasPoint(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
-  const cx = e.clientX - rect.left;
-  const cy = e.clientY - rect.top;
+  return { x: clientX - rect.left, y: clientY - rect.top };
+}
+
+function findDecorAtPoint(x, y) {
+  const ownedDecors = getOwnedPastureDecors();
+  for (let i = ownedDecors.length - 1; i >= 0; i--) {
+    const dec = ownedDecors[i];
+    const pos = getDecorCanvasCoords(dec.id, i, ownedDecors.length);
+    const hitRadius = Math.max(20, 22 * getDecorScale(dec.id));
+    if (Math.hypot(x - pos.x, y - pos.y) <= hitRadius) {
+      return { dec, pos };
+    }
+  }
+  return null;
+}
+
+function beginDecorDrag(x, y) {
+  const hit = findDecorAtPoint(x, y);
+  if (!hit) return false;
+  draggingDecorId = hit.dec.id;
+  setSelectedDecor(hit.dec.id);
+  dragOffsetX = x - hit.pos.x;
+  dragOffsetY = y - hit.pos.y;
+  dragStartX = x;
+  dragStartY = y;
+  hasDraggedDecor = false;
+  canvas.style.cursor = "grabbing";
+  return true;
+}
+
+function updateDecorDrag(x, y) {
+  if (!draggingDecorId) return;
+  if (Math.hypot(x - dragStartX, y - dragStartY) > 4) {
+    hasDraggedDecor = true;
+  }
+  const targetX = Math.max(24, Math.min(ranchW - 24, x - dragOffsetX));
+  const targetY = Math.max(ranchH * 0.34, Math.min(ranchH - 22, y - dragOffsetY));
+  if (!gameState.decorPositions) gameState.decorPositions = {};
+  const existingScale = getDecorScale(draggingDecorId);
+  gameState.decorPositions[draggingDecorId] = {
+    rx: targetX / Math.max(1, ranchW),
+    ry: targetY / Math.max(1, ranchH),
+    scale: existingScale
+  };
+}
+
+function finishDecorDrag() {
+  if (!draggingDecorId) return;
+  if (hasDraggedDecor) {
+    saveGameState();
+    suppressNextCanvasClick = true;
+    setTimeout(() => { suppressNextCanvasClick = false; }, 120);
+  }
+  draggingDecorId = null;
+  hasDraggedDecor = false;
+  canvas.style.cursor = "default";
+}
+
+// 電腦滑鼠拖曳事件
+canvas.addEventListener("mousedown", (e) => {
+  const pt = getCanvasPoint(e.clientX, e.clientY);
+  beginDecorDrag(pt.x, pt.y);
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  const pt = getCanvasPoint(e.clientX, e.clientY);
+  if (draggingDecorId) {
+    updateDecorDrag(pt.x, pt.y);
+  } else {
+    const hit = findDecorAtPoint(pt.x, pt.y);
+    canvas.style.cursor = hit ? "grab" : "default";
+  }
+});
+
+window.addEventListener("mouseup", finishDecorDrag);
+
+// 手機觸控拖曳事件（僅在按住佈景時鎖定捲動，其餘區域可正常上下滑動）
+canvas.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1) return;
+  const pt = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+  if (beginDecorDrag(pt.x, pt.y)) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
+canvas.addEventListener("touchmove", (e) => {
+  if (!draggingDecorId || e.touches.length !== 1) return;
+  e.preventDefault();
+  const pt = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+  updateDecorDrag(pt.x, pt.y);
+}, { passive: false });
+
+canvas.addEventListener("touchend", finishDecorDrag);
+canvas.addEventListener("touchcancel", finishDecorDrag);
+
+canvas.addEventListener("click", (e) => {
+  if (suppressNextCanvasClick) return;
+  const pt = getCanvasPoint(e.clientX, e.clientY);
+  const cx = pt.x;
+  const cy = pt.y;
+  // 點擊牧場上任何已購買的福利社佈景，直接選取並彈出該佈景的大小調整滑桿
+  const hitDecor = findDecorAtPoint(cx, cy);
+  if (hitDecor) {
+    setSelectedDecor(hitDecor.dec.id);
+    showToast(`${hitDecor.dec.icon} ${hitDecor.dec.name}（產幣 +${hitDecor.dec.bonusPct || 0}%）— 可直接拖曳移動或用下方滑桿調整大小！`);
+    return;
+  }
+
+  // 點擊牧場主人互動（開心跳躍並說出親切台詞，無單字發音）
+  for (let i = pastureOwners.length - 1; i >= 0; i--) {
+    const po = pastureOwners[i];
+    if (Math.hypot(cx - po.x, cy - po.y) <= 32) {
+      const ownerData = (gameState.ranchOwners || []).find(item => item.id === po.ownerId);
+      const oName = ownerData ? ownerData.name : "牧場主人";
+      const ownerQuotes = [
+        `我是 ${oName}！歡迎來逛牧場～`,
+        "今天也一起收集更多單字吧！✨",
+        "這個新髮型配這套衣服真好看 💇",
+        "大家都很喜歡這座牧場呢！🌿",
+        "去福利社幫我們挑新造型吧！"
+      ];
+      po.state = "jump";
+      po.jumpVel = -6.8;
+      po.bubbleText = ownerQuotes[Math.floor(Math.random() * ownerQuotes.length)];
+      po.bubbleTimer = 120;
+      return;
+    }
+  }
 
   for (let i = pastureAnimals.length - 1; i >= 0; i--) {
     const a = pastureAnimals[i];
@@ -3795,6 +5815,11 @@ canvas.addEventListener("click", (e) => {
       saveGameState();
       return;
     }
+  }
+
+  // 點擊空地時收起佈景大小調整列（非編輯模式）
+  if (!isDecorEditMode && selectedDecorId) {
+    closeDecorSizeBar();
   }
 });
 
@@ -3843,7 +5868,7 @@ setInterval(() => {
 }, 50000);
 
 /* ==========================================================================
-9. 頂部統計、圖鑑/穀倉 & 單隻動物專屬衣櫃詳情
+10. 金幣福利社（318 項商品 + 多位牧場主人/服飾/髮型 + 單隻動物專屬頭飾購買彈窗）
    ========================================================================== */
 function updateTopStats() {
   document.getElementById("coinCount").textContent = gameState.coins;
@@ -3904,7 +5929,7 @@ function renderDex() {
         <div class="dex-item unlocked" onclick="onDexItemClick('${entry.key.replace(/'/g, "\\'")}')">
           <span class="dex-badge">${entry.unit}</span>
           ${isGrazing ? `<span class="dex-grazing-tag">🏡 放牧</span>` : ""}
-          ${buildChibiAnimalSVG(entry.gene, 58)}
+          ${buildChibiAnimalSVG(entry.gene, 58, hatItem ? hatItem.icon : "")}
           <div class="dex-word">${entry.word} ${hatItem ? hatItem.icon : ""}</div>
           <div class="dex-kk">${entry.kk}</div>
           <div class="dex-zh">${entry.zh}</div>
@@ -3967,7 +5992,7 @@ function onDexItemClick(wordKey) {
   document.getElementById("detailTitle").textContent = `${entry.gene.species.name}｜${entry.unit}`;
   document.getElementById("detailBody").innerHTML = `
     <div class="detail-card">
-      ${buildChibiAnimalSVG(entry.gene, 88)}
+      ${buildChibiAnimalSVG(entry.gene, 88, activeHatObj ? activeHatObj.icon : "")}
       <div style="font-size:22px;font-weight:900;color:#0f172a;">${entry.word}</div>
       <div style="font-size:13px;color:#64748b;font-weight:700;">${entry.kk} ${entry.pos}</div>
       <div style="font-size:16px;font-weight:900;color:#b45309;">${entry.zh}</div>
@@ -4018,7 +6043,7 @@ function toggleGrazing(wordKey) {
 }
 
 /* ==========================================================================
-10. 金幣福利社（244 項商品 + 單隻動物專屬頭飾購買彈窗）
+10. 金幣福利社（298 項商品 + 牧場主人/服飾 + 單隻動物專屬頭飾購買彈窗）
    ========================================================================== */
 let shopCategory = "all";
 let shopPage = 1;
@@ -4041,6 +6066,10 @@ function setShopCategory(cat, btnEl) {
 function renderShop() {
   document.getElementById("shopCoinDisplay").textContent = gameState.coins;
   document.getElementById("shopBuffSummary").textContent = `目前產幣加成：+${getShopBonusPercent()}%`;
+  const resetThemeBtn = document.getElementById("btnResetTheme");
+  if (resetThemeBtn) {
+    resetThemeBtn.style.display = (gameState.activeTheme && gameState.activeTheme !== "default") ? "inline-block" : "none";
+  }
 
   const query = (document.getElementById("shopSearchInput")?.value || "").trim().toLowerCase();
   const list = SHOP_ITEMS.filter(item => {
@@ -4055,12 +6084,61 @@ function renderShop() {
   const pageItems = list.slice((shopPage - 1) * SHOP_PAGE_SIZE, shopPage * SHOP_PAGE_SIZE);
 
   const grid = document.getElementById("shopGrid");
+  const allOwners = gameState.ranchOwners || [];
   grid.innerHTML = pageItems.map(item => {
     const owned = gameState.ownedItems.includes(item.id);
+    const isEquippedTheme = item.cat === "theme" && gameState.activeTheme === item.themeId;
+    const genderOwnedCount = item.cat === "owner" ? allOwners.filter(o => o.gender === item.gender).length : 0;
+    const outfitWearers = item.cat === "outfit" ? allOwners.filter(o => o.equippedOutfit === item.id).length : 0;
+    const hairWearers = item.cat === "hair" ? allOwners.filter(o => o.equippedHair === item.id).length : 0;
     const hatOwnedCount = item.cat === "hat" ? getHatTotalPurchasedCount(item.hatType) : 0;
 
     let actionBtn = "";
-    if (item.cat === "gacha") {
+    if (item.cat === "owner") {
+      const canBuyMore = genderOwnedCount < MAX_OWNERS_PER_GENDER;
+      actionBtn = `
+        <div style="font-size:11px;font-weight:800;color:#0369a1;margin-bottom:4px;text-align:center;">
+          已擁有 ${genderOwnedCount} / ${MAX_OWNERS_PER_GENDER} 位
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${canBuyMore
+            ? `<button class="btn-primary" style="flex:1;font-size:12px;padding:7px 6px;" onclick="buyShopItem('${item.id}')">🧑‍🌾 購買第 ${genderOwnedCount + 1} 位 (${item.price} 🪙)</button>`
+            : `<button class="btn-secondary" style="flex:1;font-size:12px;padding:7px 6px;" disabled>✅ 已達上限 (10/10)</button>`
+          }
+          ${genderOwnedCount > 0 ? `<button class="btn-secondary" style="font-size:12px;padding:7px 8px;" onclick="openOwnerModal()">✏️ 管理</button>` : ""}
+        </div>
+      `;
+    } else if (item.cat === "outfit") {
+      if (owned) {
+        actionBtn = `
+          <div style="font-size:11px;font-weight:800;color:#15803d;margin-bottom:4px;text-align:center;">
+            ${outfitWearers > 0 ? `✨ 目前有 ${outfitWearers} 位主人穿著中` : "✅ 已收入共用衣櫃"}
+          </div>
+          <button class="btn-primary" style="width:100%;background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#14532d;" onclick="triggerEquipOwnerItem('outfit', '${item.id}')">👕 幫主人穿上</button>
+        `;
+      } else {
+        actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🛍️ 購買衣服 (${item.price} 🪙)</button>`;
+      }
+    } else if (item.cat === "hair") {
+      if (owned) {
+        actionBtn = `
+          <div style="font-size:11px;font-weight:800;color:#15803d;margin-bottom:4px;text-align:center;">
+            ${hairWearers > 0 ? `✨ 目前有 ${hairWearers} 位主人配戴中` : "✅ 已收入共用髮型庫"}
+          </div>
+          <button class="btn-primary" style="width:100%;background:linear-gradient(180deg,#a855f7,#7c3aed);border-color:#4c1d95;" onclick="triggerEquipOwnerItem('hair', '${item.id}')">💇 幫主人換髮型</button>
+        `;
+      } else {
+        actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">💇 購買髮型 (${item.price} 🪙)</button>`;
+      }
+    } else if (item.cat === "theme") {
+      if (isEquippedTheme) {
+        actionBtn = `<button class="btn-secondary" style="width:100%;background:#fef08a;border-color:#ca8a04;color:#713f12;" disabled>✨ 目前套用中</button>`;
+      } else if (owned) {
+        actionBtn = `<button class="btn-primary" style="width:100%;background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#14532d;" onclick="equipTheme('${item.themeId}')">🎨 套用此背景</button>`;
+      } else {
+        actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🎨 購買背景 (${item.price} 🪙)</button>`;
+      }
+    } else if (item.cat === "gacha") {
       actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🎰 轉扭蛋 (${item.price} 🪙)</button>`;
     } else if (item.cat === "hat") {
       actionBtn = `
@@ -4069,14 +6147,33 @@ function renderShop() {
         </div>
         <button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">👒 購買給 1 隻動物 (${item.price} 🪙)</button>
       `;
+    } else if (item.cat === "decor" && owned) {
+      const curScale = getDecorScale(item.id);
+      actionBtn = `
+        <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:#78350f;">
+            <span>✅ 已擁有｜📏 佈景大小</span>
+            <span id="shopScalePct_${item.id}">${Math.round(curScale * 100)}%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button class="btn-size-step" style="padding:1px 6px;font-size:11px;" onclick="stepShopDecorScale('${item.id}', -0.15)">➖</button>
+            <input type="range" class="decor-size-slider" id="shopScaleSlider_${item.id}" min="0.5" max="3" step="0.05" value="${curScale.toFixed(2)}" oninput="onShopDecorScaleInput('${item.id}', this.value)">
+            <button class="btn-size-step" style="padding:1px 6px;font-size:11px;" onclick="stepShopDecorScale('${item.id}', 0.15)">➕</button>
+          </div>
+        </div>
+      `;
     } else if (owned) {
       actionBtn = `<button class="btn-secondary" style="width:100%;" disabled>✅ 已擁有</button>`;
     } else {
       actionBtn = `<button class="btn-primary" style="width:100%;" onclick="buyShopItem('${item.id}')">🛒 兌換 (${item.price} 🪙)</button>`;
     }
 
+    const cardClass = (isEquippedTheme || outfitWearers > 0 || hairWearers > 0)
+      ? "equipped"
+      : (((item.cat !== "hat" && (owned || genderOwnedCount > 0)) || hatOwnedCount > 0) ? "owned" : "");
+
     return `
-      <div class="shop-card ${(item.cat !== 'hat' && owned) || hatOwnedCount > 0 ? "owned" : ""}">
+      <div class="shop-card ${cardClass}">
         <div>
           <div class="shop-icon">${item.icon}</div>
           <div style="font-size:14px;font-weight:900;color:#451a03;margin-top:6px;">${item.name}</div>
@@ -4093,6 +6190,196 @@ function renderShop() {
     <span style="font-size:12px;font-weight:800;">第 ${shopPage} / ${totalPages} 頁</span>
     <button class="btn-sub" ${shopPage >= totalPages ? "disabled" : ""} onclick="shopPage++;renderShop()">下一頁</button>
   ` : "";
+}
+
+function equipTheme(themeId) {
+  gameState.activeTheme = themeId || "default";
+  saveGameState();
+  renderShop();
+  const themeObj = SHOP_ITEMS.find(i => i.cat === "theme" && i.themeId === themeId);
+  showToast(themeObj ? `🎨 已切換牧場背景為「${themeObj.name}」！` : "☀️ 已恢復預設「陽光田園風」背景！");
+}
+
+let activeEditOwnerId = null;
+
+function applyItemToOwner(ownerId, kind, itemId, reopenModal = false) {
+  const owner = (gameState.ranchOwners || []).find(o => o.id === ownerId);
+  if (!owner) return;
+  const itemObj = SHOP_ITEMS.find(i => i.cat === kind && i.id === itemId);
+
+  if (kind === "outfit") {
+    owner.equippedOutfit = itemId || "default";
+  } else if (kind === "hair") {
+    owner.equippedHair = itemId || "default";
+  }
+  saveGameState();
+  renderShop();
+
+  const po = pastureOwners.find(p => p.ownerId === owner.id);
+  if (po) {
+    po.state = "jump";
+    po.jumpVel = -6;
+    po.bubbleText = itemObj ? `換上「${itemObj.name}」囉 ✨` : (kind === "hair" ? "換回預設髮型囉！" : "換回預設便服囉！");
+    po.bubbleTimer = 120;
+  }
+
+  if (reopenModal) {
+    openOwnerModal(owner.id);
+  }
+  const label = itemObj ? itemObj.name : (kind === "hair" ? "預設髮型" : "預設便服");
+  showToast(`✨ 已幫「${owner.name}」套用「${label}」！`);
+}
+
+function triggerEquipOwnerItem(kind, itemId) {
+  const owners = gameState.ranchOwners || [];
+  if (owners.length === 0) {
+    showToast("💡 請先在福利社「🧑‍🌾 牧場主人」購買至少 1 位主人，才能幫他們換造型喔！");
+    return;
+  }
+  if (owners.length === 1) {
+    applyItemToOwner(owners[0].id, kind, itemId, false);
+    return;
+  }
+  openOwnerEquipPicker(kind, itemId);
+}
+
+function openOwnerEquipPicker(kind, itemId) {
+  const owners = gameState.ranchOwners || [];
+  const itemObj = SHOP_ITEMS.find(i => i.cat === kind && i.id === itemId);
+  if (!itemObj || owners.length === 0) return;
+
+  document.getElementById("ownerModalTitle").textContent = `${itemObj.icon} 選擇要套用「${itemObj.name}」的主人`;
+  document.getElementById("ownerModalBody").innerHTML = `
+    <div style="font-size:12px;font-weight:800;color:#78350f;background:#fef3c7;padding:8px 12px;border-radius:12px;">
+      💡 共用衣櫃與髮型庫可讓多位主人同時穿戴！點擊下方任一位牧場主人即可立即套用：
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(145px, 1fr));gap:8px;max-height:52vh;overflow-y:auto;">
+      ${owners.map(o => {
+        const gIcon = o.gender === "female" ? "👩‍🌾" : "🧑‍🌾";
+        const isWearing = (kind === "outfit" ? o.equippedOutfit : o.equippedHair) === itemId;
+        const curOutfit = SHOP_ITEMS.find(i => i.cat === "outfit" && i.id === o.equippedOutfit);
+        const curHair = SHOP_ITEMS.find(i => i.cat === "hair" && i.id === o.equippedHair);
+        return `
+          <div style="background:#fff;border:2px solid ${isWearing ? "#eab308" : "#cbd5e1"};border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;align-items:center;">
+            <div style="font-size:26px;">${gIcon}</div>
+            <div style="font-size:13px;font-weight:900;color:#0f172a;">${o.name}</div>
+            <div style="font-size:10px;color:#64748b;">👕 ${curOutfit ? curOutfit.name : "預設便服"}</div>
+            <div style="font-size:10px;color:#64748b;">💇 ${curHair ? curHair.name : "預設髮型"}</div>
+            <button class="btn-primary" style="width:100%;font-size:11px;padding:5px 8px;margin-top:4px;" onclick="applyItemToOwner('${o.id}', '${kind}', '${itemId}', false);openOwnerEquipPicker('${kind}', '${itemId}')">
+              ${isWearing ? "✨ 已套用此造型" : "套用給他／她"}
+            </button>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <button class="btn-secondary" style="width:100%;" onclick="openOwnerModal()">⚙️ 進入主人完整管理（改名／全衣櫃）</button>
+  `;
+  document.getElementById("ownerModal").classList.add("open");
+}
+
+function openOwnerModal(targetOwnerId = null, isFirstPurchase = false) {
+  const owners = gameState.ranchOwners || [];
+  if (owners.length === 0) {
+    showToast("💡 目前還沒有牧場主人喔！先去福利社購買吧！");
+    return;
+  }
+
+  if (targetOwnerId && owners.some(o => o.id === targetOwnerId)) {
+    activeEditOwnerId = targetOwnerId;
+  } else if (!activeEditOwnerId || !owners.some(o => o.id === activeEditOwnerId)) {
+    activeEditOwnerId = owners[0].id;
+  }
+
+  const owner = owners.find(o => o.id === activeEditOwnerId) || owners[0];
+  const curOutfit = SHOP_ITEMS.find(i => i.cat === "outfit" && i.id === owner.equippedOutfit);
+  const curHair = SHOP_ITEMS.find(i => i.cat === "hair" && i.id === owner.equippedHair);
+  const ownedOutfits = SHOP_ITEMS.filter(i => i.cat === "outfit" && gameState.ownedItems.includes(i.id));
+  const ownedHairs = SHOP_ITEMS.filter(i => i.cat === "hair" && gameState.ownedItems.includes(i.id));
+
+  document.getElementById("ownerModalTitle").textContent = `🧑‍🌾 牧場主人管理（共 ${owners.length} 位）`;
+
+  const ownerTabsHtml = owners.length > 1 ? `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff7ed;padding:8px;border-radius:12px;border:1.5px solid #fed7aa;">
+      ${owners.map(o => `
+        <button class="pill-btn ${o.id === owner.id ? 'active' : ''}" onclick="openOwnerModal('${o.id}')">
+          ${o.gender === "female" ? "👩‍🌾" : "🧑‍🌾"} ${o.name}
+        </button>
+      `).join("")}
+    </div>
+  ` : "";
+
+  const hairWardrobeHtml = ownedHairs.length > 0 ? `
+    <div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:10px;text-align:left;">
+      <div style="font-size:12px;font-weight:900;color:#5b21b6;margin-bottom:6px;">
+        💇 髮型庫（目前：${curHair ? curHair.icon + " " + curHair.name : "預設髮型"}）
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow-y:auto;">
+        <button class="pill-btn ${owner.equippedHair === 'default' ? 'active' : ''}" onclick="applyItemToOwner('${owner.id}', 'hair', 'default', true)">預設髮型</button>
+        ${ownedHairs.map(h => `
+          <button class="pill-btn ${owner.equippedHair === h.id ? 'active' : ''}" onclick="applyItemToOwner('${owner.id}', 'hair', '${h.id}', true)">${h.icon} ${h.name}</button>
+        `).join("")}
+      </div>
+    </div>
+  ` : `<div style="font-size:12px;color:#6d28d9;">💡 快去福利社「💇 主人髮型」挑選 20 款特色髮型吧！</div>`;
+
+  const outfitWardrobeHtml = ownedOutfits.length > 0 ? `
+    <div style="background:#fefce8;border:1.5px solid #fde047;border-radius:12px;padding:10px;text-align:left;">
+      <div style="font-size:12px;font-weight:900;color:#854d0e;margin-bottom:6px;">
+        👕 衣櫃（目前：${curOutfit ? curOutfit.icon + " " + curOutfit.name : "預設便服"}）
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow-y:auto;">
+        <button class="pill-btn ${owner.equippedOutfit === 'default' ? 'active' : ''}" onclick="applyItemToOwner('${owner.id}', 'outfit', 'default', true)">預設便服</button>
+        ${ownedOutfits.map(o => `
+          <button class="pill-btn ${owner.equippedOutfit === o.id ? 'active' : ''}" onclick="applyItemToOwner('${owner.id}', 'outfit', '${o.id}', true)">${o.icon} ${o.name}</button>
+        `).join("")}
+      </div>
+    </div>
+  ` : `<div style="font-size:12px;color:#78350f;">💡 快去福利社「👕 主人服飾」挑選 30 款特色衣服吧！</div>`;
+
+  document.getElementById("ownerModalBody").innerHTML = `
+    <div style="font-size:13px;font-weight:800;color:#92400e;">
+      ${isFirstPurchase ? "🎉 歡迎新夥伴加入牧場！快幫這位牧場主人取個專屬名字吧：" : `正在編輯：${owner.gender === "female" ? "👩‍🌾 女孩型態" : "🧑‍🌾 男孩型態"}「${owner.name}」`}
+    </div>
+    ${ownerTabsHtml}
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="text" id="ownerNameInput" class="cloud-input" maxlength="12" value="${String(owner.name || "牧場主人").replace(/"/g, "&quot;")}" placeholder="輸入牧場主人名字（最多12字）..." onkeydown="if(event.key==='Enter')saveOwnerName()">
+      <button class="btn-primary" style="white-space:nowrap;" onclick="saveOwnerName()">💾 儲存名字</button>
+    </div>
+    ${hairWardrobeHtml}
+    ${outfitWardrobeHtml}
+  `;
+
+  document.getElementById("ownerModal").classList.add("open");
+  if (isFirstPurchase) {
+    setTimeout(() => {
+      const inp = document.getElementById("ownerNameInput");
+      if (inp) { inp.focus(); inp.select(); }
+    }, 60);
+  }
+}
+
+function saveOwnerName() {
+  const owner = (gameState.ranchOwners || []).find(o => o.id === activeEditOwnerId);
+  if (!owner) return;
+  const inp = document.getElementById("ownerNameInput");
+  const newName = (inp?.value || "").trim().slice(0, 12);
+  if (!newName) {
+    showToast("⚠️ 請輸入牧場主人的名字喔！");
+    if (inp) inp.focus();
+    return;
+  }
+  owner.name = newName;
+  saveGameState();
+  syncPastureOwners();
+  const po = pastureOwners.find(p => p.ownerId === owner.id);
+  if (po) {
+    po.state = "jump";
+    po.jumpVel = -6.5;
+    po.bubbleText = `大家好，我是 ${newName}！✨`;
+    po.bubbleTimer = 130;
+  }
+  openOwnerModal(owner.id);
+  showToast(`🌟 已將這位牧場主人命名為「${newName}」！`);
 }
 
 function openHatAssignModal(item) {
@@ -4119,7 +6406,7 @@ function openHatAssignModal(item) {
         const statusTag = curHatObj ? `目前戴：${curHatObj.icon}` : "目前：未戴頭飾";
         return `
           <div style="background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;">
-            ${buildChibiAnimalSVG(entry.gene, 52)}
+            ${buildChibiAnimalSVG(entry.gene, 52, curHatObj ? curHatObj.icon : "")}
             <div style="font-size:13px;font-weight:900;color:#0f172a;">${entry.word}</div>
             <div style="font-size:11px;font-weight:700;color:#b45309;">${entry.zh}</div>
             <div style="font-size:10px;color:#475569;">${statusTag}</div>
@@ -4193,48 +6480,102 @@ function unlockRandomWordsFromGacha(count, preferCat = null) {
 }
 
 function buyShopItem(itemId) {
-  const item = SHOP_ITEMS.find(i => i.id === itemId);
-  if (!item) return;
+  try {
+    const item = SHOP_ITEMS.find(i => i.id === itemId);
+    if (!item) {
+      showToast("⚠️ 找不到此商品資料，請重新開啟福利社！");
+      return;
+    }
 
-  if (item.cat === "hat") {
-    openHatAssignModal(item);
-    return;
-  }
+    if (item.cat === "hat") {
+      openHatAssignModal(item);
+      return;
+    }
 
-  if (gameState.coins < item.price) {
-    showToast(`⚠️ 金幣不足！需要 ${item.price} 🪙（目前持有 ${gameState.coins} 🪙）`);
-    return;
-  }
+    if (gameState.coins < item.price) {
+      showToast(`⚠️ 金幣不足！需要 ${item.price} 🪙（目前持有 ${gameState.coins} 🪙）`);
+      return;
+    }
 
-  gameState.coins -= item.price;
+    gameState.coins -= item.price;
 
-  if (item.cat === "gacha") {
-    if (item.id === "gacha_dino") unlockRandomWordsFromGacha(1, "dino");
-    else if (item.id === "gacha_myth") unlockRandomWordsFromGacha(1, "myth");
-    else if (item.id === "gacha_fest") unlockRandomWordsFromGacha(1, "festival");
-    else if (item.id === "gacha_twin") unlockRandomWordsFromGacha(2);
-    else if (item.id === "gacha_grand") { unlockRandomWordsFromGacha(3); gainXp(150); }
-    else if (item.id === "gacha_royal") { unlockRandomWordsFromGacha(1); gainXp(80); }
-    else if (item.id === "gacha_coin_bag") {
-      const win = 600 + Math.floor(Math.random() * 1801);
-      gameState.coins += win;
-      showToast(`💰 金幣福袋開出 +${win} 🪙！`);
-    } else if (item.id === "gacha_xp_book") {
-      gainXp(120);
-      showToast("📘 閱讀經驗百科，獲得 +120 XP！");
+    if (item.cat === "owner") {
+      if (!Array.isArray(gameState.ranchOwners)) gameState.ranchOwners = [];
+      const curCount = gameState.ranchOwners.filter(o => o.gender === item.gender).length;
+      if (curCount >= MAX_OWNERS_PER_GENDER) {
+        gameState.coins += item.price; // 退還金幣
+        showToast(`⚠️ 此性別牧場主人已達上限（${MAX_OWNERS_PER_GENDER} 位）！`);
+        return;
+      }
+      const newOwner = {
+        id: "own_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        gender: item.gender,
+        name: (item.gender === "female" ? "女孩主人" : "男孩主人") + (curCount + 1),
+        equippedOutfit: "default",
+        equippedHair: "default"
+      };
+      gameState.ranchOwners.push(newOwner);
+      syncPastureOwners();
+      saveGameState();
+      updateTopStats();
+      renderShop();
+      openOwnerModal(newOwner.id, true);
+      showToast(`🎉 成功購買第 ${curCount + 1} 位「${item.name}」！快幫他／她取名吧！`);
+      return;
+    } else if (item.cat === "outfit" || item.cat === "hair") {
+      if (!gameState.ownedItems.includes(item.id)) {
+        gameState.ownedItems.push(item.id);
+      }
+      saveGameState();
+      updateTopStats();
+      renderShop();
+      const owners = gameState.ranchOwners || [];
+      if (owners.length === 1) {
+        applyItemToOwner(owners[0].id, item.cat, item.id, false);
+      } else if (owners.length > 1) {
+        openOwnerEquipPicker(item.cat, item.id);
+        showToast(`🎉 已購買「${item.name}」！請點選要套用的牧場主人！`);
+      } else {
+        showToast(`🛍️ 已購買「${item.name}」並收入共用造型庫！購買牧場主人後即可穿戴！`);
+      }
+      return;
+    } else if (item.cat === "theme") {
+      if (!gameState.ownedItems.includes(item.id)) {
+        gameState.ownedItems.push(item.id);
+      }
+      gameState.activeTheme = item.themeId;
+      showToast(`🎨 成功購買並切換背景為「${item.name}」！`);
+    } else if (item.cat === "gacha") {
+      if (item.id === "gacha_dino") unlockRandomWordsFromGacha(1, "dino");
+      else if (item.id === "gacha_myth") unlockRandomWordsFromGacha(1, "myth");
+      else if (item.id === "gacha_fest") unlockRandomWordsFromGacha(1, "festival");
+      else if (item.id === "gacha_twin") unlockRandomWordsFromGacha(2);
+      else if (item.id === "gacha_grand") { unlockRandomWordsFromGacha(3); gainXp(150); }
+      else if (item.id === "gacha_royal") { unlockRandomWordsFromGacha(1); gainXp(80); }
+      else if (item.id === "gacha_coin_bag") {
+        const win = 600 + Math.floor(Math.random() * 1801);
+        gameState.coins += win;
+        showToast(`💰 金幣福袋開出 +${win.toLocaleString()} 🪙！`);
+      } else if (item.id === "gacha_xp_book") {
+        gainXp(120);
+        showToast("📘 閱讀經驗百科，獲得 +120 XP！");
+      } else {
+        unlockRandomWordsFromGacha(1);
+      }
     } else {
-      unlockRandomWordsFromGacha(1);
+      if (!gameState.ownedItems.includes(item.id)) {
+        gameState.ownedItems.push(item.id);
+      }
+      showToast(`🎉 成功兌換「${item.name}」！已立即套用到你的牧場！`);
     }
-  } else {
-    if (!gameState.ownedItems.includes(item.id)) {
-      gameState.ownedItems.push(item.id);
-    }
-    showToast(`🎉 成功兌換「${item.name}」！已立即套用到你的牧場！`);
-  }
 
-  saveGameState();
-  updateTopStats();
-  renderShop();
+    saveGameState();
+    updateTopStats();
+    renderShop();
+  } catch (err) {
+    console.error("buyShopItem error:", err);
+    showToast(`⚠️ 購買發生錯誤：${err.message}`);
+  }
 }
 
 /* ==========================================================================
@@ -4476,9 +6817,467 @@ function speakEnglish(text) {
 }
 
 /* ==========================================================================
+12.5 隱藏開發者／老師測試後台（連點左上角牛牛 Logo 5 下開啟）
+   ========================================================================== */
+let devTapCount = 0;
+let devTapTimer = null;
+let devResetConfirmArmed = false;
+
+function onBrandLogoTap() {
+  devTapCount++;
+  clearTimeout(devTapTimer);
+  if (devTapCount >= 5) {
+    devTapCount = 0;
+    devResetConfirmArmed = false;
+    const resetBtn = document.getElementById("btnDevResetAll");
+    if (resetBtn) resetBtn.textContent = "🗑️ 清空所有進度重來";
+    document.getElementById("devModal").classList.add("open");
+    return;
+  }
+  devTapTimer = setTimeout(() => {
+    devTapCount = 0;
+  }, 1500);
+}
+
+function devAddCoins(amount) {
+  gameState.coins += amount;
+  updateTopStats();
+  saveGameState();
+  showToast(`🛠️ 測試模式：已增加 +${amount.toLocaleString()} 🪙！`);
+}
+
+function devSetCoins(amount) {
+  gameState.coins = amount;
+  updateTopStats();
+  saveGameState();
+  showToast(`🛠️ 測試模式：金幣已重設為 ${amount} 🪙！`);
+}
+
+function devAddXp(amount) {
+  gainXp(amount);
+  showToast(`🛠️ 測試模式：已增加 +${amount} XP！`);
+}
+
+function devUnlockAllThemes() {
+  let added = 0;
+  SHOP_ITEMS.filter(i => i.cat === "theme").forEach(t => {
+    if (!gameState.ownedItems.includes(t.id)) {
+      gameState.ownedItems.push(t.id);
+      added++;
+    }
+  });
+  saveGameState();
+  updateTopStats();
+  showToast(added > 0 ? `🛠️ 已免費解鎖全部 ${added} 款背景風格！快去福利社切換看看！` : "🛠️ 你已經擁有全部背景風格囉！");
+}
+
+function devUnlockCurrentUnit() {
+  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
+  let added = 0;
+  unitWords.forEach(w => {
+    if (!gameState.unlockedWords.includes(w.key)) {
+      gameState.unlockedWords.push(w.key);
+      if (gameState.grazingWords.length < MAX_PASTURE_LIMIT) {
+        gameState.grazingWords.push(w.key);
+        addPastureAnimal(w);
+      }
+      added++;
+    }
+  });
+  const unlockedInUnit = unitWords.filter(w => gameState.unlockedWords.includes(w.key)).length;
+  const progEl = document.getElementById("unitProgressText");
+  if (progEl) progEl.textContent = `本單元進度：${unlockedInUnit}/${unitWords.length}`;
+  saveGameState();
+  updateTopStats();
+  showToast(added > 0 ? `🛠️ 已解鎖 ${currentUnit} 剩餘 ${added} 個單字動物！` : `🛠️ ${currentUnit} 已經全部解鎖完畢囉！`);
+}
+
+function devResetCooldown() {
+  lastCollectTime = 0;
+  showToast("🛠️ 已重置一鍵收幣冷卻，現在可以立刻點擊收幣！");
+}
+
+function devResetAllProgress() {
+  const btn = document.getElementById("btnDevResetAll");
+  if (!devResetConfirmArmed) {
+    devResetConfirmArmed = true;
+    if (btn) btn.textContent = "⚠️ 再點一次確認清空";
+    showToast("⚠️ 再次點擊按鈕即會清空所有金幣與動物進度！");
+    return;
+  }
+  devResetConfirmArmed = false;
+  localStorage.removeItem(STORAGE_KEY_STATE);
+  gameState = {
+    playerId: "wr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8),
+    playerName: "",
+    coins: 120,
+    level: 1,
+    xp: 0,
+    difficulty: "easy",
+    activeTheme: "default",
+    ranchOwners: [],
+    unlockedWords: [],
+    grazingWords: [],
+    ownedItems: [],
+    decorPositions: {},
+    equippedHat: "none",
+    animalHats: {},
+    animalHatWardrobe: {},
+    activeOrders: []
+  };
+  const starterCount = Math.min(4, wordDatabase.length);
+  for (let i = 0; i < starterCount; i++) {
+    gameState.unlockedWords.push(wordDatabase[i].key);
+    gameState.grazingWords.push(wordDatabase[i].key);
+  }
+  saveGameState();
+  rebuildPastureAnimals();
+  syncPastureOwners();
+  ensureActiveOrders();
+  updateDifficultyUI();
+  updateTopStats();
+  buildDeckForCurrentUnit();
+  closeModal("devModal");
+  showToast("🗑️ 已清空並還原為全新初始牧場！");
+}
+
+/* ==========================================================================
+12.6 好友／班級雲端排行榜（Google Apps Script 即時同步）
+   ========================================================================== */
+const GAS_LEADERBOARD_SCRIPT = `function getRankSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("排行榜");
+  if (!sheet) {
+    sheet = ss.insertSheet("排行榜");
+    sheet.appendRow(["playerId", "name", "words", "level", "xp", "coins", "theme", "updatedAt"]);
+  }
+  return sheet;
+}
+
+function readAllRows(sheet) {
+  var values = sheet.getDataRange().getValues();
+  var list = [];
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    if (!r[0] && !r[1]) continue;
+    list.push({
+      playerId: String(r[0] || ""),
+      name: String(r[1] || "無名農夫"),
+      words: Number(r[2] || 0),
+      level: Number(r[3] || 1),
+      xp: Number(r[4] || 0),
+      coins: Number(r[5] || 0),
+      theme: String(r[6] || "default"),
+      updatedAt: String(r[7] || "")
+    });
+  }
+  return list;
+}
+
+function upsertScore(data) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = getRankSheet();
+    var values = sheet.getDataRange().getValues();
+    var pid = String(data.playerId || "").slice(0, 40);
+    var name = String(data.name || "無名農夫").trim().slice(0, 16) || "無名農夫";
+    var words = Math.max(0, Number(data.words || 0));
+    var level = Math.max(1, Number(data.level || 1));
+    var xp = Math.max(0, Number(data.xp || 0));
+    var coins = Math.max(0, Number(data.coins || 0));
+    var theme = String(data.theme || "default").slice(0, 20);
+    var now = Utilities.formatDate(new Date(), "Asia/Taipei", "MM/dd HH:mm");
+
+    var rowIdx = -1;
+    for (var i = 1; i < values.length; i++) {
+      if (String(values[i][0]) === pid) {
+        rowIdx = i + 1;
+        break;
+      }
+    }
+    var rowData = [pid, name, words, level, xp, coins, theme, now];
+    if (rowIdx > 0) {
+      sheet.getRange(rowIdx, 1, 1, 8).setValues([rowData]);
+    } else {
+      sheet.appendRow(rowData);
+    }
+    return readAllRows(sheet);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  try {
+    var sheet = getRankSheet();
+    return jsonOut({ ok: true, list: readAllRows(sheet) });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err.message });
+  }
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents || "{}");
+    var list = upsertScore(body);
+    return jsonOut({ ok: true, list: list });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err.message });
+  }
+}`;
+
+let rankSortBy = "words";
+let leaderboardData = [];
+
+function getRankApiUrl() {
+  return (localStorage.getItem(STORAGE_KEY_RANK_URL) || DEFAULT_RANK_API_URL || "").trim();
+}
+
+function getThemeLabelShort(themeId) {
+  const found = SHOP_ITEMS.find(i => i.cat === "theme" && i.themeId === themeId);
+  return found ? `${found.icon} ${found.name}` : "☀️ 陽光田園風";
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+  } catch (e) {
+    console.warn("Copy failed:", e);
+  }
+  ta.remove();
+}
+
+function copyGasScript() {
+  copyTextFallback(GAS_LEADERBOARD_SCRIPT);
+  showToast("📋 已複製 Google Apps Script 程式碼！快貼到試算表擴充功能部署吧！");
+}
+
+function copyRankShareLink() {
+  const apiUrl = getRankApiUrl();
+  if (!apiUrl) {
+    showToast("⚠️ 請先儲存你的 Google Apps Script 網址 (.../exec)！");
+    return;
+  }
+  const baseUrl = window.location.href.split("?")[0];
+  const shareUrl = `${baseUrl}?rankApi=${encodeURIComponent(apiUrl)}`;
+  copyTextFallback(shareUrl);
+  showToast("🔗 已複製專屬排行榜遊戲連結！朋友點開即可自動連線一起排名！");
+}
+
+function openRankModal() {
+  const nickInput = document.getElementById("rankNicknameInput");
+  if (nickInput) nickInput.value = gameState.playerName || "";
+
+  const apiInput = document.getElementById("rankApiUrlInput");
+  if (apiInput) apiInput.value = getRankApiUrl();
+
+  const codeBox = document.getElementById("gasCodePreview");
+  if (codeBox) codeBox.value = GAS_LEADERBOARD_SCRIPT;
+
+  updateMyRankSummary();
+  document.getElementById("rankModal").classList.add("open");
+  fetchLeaderboard();
+}
+
+function updateMyRankSummary() {
+  const el = document.getElementById("rankMySummary");
+  if (!el) return;
+  el.textContent = `我的目前戰績：🐾 ${gameState.unlockedWords.length} 字｜⭐ Lv.${gameState.level}｜🪙 ${gameState.coins.toLocaleString()}｜${getThemeLabelShort(gameState.activeTheme)}`;
+}
+
+function saveRankApiUrl() {
+  const val = (document.getElementById("rankApiUrlInput")?.value || "").trim();
+  if (val && !val.startsWith("https://script.google.com/")) {
+    showToast("⚠️ 請確認貼上的是 Google Apps Script 產生的 https://script.google.com/.../exec 網址！");
+    return;
+  }
+  if (val) {
+    localStorage.setItem(STORAGE_KEY_RANK_URL, val);
+    showToast("✅ 已儲存排行榜雲端網址，正在載入最新排名...");
+  } else {
+    localStorage.removeItem(STORAGE_KEY_RANK_URL);
+    showToast("↩️ 已清除排行榜雲端網址");
+  }
+  fetchLeaderboard();
+}
+
+function setRankSort(sortKey, btnEl) {
+  rankSortBy = sortKey;
+  document.querySelectorAll("#rankSortTabs .pill-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderLeaderboard();
+}
+
+async function fetchLeaderboard() {
+  const apiUrl = getRankApiUrl();
+  const statusEl = document.getElementById("rankStatusLabel");
+  if (!apiUrl) {
+    leaderboardData = [{
+      playerId: gameState.playerId,
+      name: gameState.playerName || "我（尚未命名）",
+      words: gameState.unlockedWords.length,
+      level: gameState.level,
+      xp: gameState.xp,
+      coins: gameState.coins,
+      theme: gameState.activeTheme || "default",
+      updatedAt: "本機預覽"
+    }];
+    if (statusEl) statusEl.textContent = "目前為單機預覽（展開下方設定即可連線）";
+    renderLeaderboard();
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "⏳ 正在同步雲端排行榜...";
+  try {
+    const resp = await fetch(`${apiUrl}?t=${Date.now()}`, { cache: "no-store" });
+    const data = await resp.json();
+    if (data && data.ok && Array.isArray(data.list)) {
+      leaderboardData = data.list;
+      if (statusEl) statusEl.textContent = `✅ 雲端即時同步｜共 ${leaderboardData.length} 位牧場主`;
+      renderLeaderboard();
+    } else {
+      throw new Error(data?.error || "格式異常");
+    }
+  } catch (err) {
+    console.warn("Fetch leaderboard failed:", err);
+    if (statusEl) statusEl.textContent = "⚠️ 連線失敗（請確認部署權限已設為「所有人」）";
+    renderLeaderboard();
+  }
+}
+
+async function uploadMyScore() {
+  const nickInput = document.getElementById("rankNicknameInput");
+  const nickname = (nickInput?.value || "").trim();
+  if (!nickname) {
+    showToast("⚠️ 請先輸入你的牧場暱稱喔！");
+    if (nickInput) nickInput.focus();
+    return;
+  }
+
+  gameState.playerName = nickname.slice(0, 16);
+  saveGameState();
+  updateMyRankSummary();
+
+  const apiUrl = getRankApiUrl();
+  if (!apiUrl) {
+    showToast("💡 暱稱已儲存！請展開下方「⚙️ 老師／房主設定」貼上 Apps Script 網址即可上傳與朋友排名！");
+    fetchLeaderboard();
+    return;
+  }
+
+  const btn = document.getElementById("btnUploadScore");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ 上傳中..."; }
+
+  try {
+    const payload = {
+      playerId: gameState.playerId,
+      name: gameState.playerName,
+      words: gameState.unlockedWords.length,
+      level: gameState.level,
+      xp: gameState.xp,
+      coins: gameState.coins,
+      theme: gameState.activeTheme || "default"
+    };
+    // 使用 text/plain 避開 CORS 預檢 (preflight)，確保 Google Apps Script 穩定接收
+    const resp = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    if (data && data.ok && Array.isArray(data.list)) {
+      leaderboardData = data.list;
+      document.getElementById("rankStatusLabel").textContent = `✅ 剛上傳成功｜共 ${leaderboardData.length} 位牧場主`;
+      renderLeaderboard();
+      showToast(`🏆 戰績上傳成功！「${gameState.playerName}」已更新至雲端排行榜！`);
+    } else {
+      throw new Error(data?.error || "伺服器回傳失敗");
+    }
+  } catch (err) {
+    console.error("Upload score error:", err);
+    showToast("⚠️ 上傳失敗，請確認 Apps Script 網址正確且部署權限為「所有人」！");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "🚀 上傳我的戰績"; }
+  }
+}
+
+function renderLeaderboard() {
+  const container = document.getElementById("rankListContainer");
+  if (!container) return;
+
+  if (!leaderboardData || leaderboardData.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:24px;font-size:13px;font-weight:800;color:#78350f;background:#ffffff;border-radius:14px;border:2px dashed #cbd5e1;">目前還沒有人上傳戰績，快輸入暱稱搶下第 1 名吧！</div>`;
+    return;
+  }
+
+  const sorted = [...leaderboardData].sort((a, b) => {
+    if (rankSortBy === "level") {
+      return (b.level - a.level) || (b.xp - a.xp) || (b.words - a.words);
+    }
+    if (rankSortBy === "coins") {
+      return (b.coins - a.coins) || (b.words - a.words);
+    }
+    return (b.words - a.words) || (b.level - a.level) || (b.coins - a.coins);
+  });
+
+  container.innerHTML = sorted.slice(0, 50).map((row, idx) => {
+    const rank = idx + 1;
+    const isMe = row.playerId && row.playerId === gameState.playerId;
+    const medal = rank === 1 ? "🥇" : (rank === 2 ? "🥈" : (rank === 3 ? "🥉" : `#${rank}`));
+    const topClass = rank <= 3 ? `top${rank}` : "";
+    const safeName = String(row.name || "無名農夫").replace(/[<>&"]/g, "");
+    const mainMetric = rankSortBy === "level"
+      ? `⭐ Lv.${row.level}`
+      : (rankSortBy === "coins" ? `🪙 ${Number(row.coins || 0).toLocaleString()}` : `🐾 ${row.words} 字`);
+
+    return `
+      <div class="rank-row ${topClass} ${isMe ? "me" : ""}">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="rank-medal">${medal}</div>
+          <div style="min-width:0;">
+            <div style="font-size:14px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${safeName}</span>
+              ${isMe ? `<span style="font-size:10px;background:#7c3aed;color:#fff;padding:1px 6px;border-radius:999px;">我</span>` : ""}
+              <span style="font-size:10px;font-weight:800;color:#64748b;">${getThemeLabelShort(row.theme)}</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;margin-top:2px;">
+              🐾 ${row.words} 字 ・ ⭐ Lv.${row.level} ・ 🪙 ${Number(row.coins || 0).toLocaleString()} ・ 🕒 ${row.updatedAt || ""}
+            </div>
+          </div>
+        </div>
+        <div style="font-size:15px;font-weight:900;color:#6d28d9;white-space:nowrap;flex-shrink:0;">
+          ${mainMetric}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ==========================================================================
 13. 遊戲啟動入口
    ========================================================================== */
 window.addEventListener("DOMContentLoaded", () => {
+  // 若網址帶有 ?rankApi=... 參數，自動儲存並啟用朋友分享的雲端排行榜
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedRankApi = urlParams.get("rankApi");
+    if (sharedRankApi && sharedRankApi.startsWith("https://script.google.com/")) {
+      localStorage.setItem(STORAGE_KEY_RANK_URL, sharedRankApi);
+    }
+  } catch (e) {}
+
   loadGameState();
   resizeRanchCanvas();
   window.addEventListener("resize", resizeRanchCanvas);
@@ -4502,6 +7301,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   ensureActiveOrders();
+  syncPastureOwners();
   updateDifficultyUI();
   drawRanchFrame();
 
