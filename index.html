@@ -1534,7 +1534,7 @@
 /* ==========================================================================
 1. 全域常數、預設 Google 試算表 CSV 網址與核心資料結構
    ========================================================================== */
-const APP_VERSION = "2026.12.17.01";
+const APP_VERSION = "2026.12.17.02";
 const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1OzvqhNu5n-Z5dshg4qpqAO5fxH-hzPqbe3hNa8B57QMOcQv7U4wv8XMJDDsNXQ/pub?gid=1265567016&single=true&output=csv";
 const MAX_OWNERS_PER_GENDER = 10;
 const STORAGE_KEY_STATE = "word_ranch_cloud_state_v3";
@@ -2365,10 +2365,10 @@ function buildDatabaseFromRawList(rawList) {
     const posStr = String(item.pos || "").trim();
     const posStyle = getPosStyle(posStr, cleanWord);
     const hasPosMatch = posStyle !== POS_COLOR_MAP.other;
+    // 身體保留物種原本色彩，只有頭部套用詞性專屬顏色
     const coloredSpecies = {
       ...chosenSpecies,
-      body: hasPosMatch ? posStyle.animalBody : chosenSpecies.body,
-      belly: hasPosMatch ? posStyle.animalBelly : chosenSpecies.belly
+      headColor: hasPosMatch ? posStyle.animalBody : chosenSpecies.body
     };
 
     const parts = decomposeWordMorphemes(cleanWord);
@@ -3151,6 +3151,7 @@ function getAnimalVisualTraits(gene) {
   const spec = gene?.species || ANIMAL_SPECIES_POOL[0];
   const name = spec.name || "";
   const body = spec.body || "#fb923c";
+  const headColor = spec.headColor || body;
   const belly = spec.belly || "#fff7ed";
   let archetype = "mammal"; // bird, dino, marine, insect, giraffe, sheep, elephant, lion, mammal
   let subType = "generic";
@@ -3255,12 +3256,12 @@ function getAnimalVisualTraits(gene) {
   else if (name.includes("端午")) festHat = "zongzi";
   else if (name.includes("情人節") || name.includes("蝴蝶結")) festHat = "bow";
 
-  return { spec, archetype, subType, detail, body, belly, ear, tail, wing, snout, pattern, festHat };
+  return { spec, archetype, subType, detail, body, headColor, belly, ear, tail, wing, snout, pattern, festHat };
 }
 
 /* --- 圖鑑與福利社頭飾彈窗專用：多物種 Q 版動物 SVG 繪製引擎 --- */
 function buildChibiAnimalSVG(gene, size = 64, hatIcon = "") {
-  const { archetype, subType, detail, body, belly, ear, tail, snout, pattern, festHat } = getAnimalVisualTraits(gene);
+  const { archetype, subType, detail, body, headColor, belly, ear, tail, snout, pattern, festHat } = getAnimalVisualTraits(gene);
   let shapes = `<ellipse cx="40" cy="73" rx="18" ry="4.5" fill="rgba(69,26,3,0.18)"/>`;
   let hatY = 14;
 
@@ -3301,30 +3302,30 @@ function buildChibiAnimalSVG(gene, size = 64, hatIcon = "") {
     shapes += `<rect x="28" y="58" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="44" y="58" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<ellipse cx="40" cy="51" rx="17" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.3"/><ellipse cx="42" cy="53" rx="9" ry="7.5" fill="${belly}"/>`;
     if (subType === "tricera") {
-      shapes += `<circle cx="40" cy="30" r="16" fill="${body}" stroke="#451a03" stroke-width="2.2"/><polygon points="29,22 23,11 34,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/><polygon points="51,22 57,11 46,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/>`;
+      shapes += `<circle cx="40" cy="30" r="16" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><polygon points="29,22 23,11 34,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/><polygon points="51,22 57,11 46,18" fill="#fef08a" stroke="#451a03" stroke-width="2"/>`;
     } else if (subType === "dragon") {
       shapes += `<path d="M32,19 L27,9 M48,19 L53,9" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`;
     }
-    shapes += `<ellipse cx="42" cy="31" rx="15" ry="12" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += `<ellipse cx="42" cy="31" rx="15" ry="12" fill="${headColor}" stroke="#451a03" stroke-width="2.3"/>`;
     shapes += eyes(36, 30, 48, 30);
     shapes += `<path d="M37,36 Q42,39 47,36" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>`;
     hatY = 15;
   } else if (archetype === "marine") {
     if (subType === "jellyfish") {
       shapes += `<path d="M29,48 Q26,59 29,68 M36,48 Q39,59 36,68 M44,48 Q41,59 44,68 M51,48 Q54,59 51,68" fill="none" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>`;
-      shapes += `<path d="M21,48 A19,19 0 0,1 59,48 Z" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+      shapes += `<path d="M21,48 A19,19 0 0,1 59,48 Z" fill="${headColor}" stroke="#451a03" stroke-width="2.3"/>`;
       shapes += eyes(34, 41, 46, 41);
       hatY = 23;
     } else if (subType === "octopus") {
       shapes += `<path d="M26,52 Q20,62 18,68 M34,54 Q32,63 30,69 M46,54 Q48,63 50,69 M54,52 Q60,62 62,68" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/>`;
-      shapes += `<circle cx="40" cy="38" r="17" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+      shapes += `<circle cx="40" cy="38" r="17" fill="${headColor}" stroke="#451a03" stroke-width="2.3"/>`;
       shapes += eyes(34, 37, 46, 37);
       shapes += `<circle cx="40" cy="44" r="2.5" fill="none" stroke="#451a03" stroke-width="1.8"/>`;
       hatY = 17;
     } else if (subType === "turtle") {
       shapes += `<ellipse cx="30" cy="60" rx="6" ry="4" fill="${body}" stroke="#451a03" stroke-width="2"/><ellipse cx="50" cy="60" rx="6" ry="4" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
       shapes += `<path d="M19,58 A21,21 0 0,1 61,58 Z" fill="#15803d" stroke="#451a03" stroke-width="2.3"/><path d="M25,50 L55,50 M40,37 L40,58" stroke="#bbf7d0" stroke-width="1.8"/>`;
-      shapes += `<circle cx="62" cy="50" r="8.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<circle cx="62" cy="50" r="8.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
       shapes += eyes(65, 48, null, null);
       hatY = 30;
     } else {
@@ -3357,54 +3358,54 @@ function buildChibiAnimalSVG(gene, size = 64, hatIcon = "") {
     shapes += `<ellipse cx="38" cy="52" rx="14" ry="9" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="40" y="23" width="9" height="28" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<circle cx="34" cy="51" r="3" fill="#92400e"/><circle cx="44" cy="36" r="2.5" fill="#92400e"/>`;
     shapes += `<line x1="42" y1="16" x2="40" y2="9" stroke="#92400e" stroke-width="2.5"/><circle cx="40" cy="9" r="2.5" fill="#78350f"/><line x1="48" y1="16" x2="50" y2="9" stroke="#92400e" stroke-width="2.5"/><circle cx="50" cy="9" r="2.5" fill="#78350f"/>`;
-    shapes += `<ellipse cx="46" cy="21" rx="10" ry="7.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<ellipse cx="46" cy="21" rx="10" ry="7.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += eyes(49, 20, null, null);
     hatY = 6;
   } else if (archetype === "sheep") {
     shapes += `<rect x="31" y="57" width="5.5" height="13" fill="#78350f"/><rect x="43" y="57" width="5.5" height="13" fill="#78350f"/>`;
     shapes += `<circle cx="29" cy="46" r="10" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="51" cy="46" r="10" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="40" cy="38" r="11" fill="${body}" stroke="#451a03" stroke-width="2"/><circle cx="40" cy="52" r="11" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
-    shapes += `<ellipse cx="40" cy="36" rx="10" ry="8.5" fill="#fde68a" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<ellipse cx="40" cy="36" rx="10" ry="8.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += eyes(36, 35, 44, 35);
     hatY = 21;
   } else if (archetype === "elephant") {
     shapes += `<rect x="28" y="56" width="8" height="14" rx="3" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="44" y="56" width="8" height="14" rx="3" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<ellipse cx="40" cy="49" rx="17" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
-    shapes += `<ellipse cx="20" cy="31" rx="10" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.2"/><ellipse cx="60" cy="31" rx="10" ry="13" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
-    shapes += `<circle cx="40" cy="31" r="14" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += `<ellipse cx="20" cy="31" rx="10" ry="13" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><ellipse cx="60" cy="31" rx="10" ry="13" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="40" cy="31" r="14" fill="${headColor}" stroke="#451a03" stroke-width="2.3"/>`;
     shapes += eyes(34, 29, 46, 29);
-    shapes += `<path d="M37,33 Q40,47 49,44 Q51,41 47,39 Q43,40 42,33 Z" fill="${body}" stroke="#451a03" stroke-width="2"/>`;
+    shapes += `<path d="M37,33 Q40,47 49,44 Q51,41 47,39 Q43,40 42,33 Z" fill="${headColor}" stroke="#451a03" stroke-width="2"/>`;
     hatY = 14;
   } else if (archetype === "lion") {
     shapes += `<rect x="29" y="57" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="43" y="57" width="8" height="13" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<rect x="26" y="42" width="28" height="20" rx="10" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<circle cx="40" cy="30" r="19" fill="#b45309" stroke="#451a03" stroke-width="2.2"/>`;
-    shapes += `<circle cx="40" cy="30" r="13.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+    shapes += `<circle cx="40" cy="30" r="13.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += eyes(35, 29, 45, 29);
     shapes += `<polygon points="38,33 42,33 40,36" fill="#78350f"/>`;
     hatY = 9;
   } else {
     // 特色哺乳類與幻獸
     if (ear === "bunny") {
-      shapes += `<rect x="28" y="4" width="7" height="19" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="45" y="4" width="7" height="19" rx="3.5" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<rect x="28" y="4" width="7" height="19" rx="3.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><rect x="45" y="4" width="7" height="19" rx="3.5" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
       hatY = 8;
     } else if (ear === "antlers") {
       shapes += `<path d="M31,18 L25,6 M28,11 L21,9 M49,18 L55,6 M52,11 L59,9" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round"/>`;
     } else if (ear === "pointy" || ear === "unicorn") {
-      shapes += `<polygon points="24,25 28,9 36,21" fill="${body}" stroke="#451a03" stroke-width="2.2"/><polygon points="56,25 52,9 44,21" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<polygon points="24,25 28,9 36,21" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><polygon points="56,25 52,9 44,21" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
       if (ear === "unicorn") shapes += `<polygon points="37,18 40,4 43,18" fill="#facc15" stroke="#451a03" stroke-width="2"/>`;
     } else if (ear === "panda") {
       shapes += `<circle cx="25" cy="17" r="6.5" fill="#1e293b" stroke="#451a03" stroke-width="2.2"/><circle cx="55" cy="17" r="6.5" fill="#1e293b" stroke="#451a03" stroke-width="2.2"/>`;
     } else if (ear === "koala") {
-      shapes += `<circle cx="22" cy="21" r="8" fill="${body}" stroke="#451a03" stroke-width="2.2"/><circle cx="58" cy="21" r="8" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<circle cx="22" cy="21" r="8" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><circle cx="58" cy="21" r="8" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
     } else if (ear === "cow") {
       shapes += `<polygon points="29,17 27,10 33,15" fill="#fef08a" stroke="#451a03" stroke-width="1.8"/><polygon points="51,17 53,10 47,15" fill="#fef08a" stroke="#451a03" stroke-width="1.8"/>`;
     } else {
-      shapes += `<circle cx="26" cy="18" r="6" fill="${body}" stroke="#451a03" stroke-width="2.2"/><circle cx="54" cy="18" r="6" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
+      shapes += `<circle cx="26" cy="18" r="6" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/><circle cx="54" cy="18" r="6" fill="${headColor}" stroke="#451a03" stroke-width="2.2"/>`;
     }
     shapes += `<rect x="29" y="59" width="8" height="12" rx="4" fill="${body}" stroke="#451a03" stroke-width="2.2"/><rect x="43" y="59" width="8" height="12" rx="4" fill="${body}" stroke="#451a03" stroke-width="2.2"/>`;
     shapes += `<rect x="24" y="41" width="32" height="23" rx="11" fill="${body}" stroke="#451a03" stroke-width="2.3"/><ellipse cx="40" cy="53" rx="10" ry="7.5" fill="${belly}"/>`;
     if (pattern === "panda") shapes += `<rect x="24" y="42" width="32" height="7" rx="3" fill="#1e293b"/>`;
-    shapes += `<ellipse cx="40" cy="30" rx="17" ry="14" fill="${body}" stroke="#451a03" stroke-width="2.3"/>`;
+    shapes += `<ellipse cx="40" cy="30" rx="17" ry="14" fill="${headColor}" stroke="#451a03" stroke-width="2.3"/>`;
     if (pattern === "panda") {
       shapes += `<ellipse cx="33" cy="29" rx="4.5" ry="3.8" fill="#1e293b"/><ellipse cx="47" cy="29" rx="4.5" ry="3.8" fill="#1e293b"/>`;
     }
@@ -3432,7 +3433,7 @@ function buildChibiAnimalSVG(gene, size = 64, hatIcon = "") {
 }
 /* --- 牧場 Canvas 多物種專屬繪製引擎（完整呈現各物種花紋、角、尾、翅與節慶特徵） --- */
 function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
-  const { archetype, subType, detail, body, belly, ear, tail, snout, pattern, festHat } = traits;
+  const { archetype, subType, detail, body, headColor, belly, ear, tail, snout, pattern, festHat } = traits;
   let hatAnchorY = -24;
 
   ctx.strokeStyle = "#451a03";
@@ -3522,7 +3523,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.strokeStyle = body; ctx.lineWidth = 7;
       ctx.beginPath(); ctx.moveTo(7, 0); ctx.quadraticCurveTo(13, -12, 8, -22); ctx.stroke();
       ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(8, -23, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
       // 鳥喙（紅鶴彎喙 / 天鵝橘喙）
@@ -3541,6 +3542,9 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       // 腹部羽色（企鵝白色燕尾腹 / 貓頭鷹羽毛紋）
       ctx.fillStyle = belly;
       ctx.beginPath(); ctx.ellipse(3, 3, 9.5, 11, 0, 0, Math.PI * 2); ctx.fill();
+      // 圓滾鳥類頭部區域套用詞性色
+      ctx.fillStyle = headColor;
+      ctx.beginPath(); ctx.arc(2, -7, 9.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
       if (subType === "penguin") {
         ctx.fillStyle = "#ffffff";
         ctx.beginPath(); ctx.ellipse(5, -6, 6.5, 5.5, 0, 0, Math.PI * 2); ctx.fill();
@@ -3615,11 +3619,11 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
         ctx.beginPath(); ctx.moveTo(s - 2, -2); ctx.lineTo(s, -7); ctx.lineTo(s + 2, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       // 長嘴鱷魚頭 + 可愛小牙
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.roundRect(8, -4, 18, 10, 4); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#ffffff";
       ctx.beginPath(); ctx.moveTo(16, 6); ctx.lineTo(18, 9); ctx.lineTo(20, 6); ctx.moveTo(21, 6); ctx.lineTo(23, 9); ctx.lineTo(25, 6); ctx.fill();
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(13, -5, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       drawCuteEyes(14, -5, null, null);
       hatAnchorY = -14;
@@ -3673,7 +3677,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
         ctx.strokeStyle = body; ctx.lineWidth = 9;
         ctx.beginPath(); ctx.moveTo(8, -2); ctx.quadraticCurveTo(13, -16, 10, -28); ctx.stroke();
         ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-        ctx.fillStyle = body;
+        ctx.fillStyle = headColor;
         ctx.beginPath(); ctx.ellipse(13, -29, 9.5, 6.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         drawCuteEyes(16, -30, null, null);
         drawBlush(15, -26, null, null);
@@ -3681,7 +3685,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       } else {
         if (subType === "tricera") {
           // 三角龍大頭盾 + 雙眉角 + 鼻角
-          ctx.fillStyle = body;
+          ctx.fillStyle = headColor;
           ctx.beginPath(); ctx.arc(7, -11, 13.5, Math.PI * 0.45, Math.PI * 1.6); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#fef08a";
           ctx.beginPath(); ctx.moveTo(13, -17); ctx.lineTo(24, -23); ctx.lineTo(17, -13); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -3701,7 +3705,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
           ctx.beginPath(); ctx.moveTo(20, -9); ctx.quadraticCurveTo(28, -13, 27, -5); ctx.stroke();
           ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
         }
-        ctx.fillStyle = body;
+        ctx.fillStyle = headColor;
         ctx.beginPath(); ctx.ellipse(11, -11, 12, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         drawCuteEyes(14, -13, null, null);
         drawBlush(12, -8, null, null);
@@ -3726,7 +3730,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
         ctx.stroke();
       }
       ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(0, 4 + floatY, 15, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "rgba(255,255,255,0.45)";
       ctx.beginPath(); ctx.ellipse(-5, -4 + floatY, 4, 2, -0.4, 0, Math.PI * 2); ctx.fill();
@@ -3742,7 +3746,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
         ctx.stroke();
       }
       ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(0, -3, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       drawCuteEyes(-4.5, -3, 4.5, -3);
       drawBlush(-8, 1, 8, 1);
@@ -3767,7 +3771,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.moveTo(6, -2); ctx.lineTo(6, 10);
       ctx.stroke();
       ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(16, 4, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       drawCuteEyes(19, 2, null, null);
       drawBlush(17, 6, null, null);
@@ -3782,6 +3786,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.ellipse(0, 2 + floatY, 8.5, 11, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(3, -11 + floatY, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.roundRect(9, -12 + floatY, 8, 4, 2); ctx.fill(); ctx.stroke();
       drawCuteEyes(5, -12 + floatY, null, null);
@@ -3903,7 +3908,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
     ctx.fillStyle = "#78350f";
     ctx.beginPath(); ctx.arc(4, -36, 2.2, 0, Math.PI * 2); ctx.arc(13, -36, 2.2, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#451a03"; ctx.lineWidth = 2;
-    ctx.fillStyle = body;
+    ctx.fillStyle = headColor;
     ctx.beginPath(); ctx.ellipse(9, -25, 8.8, 6.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     drawCuteEyes(12, -26, null, null);
     drawBlush(11, -22, null, null);
@@ -3932,14 +3937,14 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.ellipse(6, -27, 2.8, 6.5, -0.15, 0, Math.PI * 2);
       ctx.ellipse(12, -27, 2.8, 6.5, 0.15, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#fef3c7";
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.ellipse(10, -21, 7.5, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       drawCuteEyes(13, -22, null, null);
       drawBlush(11, -18, null, null);
       hatAnchorY = -34;
     } else {
       // 綿羊垂耳 + 頭頂捲毛
-      ctx.fillStyle = "#fde68a";
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.ellipse(3, -3, 5, 3, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(10, -4, 8, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = body;
@@ -3962,6 +3967,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
     ctx.restore();
 
     ctx.beginPath(); ctx.ellipse(-1, 2, 15, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = headColor;
     ctx.beginPath(); ctx.arc(9, -9, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     // 大扇耳
     ctx.beginPath(); ctx.ellipse(-1, -8, 9, 12, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -3977,7 +3983,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
     }
     ctx.closePath(); ctx.fill(); ctx.stroke();
     // 長象鼻
-    ctx.fillStyle = body;
+    ctx.fillStyle = headColor;
     ctx.beginPath();
     ctx.moveTo(17, -9); ctx.quadraticCurveTo(26, -7, 23, 5); ctx.lineTo(19, 4); ctx.quadraticCurveTo(21, -4, 15, -5);
     ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -4011,7 +4017,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
     }
     ctx.beginPath(); ctx.arc(5, -12, 13, 0, Math.PI * 2); ctx.fill();
     // 臉與五官
-    ctx.fillStyle = body;
+    ctx.fillStyle = headColor;
     ctx.beginPath(); ctx.arc(5, -12, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     drawCuteEyes(2, -13, 10, -13);
     drawBlush(-1, -10, 12, -10);
@@ -4125,7 +4131,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
     // (D) 耳朵與頭角
     const headY = -12;
     if (ear === "bunny") {
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.roundRect(-6, headY - 23, 5.5, 17, 3); ctx.roundRect(2, headY - 23, 5.5, 17, 3); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#fbcfe8";
       ctx.beginPath(); ctx.roundRect(-4.5, headY - 20, 2.5, 11, 1.2); ctx.roundRect(3.5, headY - 20, 2.5, 11, 1.2); ctx.fill();
@@ -4156,7 +4162,7 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.ellipse(11, headY - 1, 4.2, 9.5, -0.22, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
     } else if (ear === "pointy" || ear === "unicorn") {
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath();
       ctx.moveTo(-10, headY - 4); ctx.lineTo(-7, headY - 18); ctx.lineTo(-1, headY - 7);
       ctx.moveTo(1, headY - 7); ctx.lineTo(7, headY - 18); ctx.lineTo(10, headY - 4);
@@ -4170,17 +4176,17 @@ function drawAnimalOnPastureCanvas(ctx, a, traits, legSwing, armSwing) {
       ctx.fillStyle = "#1e293b";
       ctx.beginPath(); ctx.arc(-9, headY - 9, 5.2, 0, Math.PI * 2); ctx.arc(9, headY - 9, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (ear === "koala") {
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(-13, headY - 6, 7, 0, Math.PI * 2); ctx.arc(13, headY - 6, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#ffffff";
       ctx.beginPath(); ctx.arc(-13, headY - 6, 3.6, 0, Math.PI * 2); ctx.arc(13, headY - 6, 3.6, 0, Math.PI * 2); ctx.fill();
     } else {
-      ctx.fillStyle = body;
+      ctx.fillStyle = headColor;
       ctx.beginPath(); ctx.arc(-9, headY - 8, 4.8, 0, Math.PI * 2); ctx.arc(9, headY - 8, 4.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
     // (E) 頭部與臉部斑紋
-    ctx.fillStyle = body;
+    ctx.fillStyle = headColor;
     ctx.beginPath(); ctx.ellipse(0, headY, 14.5, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     if (pattern === "panda") {
