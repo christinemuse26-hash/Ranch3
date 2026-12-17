@@ -1939,40 +1939,143 @@ const SHOP_ITEMS = (() => {
 /* ==========================================================================
 5. 智慧詞綴 / 字根自動拆解引擎（支援內建與任意 Google 試算表單字）
    ========================================================================== */
+const EXACT_MORPHEME_MAP = {
+  // Unit 1 ~ 3 常見核心單字精準拆解
+  adventure: [{ type: "prefix", text: "ad-", gloss: "朝向" }, { type: "root", text: "vent", gloss: "來" }, { type: "suffix", text: "-ure", gloss: "名詞(狀態)" }],
+  celebrate: [{ type: "root", text: "celebr", gloss: "慶祝/榮譽" }, { type: "suffix", text: "-ate", gloss: "動詞(使...)" }],
+  comfortable: [{ type: "root", text: "comfort", gloss: "舒適/安慰" }, { type: "suffix", text: "-able", gloss: "可...的" }],
+  communicate: [{ type: "prefix", text: "com-", gloss: "共同" }, { type: "root", text: "munic", gloss: "交流/分享" }, { type: "suffix", text: "-ate", gloss: "動詞(使...)" }],
+  confident: [{ type: "prefix", text: "con-", gloss: "完全/共同" }, { type: "root", text: "fid", gloss: "相信" }, { type: "suffix", text: "-ent", gloss: "形容詞(...的)" }],
+  construction: [{ type: "prefix", text: "con-", gloss: "共同" }, { type: "root", text: "struct", gloss: "建造" }, { type: "suffix", text: "-ion", gloss: "名詞(行為)" }],
+  creative: [{ type: "root", text: "creat", gloss: "創造" }, { type: "suffix", text: "-ive", gloss: "形容詞(...的)" }],
+  curious: [{ type: "root", text: "curi", gloss: "關心/好奇" }, { type: "suffix", text: "-ous", gloss: "充滿...的" }],
+  decision: [{ type: "root", text: "decis", gloss: "決定" }, { type: "suffix", text: "-ion", gloss: "名詞(結果)" }],
+  decoration: [{ type: "root", text: "decor", gloss: "裝飾" }, { type: "suffix", text: "-ation", gloss: "名詞(行為/結果)" }],
+  deliver: [{ type: "prefix", text: "de-", gloss: "向下/去除" }, { type: "root", text: "liver", gloss: "釋放/遞送" }],
+  describe: [{ type: "prefix", text: "de-", gloss: "向下" }, { type: "root", text: "scribe", gloss: "寫/描繪" }],
+  discover: [{ type: "prefix", text: "dis-", gloss: "去除/打開" }, { type: "root", text: "cover", gloss: "覆蓋" }],
+  education: [{ type: "root", text: "educat", gloss: "教育/引導" }, { type: "suffix", text: "-ion", gloss: "名詞(行為)" }],
+  encourage: [{ type: "prefix", text: "en-", gloss: "使成為" }, { type: "root", text: "courage", gloss: "勇氣" }],
+  environment: [{ type: "root", text: "environ", gloss: "環繞" }, { type: "suffix", text: "-ment", gloss: "名詞(結果)" }],
+  experience: [{ type: "prefix", text: "ex-", gloss: "向外" }, { type: "root", text: "peri", gloss: "嘗試" }, { type: "suffix", text: "-ence", gloss: "名詞(狀態)" }],
+  explore: [{ type: "prefix", text: "ex-", gloss: "向外" }, { type: "root", text: "plore", gloss: "探索/呼喊" }],
+  festival: [{ type: "root", text: "festiv", gloss: "節日" }, { type: "suffix", text: "-al", gloss: "名詞/形容詞" }],
+  friendly: [{ type: "root", text: "friend", gloss: "朋友" }, { type: "suffix", text: "-ly", gloss: "形容詞/副詞" }],
+  grateful: [{ type: "root", text: "grate", gloss: "感謝" }, { type: "suffix", text: "-ful", gloss: "充滿...的" }],
+  imagination: [{ type: "root", text: "imagin", gloss: "想像" }, { type: "suffix", text: "-ation", gloss: "名詞(能力/行為)" }],
+  important: [{ type: "prefix", text: "im-", gloss: "向內" }, { type: "root", text: "port", gloss: "攜帶/重要性" }, { type: "suffix", text: "-ant", gloss: "形容詞(...的)" }],
+  improve: [{ type: "prefix", text: "im-", gloss: "使..." }, { type: "root", text: "prove", gloss: "變好/證明" }],
+  international: [{ type: "prefix", text: "inter-", gloss: "之間/互相" }, { type: "root", text: "nation", gloss: "國家" }, { type: "suffix", text: "-al", gloss: "形容詞(...的)" }],
+  invisible: [{ type: "prefix", text: "in-", gloss: "不/無" }, { type: "root", text: "vis", gloss: "看" }, { type: "suffix", text: "-ible", gloss: "可...的" }],
+  knowledge: [{ type: "root", text: "know", gloss: "知道" }, { type: "suffix", text: "-ledge", gloss: "名詞(狀態)" }],
+  laughter: [{ type: "root", text: "laugh", gloss: "笑" }, { type: "suffix", text: "-ter", gloss: "名詞(動作)" }],
+  leadership: [{ type: "root", text: "leader", gloss: "領導者" }, { type: "suffix", text: "-ship", gloss: "名詞(關係/能力)" }],
+  microscope: [{ type: "prefix", text: "micro-", gloss: "微小的" }, { type: "root", text: "scope", gloss: "看/儀器" }],
+  mysterious: [{ type: "root", text: "mysteri", gloss: "神秘" }, { type: "suffix", text: "-ous", gloss: "充滿...的" }],
+  observe: [{ type: "prefix", text: "ob-", gloss: "朝向" }, { type: "root", text: "serve", gloss: "看守/保持" }],
+  organize: [{ type: "root", text: "organ", gloss: "器官/組織" }, { type: "suffix", text: "-ize", gloss: "動詞(使...化)" }],
+  partnership: [{ type: "root", text: "partner", gloss: "夥伴" }, { type: "suffix", text: "-ship", gloss: "名詞(關係)" }],
+  peaceful: [{ type: "root", text: "peace", gloss: "和平" }, { type: "suffix", text: "-ful", gloss: "充滿...的" }],
+  portable: [{ type: "root", text: "port", gloss: "攜帶/搬運" }, { type: "suffix", text: "-able", gloss: "可...的" }],
+  positive: [{ type: "root", text: "posit", gloss: "放置/肯定" }, { type: "suffix", text: "-ive", gloss: "形容詞(...的)" }],
+  powerful: [{ type: "root", text: "power", gloss: "力量" }, { type: "suffix", text: "-ful", gloss: "充滿...的" }],
+  prepare: [{ type: "prefix", text: "pre-", gloss: "預先" }, { type: "root", text: "pare", gloss: "準備" }],
+  preview: [{ type: "prefix", text: "pre-", gloss: "預先" }, { type: "root", text: "view", gloss: "觀看" }],
+  producer: [{ type: "prefix", text: "pro-", gloss: "向前" }, { type: "root", text: "duc", gloss: "引導/產生" }, { type: "suffix", text: "-er", gloss: "人/者" }],
+  protect: [{ type: "prefix", text: "pro-", gloss: "在前" }, { type: "root", text: "tect", gloss: "覆蓋/保護" }],
+  provide: [{ type: "prefix", text: "pro-", gloss: "提前" }, { type: "root", text: "vide", gloss: "看見" }],
+  reaction: [{ type: "prefix", text: "re-", gloss: "向回/再次" }, { type: "root", text: "act", gloss: "行動" }, { type: "suffix", text: "-ion", gloss: "名詞(結果)" }],
+  realize: [{ type: "root", text: "real", gloss: "真實的" }, { type: "suffix", text: "-ize", gloss: "動詞(使...化)" }],
+  recycle: [{ type: "prefix", text: "re-", gloss: "再次" }, { type: "root", text: "cycle", gloss: "循環" }],
+  remember: [{ type: "prefix", text: "re-", gloss: "再次" }, { type: "root", text: "member", gloss: "記起/成員" }],
+  respect: [{ type: "prefix", text: "re-", gloss: "再一次" }, { type: "root", text: "spect", gloss: "看/注視" }],
+  responsible: [{ type: "root", text: "respons", gloss: "回應/負責" }, { type: "suffix", text: "-ible", gloss: "可...的" }],
+  review: [{ type: "prefix", text: "re-", gloss: "再次" }, { type: "root", text: "view", gloss: "觀看" }],
+  solution: [{ type: "root", text: "solut", gloss: "解開" }, { type: "suffix", text: "-ion", gloss: "名詞(方法/結果)" }],
+  strength: [{ type: "root", text: "streng", gloss: "強壯" }, { type: "suffix", text: "-th", gloss: "名詞(性質)" }],
+  succeed: [{ type: "prefix", text: "suc-", gloss: "在...下" }, { type: "root", text: "ceed", gloss: "走/進行" }],
+  support: [{ type: "prefix", text: "sup-", gloss: "在...下" }, { type: "root", text: "port", gloss: "攜帶/支撐" }],
+  surprise: [{ type: "prefix", text: "sur-", gloss: "向上/超過" }, { type: "root", text: "prise", gloss: "抓住/驚訝" }],
+  survival: [{ type: "prefix", text: "sur-", gloss: "超越/活過" }, { type: "root", text: "viv", gloss: "活著" }, { type: "suffix", text: "-al", gloss: "名詞(狀態)" }],
+  telephone: [{ type: "prefix", text: "tele-", gloss: "遠距離" }, { type: "root", text: "phone", gloss: "聲音" }],
+  telescope: [{ type: "prefix", text: "tele-", gloss: "遠距離" }, { type: "root", text: "scope", gloss: "看/儀器" }],
+  television: [{ type: "prefix", text: "tele-", gloss: "遠距離" }, { type: "root", text: "vis", gloss: "看" }, { type: "suffix", text: "-ion", gloss: "名詞(事物)" }],
+  thankful: [{ type: "root", text: "thank", gloss: "感謝" }, { type: "suffix", text: "-ful", gloss: "充滿...的" }],
+  tradition: [{ type: "root", text: "tradit", gloss: "傳遞/傳統" }, { type: "suffix", text: "-ion", gloss: "名詞(行為/制度)" }],
+  transport: [{ type: "prefix", text: "trans-", gloss: "橫越/轉移" }, { type: "root", text: "port", gloss: "攜帶/運送" }],
+  unhappy: [{ type: "prefix", text: "un-", gloss: "不/相反" }, { type: "root", text: "happy", gloss: "快樂的" }],
+  unlock: [{ type: "prefix", text: "un-", gloss: "打開/反向" }, { type: "root", text: "lock", gloss: "鎖" }],
+  warmth: [{ type: "root", text: "warm", gloss: "溫暖的" }, { type: "suffix", text: "-th", gloss: "名詞(性質)" }],
+  wonderful: [{ type: "root", text: "wonder", gloss: "奇蹟/驚奇" }, { type: "suffix", text: "-ful", gloss: "充滿...的" }]
+};
+
+// 依詞性分配專屬色彩（名牌、圖鑑與動物身體毛色同步使用）
+const POS_COLOR_MAP = {
+  n:      { label: "名詞 n.", bg: "#dbeafe", border: "#2563eb", text: "#1e3a8a", animalBody: "#60a5fa", animalBelly: "#dbeafe" },   // 藍
+  pron:   { label: "代名詞 pron.", bg: "#cffafe", border: "#0891b2", text: "#155e75", animalBody: "#22d3ee", animalBelly: "#cffafe" }, // 青
+  v:      { label: "動詞 v.", bg: "#fee2e2", border: "#dc2626", text: "#7f1d1d", animalBody: "#f87171", animalBelly: "#fee2e2" },   // 紅
+  adj:    { label: "形容詞 adj.", bg: "#dcfce7", border: "#16a34a", text: "#14532d", animalBody: "#4ade80", animalBelly: "#dcfce7" }, // 綠
+  adv:    { label: "副詞 adv.", bg: "#ffedd5", border: "#ea580c", text: "#7c2d12", animalBody: "#fb923c", animalBelly: "#ffedd5" },  // 橘
+  prep:   { label: "介系詞 prep.", bg: "#f3e8ff", border: "#9333ea", text: "#581c87", animalBody: "#c084fc", animalBelly: "#f3e8ff" }, // 紫
+  conj:   { label: "連接詞 conj.", bg: "#fef9c3", border: "#ca8a04", text: "#713f12", animalBody: "#facc15", animalBelly: "#fef9c3" }, // 黃
+  interj: { label: "感嘆詞 interj.", bg: "#fce7f3", border: "#db2777", text: "#831843", animalBody: "#f472b6", animalBelly: "#fce7f3" }, // 粉
+  phr:    { label: "片語 phr.", bg: "#ccfbf1", border: "#0d9488", text: "#134e4a", animalBody: "#2dd4bf", animalBelly: "#ccfbf1" },   // 藍綠
+  other:  { label: "單字", bg: "rgba(255,255,255,0.94)", border: "#78350f", text: "#451a03", animalBody: "#cbd5e1", animalBelly: "#f1f5f9" } // 灰
+};
+
 const COMMON_PREFIXES = [
   ["inter", "互相/之間"], ["trans", "橫越/轉換"], ["micro", "微小的"], ["super", "超級/超越"],
   ["under", "在...之下"], ["tele", "遠距離"], ["auto", "自動/自己"], ["anti", "反對/抗"],
   ["over", "過度/之上"], ["fore", "預先/前面"], ["mis", "錯誤地"], ["dis", "否定/分離"],
-  ["pre", "預先/之前"], ["pro", "向前/支持"], ["con", "共同/一起"], ["com", "共同/一起"],
-  ["sub", "在...下方"], ["sur", "超越/向上"], ["non", "無/非"], ["un", "不/相反"],
-  ["re", "再次/向回"], ["in", "向內/不"], ["im", "向內/不"], ["en", "使成為"],
-  ["ex", "向外/前"], ["de", "向下/去除"], ["bi", "二/雙"], ["co", "共同"],
-  ["ad", "朝向"], ["be", "使..."]
+  ["pre", "預先/之前"], ["pro", "向前/支持"], ["sub", "在...下方"], ["non", "無/非"],
+  ["un", "不/相反"], ["re", "再次/向回"]
 ];
 
 const COMMON_SUFFIXES = [
   ["ation", "名詞(行為/結果)"], ["ition", "名詞(狀態)"], ["sion", "名詞(結果)"], ["tion", "名詞(狀態)"],
   ["ment", "名詞(結果)"], ["ness", "名詞(性質)"], ["ship", "名詞(關係)"], ["able", "可...的"],
   ["ible", "可...的"], ["ical", "形容詞(...的)"], ["less", "無...的"], ["ance", "名詞(性質)"],
-  ["ence", "名詞(狀態)"], ["tive", "有...傾向的"], ["ious", "充滿...的"], ["eous", "具有...的"],
-  ["ful", "充滿...的"], ["ive", "形容詞(...的)"], ["ous", "多...的"], ["ize", "使...化(動詞)"],
-  ["ise", "使...化(動詞)"], ["ate", "動詞/形容詞"], ["ity", "名詞(性質)"], ["ary", "形容詞/名詞"],
-  ["ory", "場所/形容詞"], ["ing", "進行/令人...的"], ["ure", "名詞(結果)"], ["ter", "動作名詞"],
-  ["al", "形容詞/名詞"], ["ic", "形容詞(...的)"], ["er", "人/物"], ["or", "人/者"],
-  ["ly", "副詞(...地)"], ["ed", "感到...的"], ["th", "性質名詞"], ["ty", "狀態名詞"],
-  ["y", "形容詞/名詞"]
+  ["ence", "名詞(狀態)"], ["ious", "充滿...的"], ["eous", "具有...的"], ["ful", "充滿...的"],
+  ["ive", "形容詞(...的)"], ["ous", "多...的"], ["ize", "使...化(動詞)"], ["ise", "使...化(動詞)"],
+  ["ity", "名詞(性質)"], ["ing", "進行/令人...的"], ["ly", "副詞(...地)"]
 ];
+
+function getPosStyle(rawPos, rawWord = "") {
+  const p = String(rawPos || "").toLowerCase().trim();
+  const w = String(rawWord || "").trim();
+  if (/(phr|片語|慣用語|idiom)/.test(p) || (/\s/.test(w) && !p)) return POS_COLOR_MAP.phr;
+  if (/\bpron\.?/.test(p) || p.includes("代名")) return POS_COLOR_MAP.pron;
+  if (/\badj\.?/.test(p) || p.includes("形容")) return POS_COLOR_MAP.adj;
+  if (/\badv\.?/.test(p) || p.includes("副")) return POS_COLOR_MAP.adv;
+  if (/\bprep\.?/.test(p) || p.includes("介系")) return POS_COLOR_MAP.prep;
+  if (/\bconj\.?/.test(p) || p.includes("連接")) return POS_COLOR_MAP.conj;
+  if (/\binterj\.?/.test(p) || p.includes("感嘆")) return POS_COLOR_MAP.interj;
+  if (/(^|[\s\/;,])(v|vt|vi)\.?($|[\s\/;,])/.test(p) || p.includes("動")) return POS_COLOR_MAP.v;
+  if (/(^|[\s\/;,])n\.?($|[\s\/;,])/.test(p) || p.includes("名")) return POS_COLOR_MAP.n;
+  return POS_COLOR_MAP.other;
+}
 
 function decomposeWordMorphemes(rawWord) {
   const clean = String(rawWord || "").trim().toLowerCase().replace(/[^a-z]/g, "");
   if (!clean) return [{ type: "root", text: "word", gloss: "核心字根" }];
 
+  // 1. 優先使用精準詞綴／字根對照表
+  if (EXACT_MORPHEME_MAP[clean]) {
+    return EXACT_MORPHEME_MAP[clean];
+  }
+
+  // 2. 片語（含空白）不強行拆詞綴
+  if (String(rawWord || "").trim().includes(" ")) {
+    return [{ type: "root", text: String(rawWord).trim(), gloss: "完整片語" }];
+  }
+
+  // 3. 僅在符合明確字首／字尾且剩餘字根長度足夠時才自動拆解，絕不隨便硬切
   let prefixObj = null;
   let suffixObj = null;
   let stem = clean;
 
   for (const [pre, gloss] of COMMON_PREFIXES) {
-    if (stem.startsWith(pre) && stem.length - pre.length >= 3) {
+    if (stem.startsWith(pre) && stem.length - pre.length >= 4) {
       prefixObj = { type: "prefix", text: `${pre}-`, gloss };
       stem = stem.slice(pre.length);
       break;
@@ -1991,15 +2094,6 @@ function decomposeWordMorphemes(rawWord) {
   if (prefixObj) parts.push(prefixObj);
   parts.push({ type: "root", text: stem, gloss: "核心字根" });
   if (suffixObj) parts.push(suffixObj);
-
-  if (parts.length === 1 && clean.length >= 5) {
-    const splitAt = Math.ceil(clean.length * 0.55);
-    return [
-      { type: "root", text: clean.slice(0, splitAt), gloss: "核心字根" },
-      { type: "suffix", text: `-${clean.slice(splitAt)}`, gloss: "字尾音節" }
-    ];
-  }
-
   return parts;
 }
 
@@ -2049,6 +2143,12 @@ function getRequiredXp(lv) {
 }
 
 function getLevelTitle(lv) {
+  if (lv >= 50) return `Lv.${lv} 宇宙單字創世神`;
+  if (lv >= 40) return `Lv.${lv} 星穹詞彙主宰`;
+  if (lv >= 35) return `Lv.${lv} 幻獸牧場帝王`;
+  if (lv >= 30) return `Lv.${lv} 詞源魔法大導師`;
+  if (lv >= 25) return `Lv.${lv} 史詩單字領主`;
+  if (lv >= 20) return `Lv.${lv} 黃金傳說牧場主`;
   if (lv >= 15) return `Lv.${lv} 傳說大牧場主`;
   if (lv >= 10) return `Lv.${lv} 詞綴大宗師`;
   if (lv >= 6) return `Lv.${lv} 資深牧場主`;
@@ -2256,18 +2356,26 @@ function buildDatabaseFromRawList(rawList) {
     }
     usedSet.add(chosenSpecies.name);
 
+    const posStr = String(item.pos || "").trim();
+    const posStyle = getPosStyle(posStr, cleanWord);
+    const coloredSpecies = {
+      ...chosenSpecies,
+      body: posStyle.animalBody,
+      belly: posStyle.animalBelly
+    };
+
     const parts = decomposeWordMorphemes(cleanWord);
     return {
       key,
       unit: unitName,
       word: cleanWord,
       kk: String(item.kk || "").trim(),
-      pos: String(item.pos || "").trim(),
+      pos: posStr,
       zh: String(item.zh || "核心單字").trim(),
       sentence: String(item.sentence || `Let's practice the word "${cleanWord}" today!`).trim(),
       parts,
       gene: {
-        species: chosenSpecies,
+        species: coloredSpecies,
         seed: idx
       }
     };
@@ -5554,22 +5662,22 @@ function drawRanchFrame() {
       drawRanchOwnerOnCanvas(ctx, o, ownerData, legSwing, armSwing);
       ctx.restore();
 
-      // 牧場主人專屬金色名牌（非單字屬性）
+      // 牧場主人專屬金色名牌（無單字屬性）
       ctx.font = "bold 11px sans-serif";
-      const label = `🌟 ${ownerData.name || "牧場主人"}`;
-      const tw = ctx.measureText(label).width + 12;
+      const ownerLabel = `👑 ${ownerData.name}`;
+      const otw = ctx.measureText(ownerLabel).width + 12;
       ctx.fillStyle = "#fef9c3";
       ctx.strokeStyle = "#ca8a04";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.roundRect(-tw / 2, 22, tw, 17, 8);
+      ctx.roundRect(-otw / 2, 22, otw, 17, 8);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#713f12";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(label, 0, 30.5);
+      ctx.fillText(ownerLabel, 0, 30.5);
 
       // 互動對話泡泡
       if (o.bubbleTimer > 0 && o.bubbleText) {
@@ -5627,23 +5735,23 @@ function drawRanchFrame() {
         ctx.restore();
       }
     }
-
-    // 單字名牌
+    // 單字名牌（依詞性顯示專屬底色與邊框色）
+    const posStyle = getPosStyle(a.entry.pos, a.entry.word);
     ctx.font = "bold 11px sans-serif";
     const label = a.entry.word;
-    const tw = ctx.measureText(label).width + 10;
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
-    ctx.strokeStyle = "#78350f";
-    ctx.lineWidth = 1.4;
+    const tw = ctx.measureText(label).width + 12;
+    ctx.fillStyle = posStyle.bg;
+    ctx.strokeStyle = posStyle.border;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.roundRect(-tw / 2, 22, tw, 16, 7);
+    ctx.roundRect(-tw / 2, 22, tw, 17, 8);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = "#451a03";
+    ctx.fillStyle = posStyle.text;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(label, 0, 30);
+    ctx.fillText(label, 0, 30.5);
 
     // 互動對話泡泡
     if (a.bubbleTimer > 0 && a.bubbleText) {
@@ -5805,11 +5913,19 @@ canvas.addEventListener("click", (e) => {
   for (let i = pastureAnimals.length - 1; i >= 0; i--) {
     const a = pastureAnimals[i];
     if (Math.hypot(cx - a.x, cy - a.y) <= 32) {
+      a.clickCount = (a.clickCount || 0) + 1;
+      const isOddClick = a.clickCount % 2 === 1;
       a.state = "jump";
       a.jumpVel = -6.5;
-      a.bubbleText = `${a.entry.word} (${a.entry.zh})`;
-      a.bubbleTimer = 110;
-      speakEnglish(a.entry.word);
+      if (isOddClick) {
+        // 第 1、3、5... 下：顯示英文單字並發音
+        a.bubbleText = a.entry.word;
+        speakEnglish(a.entry.word);
+      } else {
+        // 第 2、4、6... 下：顯示中文解釋
+        a.bubbleText = a.entry.zh;
+      }
+      a.bubbleTimer = 130;
       gameState.coins += 2;
       updateTopStats();
       saveGameState();
@@ -5925,13 +6041,14 @@ function renderDex() {
     const hatItem = SHOP_ITEMS.find(i => i.hatType === eqHat);
 
     if (isUnlocked) {
+      const posStyle = getPosStyle(entry.pos, entry.word);
       return `
-        <div class="dex-item unlocked" onclick="onDexItemClick('${entry.key.replace(/'/g, "\\'")}')">
-          <span class="dex-badge">${entry.unit}</span>
+        <div class="dex-item unlocked" style="border-color:${posStyle.border};background:${posStyle.bg}40;" onclick="onDexItemClick('${entry.key.replace(/'/g, "\\'")}')">
+          <span class="dex-badge" style="background:${posStyle.bg};color:${posStyle.text};border:1px solid ${posStyle.border};">${entry.unit}</span>
           ${isGrazing ? `<span class="dex-grazing-tag">🏡 放牧</span>` : ""}
           ${buildChibiAnimalSVG(entry.gene, 58, hatItem ? hatItem.icon : "")}
-          <div class="dex-word">${entry.word} ${hatItem ? hatItem.icon : ""}</div>
-          <div class="dex-kk">${entry.kk}</div>
+          <div class="dex-word" style="color:${posStyle.text};">${entry.word} ${hatItem ? hatItem.icon : ""}</div>
+          <div class="dex-kk">${entry.kk} ${entry.pos}</div>
           <div class="dex-zh">${entry.zh}</div>
         </div>
       `;
@@ -6779,34 +6896,40 @@ function answerQuiz(isCorrectStr, word) {
    ========================================================================== */
 function enforceLatestVersionNoCache() {
   try {
-    const url = new URL(window.location.href);
-    const currentVerParam = url.searchParams.get("_rv");
     const lastSeenVer = localStorage.getItem("word_ranch_seen_version");
-
-    if (currentVerParam !== APP_VERSION) {
-      url.searchParams.set("_rv", APP_VERSION);
-      window.location.replace(url.toString());
-      return true;
-    }
-
-    if (lastSeenVer && lastSeenVer !== APP_VERSION) {
+    if (lastSeenVer !== APP_VERSION) {
       localStorage.setItem("word_ranch_seen_version", APP_VERSION);
       if ("caches" in window) {
         caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
       }
-    } else if (!lastSeenVer) {
-      localStorage.setItem("word_ranch_seen_version", APP_VERSION);
     }
   } catch (e) {
-    // 忽略網址改寫限制
+    // 忽略快取清理限制
   }
   return false;
 }
+function buildDeckForCurrentUnit() {
+  if (!currentUnit || !unitsList.includes(currentUnit)) {
+    currentUnit = unitsList[0] || "";
+  }
+  const unitWords = wordDatabase.filter(w => w.unit === currentUnit);
+  const unlockedInUnit = unitWords.filter(w => gameState.unlockedWords.includes(w.key)).length;
+  const progEl = document.getElementById("unitProgressText");
+  if (progEl) progEl.textContent = `本單元進度：${unlockedInUnit}/${unitWords.length}`;
 
-function openCloudModal() {
-  const savedUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL) || DEFAULT_SHEET_URL;
-  document.getElementById("sheetUrlInput").value = savedUrl;
-  document.getElementById("cloudModal").classList.add("open");
+  const map = new Map();
+  unitWords.forEach(w => {
+    w.parts.forEach(p => {
+      const id = `${p.type}:${p.text}`;
+      if (!map.has(id)) {
+        map.set(id, { id, type: p.type, text: p.text, gloss: p.gloss });
+      }
+    });
+  });
+
+  // 載入單元時全面使用 Fisher-Yates 演算法隨機打散所有卡牌
+  currentDeckCards = shuffleArrayInPlace(Array.from(map.values()));
+  renderCardTray();
 }
 
 function closeModal(id) {
@@ -7304,7 +7427,7 @@ function renderLeaderboard() {
 13. 遊戲啟動入口
    ========================================================================== */
 window.addEventListener("DOMContentLoaded", () => {
-  if (enforceLatestVersionNoCache()) return;
+  enforceLatestVersionNoCache();
 
   // 若網址帶有 ?rankApi=... 參數，自動儲存並啟用朋友分享的雲端排行榜
   try {
