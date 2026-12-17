@@ -1436,7 +1436,7 @@
     </div>
     <div class="modal-body">
       <div style="font-size:12px;font-weight:800;color:#78350f;background:#fef3c7;padding:10px 12px;border-radius:12px;border:1.5px solid #f59e0b;">
-        💡 測試專用快捷工具（平常隱藏，連點左上角「🐮」5 下即可開啟）。
+        💡 測試專用快捷工具（平常隱藏，連點左上角「🐮」10 下即可開啟）。
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn-primary" onclick="devAddCoins(1000)">🪙 +1,000 金幣</button>
@@ -2014,11 +2014,11 @@ const POS_COLOR_MAP = {
   n:      { label: "名詞 n.", bg: "#dbeafe", border: "#2563eb", text: "#1e3a8a", animalBody: "#60a5fa", animalBelly: "#dbeafe" },   // 藍
   pron:   { label: "代名詞 pron.", bg: "#cffafe", border: "#0891b2", text: "#155e75", animalBody: "#22d3ee", animalBelly: "#cffafe" }, // 青
   v:      { label: "動詞 v.", bg: "#fee2e2", border: "#dc2626", text: "#7f1d1d", animalBody: "#f87171", animalBelly: "#fee2e2" },   // 紅
-  adj:    { label: "形容詞 adj.", bg: "#dcfce7", border: "#16a34a", text: "#14532d", animalBody: "#4ade80", animalBelly: "#dcfce7" }, // 綠
+  adj:    { label: "形容詞 adj.", bg: "#fce7f3", border: "#db2777", text: "#831843", animalBody: "#f472b6", animalBelly: "#fce7f3" }, // 粉
   adv:    { label: "副詞 adv.", bg: "#ffedd5", border: "#ea580c", text: "#7c2d12", animalBody: "#fb923c", animalBelly: "#ffedd5" },  // 橘
   prep:   { label: "介系詞 prep.", bg: "#f3e8ff", border: "#9333ea", text: "#581c87", animalBody: "#c084fc", animalBelly: "#f3e8ff" }, // 紫
   conj:   { label: "連接詞 conj.", bg: "#fef9c3", border: "#ca8a04", text: "#713f12", animalBody: "#facc15", animalBelly: "#fef9c3" }, // 黃
-  interj: { label: "感嘆詞 interj.", bg: "#fce7f3", border: "#db2777", text: "#831843", animalBody: "#f472b6", animalBelly: "#fce7f3" }, // 粉
+  interj: { label: "感嘆詞 interj.", bg: "#dcfce7", border: "#16a34a", text: "#14532d", animalBody: "#4ade80", animalBelly: "#dcfce7" }, // 綠
   phr:    { label: "片語 phr.", bg: "#ccfbf1", border: "#0d9488", text: "#134e4a", animalBody: "#2dd4bf", animalBelly: "#ccfbf1" },   // 藍綠
   other:  { label: "單字", bg: "rgba(255,255,255,0.94)", border: "#78350f", text: "#451a03", animalBody: "#cbd5e1", animalBelly: "#f1f5f9" } // 灰
 };
@@ -2043,15 +2043,17 @@ const COMMON_SUFFIXES = [
 function getPosStyle(rawPos, rawWord = "") {
   const p = String(rawPos || "").toLowerCase().trim();
   const w = String(rawWord || "").trim();
-  if (/(phr|片語|慣用語|idiom)/.test(p) || (/\s/.test(w) && !p)) return POS_COLOR_MAP.phr;
-  if (/\bpron\.?/.test(p) || p.includes("代名")) return POS_COLOR_MAP.pron;
-  if (/\badj\.?/.test(p) || p.includes("形容")) return POS_COLOR_MAP.adj;
-  if (/\badv\.?/.test(p) || p.includes("副")) return POS_COLOR_MAP.adv;
-  if (/\bprep\.?/.test(p) || p.includes("介系")) return POS_COLOR_MAP.prep;
-  if (/\bconj\.?/.test(p) || p.includes("連接")) return POS_COLOR_MAP.conj;
-  if (/\binterj\.?/.test(p) || p.includes("感嘆")) return POS_COLOR_MAP.interj;
-  if (/(^|[\s\/;,])(v|vt|vi)\.?($|[\s\/;,])/.test(p) || p.includes("動")) return POS_COLOR_MAP.v;
-  if (/(^|[\s\/;,])n\.?($|[\s\/;,])/.test(p) || p.includes("名")) return POS_COLOR_MAP.n;
+  // 先清除常見括號與全形標點，避免 (n.) / n． 等格式比對失敗
+  const norm = p.replace(/[（）\(\)\[\]【】]/g, " ").replace(/．/g, ".").replace(/[,;/、]/g, " ");
+  if (/(phr|片語|慣用語|idiom)/.test(norm) || (/\s/.test(w) && !norm.trim())) return POS_COLOR_MAP.phr;
+  if (/\bpron\.?\b/.test(norm) || norm.includes("代名")) return POS_COLOR_MAP.pron;
+  if (/\badj\.?\b/.test(norm) || norm.includes("形容") || /(^|\s)a\.(\s|$)/.test(norm)) return POS_COLOR_MAP.adj;
+  if (/\badv\.?\b/.test(norm) || norm.includes("副")) return POS_COLOR_MAP.adv;
+  if (/\bprep\.?\b/.test(norm) || norm.includes("介系")) return POS_COLOR_MAP.prep;
+  if (/\bconj\.?\b/.test(norm) || norm.includes("連接")) return POS_COLOR_MAP.conj;
+  if (/\binterj\.?\b/.test(norm) || norm.includes("感嘆")) return POS_COLOR_MAP.interj;
+  if (/(^|\s)(v|vt|vi)\.?(\s|$)/.test(norm) || norm.includes("動")) return POS_COLOR_MAP.v;
+  if (/(^|\s)n\.?(\s|$)/.test(norm) || norm.includes("名")) return POS_COLOR_MAP.n;
   return POS_COLOR_MAP.other;
 }
 
@@ -2130,6 +2132,8 @@ let gameState = {
   ranchOwners: [],
   unlockedWords: [],
   grazingWords: [],
+  totalHatchedCount: 0,
+  shinyWords: [],
   ownedItems: [],
   decorPositions: {},
   equippedHat: "none",
@@ -2224,6 +2228,8 @@ function loadGameState() {
         ranchOwners: loadedOwners,
         unlockedWords: Array.isArray(parsed.unlockedWords) ? parsed.unlockedWords : [],
         grazingWords: Array.isArray(parsed.grazingWords) ? parsed.grazingWords : [],
+        totalHatchedCount: typeof parsed.totalHatchedCount === "number" ? parsed.totalHatchedCount : 0,
+        shinyWords: Array.isArray(parsed.shinyWords) ? parsed.shinyWords : [],
         ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : [],
         decorPositions: (parsed.decorPositions && typeof parsed.decorPositions === "object") ? parsed.decorPositions : {},
         equippedHat: parsed.equippedHat || "none",
@@ -2358,10 +2364,11 @@ function buildDatabaseFromRawList(rawList) {
 
     const posStr = String(item.pos || "").trim();
     const posStyle = getPosStyle(posStr, cleanWord);
+    const hasPosMatch = posStyle !== POS_COLOR_MAP.other;
     const coloredSpecies = {
       ...chosenSpecies,
-      body: posStyle.animalBody,
-      belly: posStyle.animalBelly
+      body: hasPosMatch ? posStyle.animalBody : chosenSpecies.body,
+      belly: hasPosMatch ? posStyle.animalBelly : chosenSpecies.belly
     };
 
     const parts = decomposeWordMorphemes(cleanWord);
@@ -2472,7 +2479,7 @@ function parseCsvRows(csvText) {
 }
 
 function extractWordsFromRows(rows) {
-  let colMap = { unit: 0, word: 1, kk: 2, pos: 3, zh: 4, sentence: 5 };
+  let colMap = { unit: 0, word: 1, kk: 2, pos: 4, zh: 5, sentence: 6 };
   let activeUnit = "Unit 1";
   const extracted = [];
 
@@ -2493,6 +2500,10 @@ function extractWordsFromRows(rows) {
         else if (/(中文|釋義|解釋|字義|翻譯|meaning|chinese|definition)/i.test(cl)) colMap.zh = idx;
         else if (/(例句|句子|sentence|example)/i.test(cl)) colMap.sentence = idx;
       });
+      // 若標題列未明確辨識出詞性，預設使用欄 E (索引 4)
+      if (colMap.pos < 0 && row.length >= 5) colMap.pos = 4;
+      // 若標題列未明確辨識出中文，預設使用欄 F (索引 5)
+      if (colMap.zh < 0 && row.length >= 6) colMap.zh = 5;
       continue;
     }
 
@@ -2528,8 +2539,8 @@ function extractWordsFromRows(rows) {
     else unitVal = activeUnit;
 
     let kkVal = (colMap.kk >= 0 && row[colMap.kk]) ? row[colMap.kk] : "";
-    let posVal = (colMap.pos >= 0 && row[colMap.pos]) ? row[colMap.pos] : "";
-    let zhVal = (colMap.zh >= 0 && row[colMap.zh]) ? row[colMap.zh] : "";
+    let posVal = (colMap.pos >= 0 && row[colMap.pos]) ? row[colMap.pos] : (row[4] || "");
+    let zhVal = (colMap.zh >= 0 && row[colMap.zh]) ? row[colMap.zh] : (row[5] || "");
     let sentVal = (colMap.sentence >= 0 && row[colMap.sentence]) ? row[colMap.sentence] : "";
 
     row.forEach((cell, idx) => {
@@ -3089,6 +3100,17 @@ function completeHatchWord(matched) {
   speakEnglish(matched.word);
   const isNew = !gameState.unlockedWords.includes(matched.key);
 
+  // 每累積孵化 30 隻，保底出現 1 隻 ✨ 閃光版動物
+  gameState.totalHatchedCount = (gameState.totalHatchedCount || 0) + 1;
+  if (!Array.isArray(gameState.shinyWords)) gameState.shinyWords = [];
+  let unlockedShinyNow = false;
+  if (gameState.totalHatchedCount % 30 === 0) {
+    if (!gameState.shinyWords.includes(matched.key)) {
+      gameState.shinyWords.push(matched.key);
+    }
+    unlockedShinyNow = true;
+  }
+
   if (isNew) {
     gameState.unlockedWords.push(matched.key);
     if (gameState.grazingWords.length < MAX_PASTURE_LIMIT) {
@@ -3106,6 +3128,10 @@ function completeHatchWord(matched) {
     gameState.coins += coinReward;
     gainXp(xpReward);
     showToast(`🐾 再次培育「${matched.word}」！獲得 +${coinReward} 🪙 與 +${xpReward} XP (${mult}x)！`);
+  }
+
+  if (unlockedShinyNow) {
+    showToast(`✨ 恭喜達成第 ${gameState.totalHatchedCount} 隻孵化！獲得稀有閃光版「${matched.word}」✨！`);
   }
 
   checkOrdersCompletion(matched.key);
@@ -5642,56 +5668,57 @@ function drawRanchFrame() {
     if (item.kind === "owner") {
       const o = item.o;
       const ownerData = item.ownerData;
-      const bob = Math.abs(Math.sin(o.phase)) * 2.5;
+      const bob = Math.abs(Math.sin(o.phase)) * 3.5;
       const legSwing = Math.sin(o.phase * 1.4) * 0.5;
       const armSwing = Math.sin(o.phase * 1.4) * 0.52;
       const drawY = o.y - bob + o.jumpOffset;
+      const ownerScale = 2.0;
 
       ctx.save();
       ctx.translate(o.x, drawY);
 
-      // 腳底陰影
+      // 腳底陰影（配合 2 倍體型放大）
       ctx.fillStyle = "rgba(69,26,3,0.2)";
       ctx.beginPath();
-      ctx.ellipse(0, 21 - o.jumpOffset, 15, 4.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 42 - o.jumpOffset, 28, 8.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 人類角色主體
+      // 人類角色主體（放大 2 倍）
       ctx.save();
-      ctx.scale(o.dir, 1);
+      ctx.scale(o.dir * ownerScale, ownerScale);
       drawRanchOwnerOnCanvas(ctx, o, ownerData, legSwing, armSwing);
       ctx.restore();
 
       // 牧場主人專屬金色名牌（無單字屬性）
-      ctx.font = "bold 11px sans-serif";
+      ctx.font = "bold 12px sans-serif";
       const ownerLabel = `👑 ${ownerData.name}`;
-      const otw = ctx.measureText(ownerLabel).width + 12;
+      const otw = ctx.measureText(ownerLabel).width + 14;
       ctx.fillStyle = "#fef9c3";
       ctx.strokeStyle = "#ca8a04";
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(-otw / 2, 22, otw, 17, 8);
+      ctx.roundRect(-otw / 2, 46, otw, 19, 9);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#713f12";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(ownerLabel, 0, 30.5);
+      ctx.fillText(ownerLabel, 0, 55.5);
 
-      // 互動對話泡泡
+      // 互動對話泡泡（上移避開放大後的頭部）
       if (o.bubbleTimer > 0 && o.bubbleText) {
-        ctx.font = "bold 11px sans-serif";
-        const bw = ctx.measureText(o.bubbleText).width + 14;
+        ctx.font = "bold 12px sans-serif";
+        const bw = ctx.measureText(o.bubbleText).width + 16;
         ctx.fillStyle = "#fffbeb";
         ctx.strokeStyle = "#eab308";
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(-bw / 2, -56, bw, 20, 9);
+        ctx.roundRect(-bw / 2, -104, bw, 22, 10);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = "#78350f";
-        ctx.fillText(o.bubbleText, 0, -46);
+        ctx.fillText(o.bubbleText, 0, -93);
       }
 
       ctx.restore();
@@ -5714,6 +5741,24 @@ function drawRanchFrame() {
     ctx.ellipse(0, 21 - a.jumpOffset, 16, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // ✨ 閃光版金色光環與旋轉星星特效
+    const isShiny = Array.isArray(gameState.shinyWords) && gameState.shinyWords.includes(a.wordKey);
+    if (isShiny) {
+      ctx.save();
+      const pulse = 1 + Math.sin(a.phase * 2.5) * 0.12;
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 21 - a.jumpOffset, 21 * pulse, 7 * pulse, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.font = "12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✨", -18, -16 + Math.sin(a.phase * 2) * 3);
+      ctx.fillText("✨", 18, -12 + Math.cos(a.phase * 2) * 3);
+      ctx.restore();
+    }
+
     // 動物主體（依方向翻轉）
     ctx.save();
     ctx.scale(a.dir, 1);
@@ -5735,14 +5780,14 @@ function drawRanchFrame() {
         ctx.restore();
       }
     }
-    // 單字名牌（依詞性顯示專屬底色與邊框色）
+    // 單字名牌（依詞性顯示專屬底色與邊框色；閃光版加上 ✨ 標記）
     const posStyle = getPosStyle(a.entry.pos, a.entry.word);
     ctx.font = "bold 11px sans-serif";
-    const label = a.entry.word;
+    const label = isShiny ? `✨ ${a.entry.word}` : a.entry.word;
     const tw = ctx.measureText(label).width + 12;
     ctx.fillStyle = posStyle.bg;
-    ctx.strokeStyle = posStyle.border;
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = isShiny ? "#eab308" : posStyle.border;
+    ctx.lineWidth = isShiny ? 2.4 : 1.8;
     ctx.beginPath();
     ctx.roundRect(-tw / 2, 22, tw, 17, 8);
     ctx.fill();
@@ -5889,10 +5934,10 @@ canvas.addEventListener("click", (e) => {
     return;
   }
 
-  // 點擊牧場主人互動（開心跳躍並說出親切台詞，無單字發音）
+  // 點擊牧場主人互動（開心跳躍並說出親切台詞，無單字發音；配合 2 倍體型放大感應半徑）
   for (let i = pastureOwners.length - 1; i >= 0; i--) {
     const po = pastureOwners[i];
-    if (Math.hypot(cx - po.x, cy - po.y) <= 32) {
+    if (Math.hypot(cx - po.x, cy - (po.y - 12)) <= 56) {
       const ownerData = (gameState.ranchOwners || []).find(item => item.id === po.ownerId);
       const oName = ownerData ? ownerData.name : "牧場主人";
       const ownerQuotes = [
@@ -6042,12 +6087,13 @@ function renderDex() {
 
     if (isUnlocked) {
       const posStyle = getPosStyle(entry.pos, entry.word);
+      const isShiny = Array.isArray(gameState.shinyWords) && gameState.shinyWords.includes(entry.key);
       return `
-        <div class="dex-item unlocked" style="border-color:${posStyle.border};background:${posStyle.bg}40;" onclick="onDexItemClick('${entry.key.replace(/'/g, "\\'")}')">
+        <div class="dex-item unlocked" style="border-color:${isShiny ? "#eab308" : posStyle.border};background:${posStyle.bg}40;${isShiny ? "box-shadow:0 0 10px rgba(250,204,21,0.55);" : ""}" onclick="onDexItemClick('${entry.key.replace(/'/g, "\\'")}')">
           <span class="dex-badge" style="background:${posStyle.bg};color:${posStyle.text};border:1px solid ${posStyle.border};">${entry.unit}</span>
           ${isGrazing ? `<span class="dex-grazing-tag">🏡 放牧</span>` : ""}
           ${buildChibiAnimalSVG(entry.gene, 58, hatItem ? hatItem.icon : "")}
-          <div class="dex-word" style="color:${posStyle.text};">${entry.word} ${hatItem ? hatItem.icon : ""}</div>
+          <div class="dex-word" style="color:${posStyle.text};">${isShiny ? "✨ " : ""}${entry.word} ${hatItem ? hatItem.icon : ""}</div>
           <div class="dex-kk">${entry.kk} ${entry.pos}</div>
           <div class="dex-zh">${entry.zh}</div>
         </div>
@@ -6966,7 +7012,7 @@ function speakEnglish(text) {
 }
 
 /* ==========================================================================
-12.5 隱藏開發者／老師測試後台（連點左上角牛牛 Logo 5 下開啟）
+12.5 隱藏開發者／老師測試後台（連點左上角牛牛 Logo 10 下開啟）
    ========================================================================== */
 let devTapCount = 0;
 let devTapTimer = null;
@@ -6975,7 +7021,7 @@ let devResetConfirmArmed = false;
 function onBrandLogoTap() {
   devTapCount++;
   clearTimeout(devTapTimer);
-  if (devTapCount >= 5) {
+  if (devTapCount >= 10) {
     devTapCount = 0;
     devResetConfirmArmed = false;
     const resetBtn = document.getElementById("btnDevResetAll");
